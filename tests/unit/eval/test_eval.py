@@ -66,7 +66,9 @@ def test_outcomes_and_aggregate_metrics() -> None:
     predicted = [_ref(i, g.raw_text or "") for i, g in enumerate(GOLD[:3])]
     resolved = [
         _resolved(0, "10.1038/35042753", MatchStatus.MATCHED, 0.95),
-        _resolved(1, None, MatchStatus.AMBIGUOUS, 0.8, top="10.1073/pnas.1"),
+        _resolved(1, None, MatchStatus.AMBIGUOUS, 0.8, top="10.1073/pnas.1").model_copy(
+            update={"decision_path": ["search: crossref failed"]}
+        ),
         _resolved(2, "10.9999/x", MatchStatus.MATCHED, 0.9),
     ]
     refs, _ = score_paper(predicted, GOLD, resolved, {0: 0, 1: 1, 2: 2})
@@ -77,6 +79,7 @@ def test_outcomes_and_aggregate_metrics() -> None:
         Outcome.MISSED,
     ]
     assert refs[1].top_candidate_correct
+    assert [r.api_error for r in refs] == [False, True, False, False]
 
     paper = PaperResult(
         pmcid="PMC1",
@@ -93,6 +96,7 @@ def test_outcomes_and_aggregate_metrics() -> None:
     assert m["precision"] == 1.0
     assert m["recall"] == round(1 / 3, 4)
     assert m["abstained_top_candidate_correct"] == 1.0
+    assert m["refs_with_api_errors"] == 1
     assert m["cache_hit_rate"] == 0.25
     assert m["openalex_cost_usd_per_paper"] == 0.003
 
