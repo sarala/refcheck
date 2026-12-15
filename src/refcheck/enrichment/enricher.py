@@ -30,7 +30,7 @@ from refcheck.resolvers.http import ApiError, ApiUsage
 from refcheck.resolvers.models import Candidate, MatchStatus, ResolvedReference
 from refcheck.resolvers.normalize import clean_doi, strip_openalex_id, title_similarity
 from refcheck.resolvers.openalex import OpenAlexBudgetExceeded
-from refcheck.resolvers.retraction_watch import RetractionIndex, RetractionRecord
+from refcheck.resolvers.retraction_watch import RetractionIndex, RetractionRecord, author_keys
 
 _CROSSREF_TYPES = {
     "retraction": NoticeType.RETRACTION,
@@ -369,12 +369,22 @@ class Enricher:
                     )
                 )
 
+        # Retraction Watch by name. A match is corroborated when another manuscript author is
+        # also on the record. Uncorroborated matches are kept only for authors without an
+        # OpenAlex id: with an id, the OpenAlex list above is the better source.
         keys = {a.idx: k for a in profile.authors if (k := full_name_key(a.forename, a.surname))}
+        has_id = {a.idx for a in profile.authors if a.openalex_id}
         by_key = self._retractions.by_author_keys(keys.values())
         for idx, key in keys.items():
             for rec in by_key.get(key, []):
                 work_key = rec.original_doi or f"rw:{rec.record_id}"
                 if rec.nature.lower() != "retraction" or (idx, work_key) in seen:
+                    continue
+                on_record = author_keys(rec)
+                coauthors = sorted(
+                    profile.authors[i].name for i, k in keys.items() if i != idx and k in on_record
+                )
+                if not coauthors and idx in has_id:
                     continue
                 seen.add((idx, work_key))
                 matched_name = next(
@@ -383,12 +393,13 @@ class Enricher:
                 out.append(
                     AuthorRetraction(
                         author_idx=idx,
-                        match=AuthorMatch.NAME_ONLY,
+                        match=AuthorMatch.NAME_AND_COAUTHOR if coauthors else AuthorMatch.NAME_ONLY,
                         work_doi=rec.original_doi,
                         work_title=rec.title,
                         retraction_date=rec.retraction_date,
                         record_id=rec.record_id,
                         matched_name=matched_name,
+                        coauthors=coauthors,
                     )
                 )
         return out

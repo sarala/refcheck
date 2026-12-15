@@ -20,6 +20,8 @@ LOWER_IS_BETTER = (
     "api_calls",
     "api_errors",
     "failed",
+    "false_positive",
+    "per_control",
 )
 HIGHER_IS_BETTER = ("precision", "recall", "f1", "accuracy", "correct", "cache_hit_rate")
 

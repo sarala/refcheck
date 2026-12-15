@@ -42,4 +42,6 @@ min_topic_overlap = 0.2
 
 [c5]
 id_match_confidence = 0.8
+# Name match corroborated by a second manuscript author on the same Retraction Watch record.
+name_coauthor_confidence = 0.6
 name_match_confidence = 0.3

@@ -1,4 +1,7 @@
-"""Run reference resolution on a benchmark split and write results.json and summary.md.
+"""Run a benchmark split and write results.json and summary.md.
+
+`refs-oa-200` measures reference resolution; `synthetic-injection` measures checks C1 to C5
+(see refcheck.eval.checks_eval).
 
 Two input modes:
 - `jats`: the publisher's reference list with DOI, PMID and PMCID removed. Measures
@@ -26,8 +29,10 @@ import httpx
 
 from refcheck.cache import Cache, SqliteCache
 from refcheck.eval.align import align
+from refcheck.eval.checks_eval import run as run_checks_eval
 from refcheck.eval.datasets import DATASETS_DIR, GoldPaper, Paper, Split, load_set
 from refcheck.eval.metrics import PaperResult, aggregate, calibration_table, score_paper
+from refcheck.eval.synthetic import SET_NAME as SYNTHETIC_SET
 from refcheck.parsing.grobid import GrobidClient
 from refcheck.parsing.models import RawReference
 from refcheck.parsing.tei import parse_tei
@@ -169,10 +174,32 @@ def main() -> None:
     parser.add_argument("--tei-dir", type=Path, default=Path("eval/cache/tei"))
     parser.add_argument("--out", type=Path, default=RUNS_DIR)
     parser.add_argument("--datasets-dir", type=Path, default=DATASETS_DIR)
+    parser.add_argument(
+        "--retractions",
+        type=Path,
+        default=Path("eval/cache/retraction_watch.csv"),
+        help="Retraction Watch CSV (downloaded if missing; synthetic-injection only)",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("refcheck.resolvers").setLevel(logging.WARNING)
+
+    if args.set == SYNTHETIC_SET:
+        out = run_checks_eval(
+            Split(args.split),
+            args.limit,
+            args.cache,
+            args.out,
+            args.datasets_dir,
+            args.retractions,
+            _git_sha(),
+            mailto=os.environ.get("CROSSREF_MAILTO") or None,
+            api_key=os.environ.get("OPENALEX_API_KEY") or None,
+        )
+        print(out)
+        print((out / "summary.md").read_text())
+        return
 
     papers, gold = load_set(args.set, Split(args.split), args.datasets_dir)
     papers = papers[: args.limit] if args.limit else papers

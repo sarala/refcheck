@@ -84,6 +84,7 @@ class ManuscriptProfile(BaseModel):
 
 class AuthorMatch(StrEnum):
     OPENALEX_AUTHOR_ID = "openalex_author_id"
+    NAME_AND_COAUTHOR = "name_and_coauthor"  # name match, and another manuscript author too
     NAME_ONLY = "name_only"
 
 
@@ -98,6 +99,7 @@ class AuthorRetraction(BaseModel):
     retraction_date: dt.date | None = None
     record_id: str | None = None
     matched_name: str | None = None
+    coauthors: list[str] = Field(default_factory=list)
 
 
 class EnrichmentStats(BaseModel):

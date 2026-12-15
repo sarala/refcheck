@@ -306,7 +306,21 @@ def test_c5_id_match_is_review_and_name_match_is_info(cfg: ChecksConfig) -> None
             matched_name="Silvio S Peroni",
         ),
     ]
-    by_id, by_name = check_author_history(inp, cfg.c5)
+    inp.enrichment.author_retractions.append(
+        AuthorRetraction(
+            author_idx=1,
+            match=AuthorMatch.NAME_AND_COAUTHOR,
+            work_doi="10.1/r4",
+            matched_name="Silvio Peroni",
+            coauthors=["Ivan Heibi"],
+        )
+    )
+    by_id, by_coauthor, by_name = check_author_history(inp, cfg.c5)
+    assert (by_coauthor.code, by_coauthor.severity) == (
+        "author_retractions_name_and_coauthor",
+        Severity.REVIEW,
+    )
+    assert "Ivan Heibi" in by_coauthor.summary
     assert (by_id.code, by_id.severity, by_id.author_idx) == (
         "author_retractions",
         Severity.REVIEW,

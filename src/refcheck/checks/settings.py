@@ -44,6 +44,7 @@ class C4Config(BaseModel):
 
 class C5Config(BaseModel):
     id_match_confidence: float = Field(ge=0, le=1)
+    name_coauthor_confidence: float = Field(ge=0, le=1)
     name_match_confidence: float = Field(ge=0, le=1)
 
 

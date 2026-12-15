@@ -211,3 +211,20 @@ def test_name_only_retractions_when_author_has_no_id() -> None:
         (1, AuthorMatch.NAME_ONLY, "4036")  # the correction record 17269 is not a retraction
     }
     assert name_only[0].matched_name == "Andrew J Wakefield"
+
+
+def test_name_match_needs_a_coauthor_when_the_author_has_an_id() -> None:
+    authors = [("Andrew J Wakefield", "A7"), ("Simon Harry Murch", "A8"), ("Ivan Heibi", "A1")]
+    oa = FakeOpenAlex(works={f"doi:{MS_DOI}": _oa_work("W1", MS_DOI, authors)}, retracted=[])
+    result = asyncio.run(_enricher(oa, FakeCrossref({})).enrich(_manuscript(authors=[]), []))
+    matches = {(r.author_idx, r.match, r.record_id) for r in result.author_retractions}
+    assert matches == {
+        (0, AuthorMatch.NAME_AND_COAUTHOR, "4036"),
+        (1, AuthorMatch.NAME_AND_COAUTHOR, "4036"),
+    }
+    assert result.author_retractions[0].coauthors == ["Simon Harry Murch"]
+
+    # Alone, an author with an OpenAlex id gets no name-only matches.
+    oa.works[f"doi:{MS_DOI}"] = _oa_work("W1", MS_DOI, authors[:1])
+    result = asyncio.run(_enricher(oa, FakeCrossref({})).enrich(_manuscript(authors=[]), []))
+    assert result.author_retractions == []

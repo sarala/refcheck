@@ -1,7 +1,8 @@
 """C5: retracted works by the manuscript's authors.
 
-Matches by OpenAlex author id are reported as `review`; name-only matches from Retraction
-Watch are reported separately as `info` with low confidence and are never presented as fact.
+Matches by OpenAlex author id, or by name with a manuscript co-author also on the Retraction
+Watch record, are `review`. Name-only matches are reported separately as `info` with low
+confidence and are never presented as fact.
 """
 
 from refcheck.checks.models import (
@@ -66,6 +67,27 @@ def check_author_history(inp: CheckInput, cfg: C5Config) -> list[Flag]:
                 + _evidence(items),
                 author_idx=idx,
                 details={"match": match.value, "count": n},
+            )
+        elif match == AuthorMatch.NAME_AND_COAUTHOR:
+            coauthors = sorted({c for r in items for c in r.coauthors})
+            flag = Flag(
+                check_id="C5",
+                code="author_retractions_name_and_coauthor",
+                severity=Severity.REVIEW,
+                confidence=cfg.name_coauthor_confidence,
+                summary=(
+                    f"Retraction Watch lists {n} retracted {works} by "
+                    f"{items[0].matched_name or name} with {', '.join(coauthors)}, "
+                    + ("also an author" if len(coauthors) == 1 else "also authors")
+                    + " of this manuscript."
+                ),
+                explanation=(
+                    "Matched on first name and surname, corroborated by a shared co-author. "
+                    "Likely the same people, but not confirmed by an identifier."
+                ),
+                evidence=_evidence(items),
+                author_idx=idx,
+                details={"match": match.value, "count": n, "coauthors": coauthors},
             )
         else:
             matched = items[0].matched_name or name
