@@ -23,8 +23,8 @@ license = "CC-BY-4.0"
 pdf_url = "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.3002999&type=printable"
 
 [[paper]]
-slug = "qss_a_00155"
-pmcid = "PMC9520488"
-doi = "10.1162/qss_a_00155"
+slug = "pone.0270872"
+pmcid = "PMC9295990"
+doi = "10.1371/journal.pone.0270872"
 license = "CC-BY-4.0"
-pdf_url = "https://europepmc.org/articles/PMC9520488?pdf=render"
+pdf_url = "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0270872&type=printable"
