@@ -1,7 +1,8 @@
 name: eval
 
 # Manual benchmark run. GROBID TEI and API responses are cached between runs so a
-# re-run only pays for what changed. Results are uploaded as an artifact.
+# re-run only pays for what changed. Results are uploaded as an artifact; with
+# `baseline` set, the run is also pushed to an `eval-baseline/<run id>` branch for review.
 on:
   workflow_dispatch:
     inputs:
@@ -17,9 +18,13 @@ on:
       limit:
         description: First N papers (empty for all)
         default: ""
+      baseline:
+        description: Push the run to an eval-baseline branch
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write  # only used by the baseline step
 
 jobs:
   eval:
@@ -40,7 +45,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked
       - name: Restore eval cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: eval/cache
           key: eval-cache-${{ inputs.set }}-${{ github.run_id }}
@@ -62,9 +67,23 @@ jobs:
         run: |
           uv run python -m refcheck.eval.run --set "$SET" --split "$SPLIT" --parser "$PARSER" \
             ${LIMIT:+--limit "$LIMIT"} | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: eval-run
           path: eval/runs/
           retention-days: 30
+      - name: Push baseline branch
+        if: inputs.baseline && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: eval-baseline/${{ github.run_id }}
+        run: |
+          run_dir=$(find eval/runs -mindepth 1 -maxdepth 1 -type d ! -name baselines)
+          mv "$run_dir" eval/runs/baselines/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -f eval/runs/baselines
+          git commit -m "Add eval baseline from run ${{ github.run_id }}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"

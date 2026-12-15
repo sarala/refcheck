@@ -57,9 +57,11 @@ def test_gives_up_after_max_retries() -> None:
     api = _api(httpx.MockTransport(lambda r: httpx.Response(503)))
     with pytest.raises(ApiError, match="after 3 attempts"):
         _get(api)
+    assert api._usage.errors == {"test.lookup.503": 1}
 
 
 def test_client_errors_are_not_retried() -> None:
     api = _api(httpx.MockTransport(lambda r: httpx.Response(400)))
     with pytest.raises(ApiError, match="returned 400"):
         _get(api)
+    assert api._usage.errors == {"test.lookup.400": 1}

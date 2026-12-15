@@ -18,7 +18,7 @@ make eval SET=refs-oa-200 SPLIT=test PARSER=grobid   # end to end, needs GROBID_
 make eval-compare BASE=eval/runs/<base> HEAD=eval/runs/<head>
 ```
 
-End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GROBID as a service container and keeps `eval/cache/` between runs.
+End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GROBID as a service container and keeps `eval/cache/` between runs. With `baseline` checked, the run is pushed to an `eval-baseline/<run id>` branch so it can be reviewed and merged into `runs/baselines/`.
 
 ## Metrics
 
@@ -28,4 +28,4 @@ End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GR
 - **ece**: expected calibration error of the confidence of scorable matches.
 - **parse_\***: GROBID references aligned to gold and field accuracy (grobid mode).
 - **latency, api_calls, cache_hit_rate, \*_cost_usd_per_paper**: cost is at the paid price with a cold cache.
-- **api_errors**: non-zero means rate limits or outages affected the run.
+- **api_errors**: non-zero means rate limits or outages affected the run; `api_errors.<source>.<kind>.<status>` breaks them down.

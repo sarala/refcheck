@@ -46,8 +46,12 @@ class PaperResult(BaseModel):
     error: str | None = None
 
 
+# Publisher XML sometimes types a DOI's hyphen as a dash; registered DOIs use "-".
+_DASHES = str.maketrans(dict.fromkeys("\u2010\u2011\u2012\u2013\u2014\u2212", "-"))
+
+
 def _doi(value: str | None) -> str | None:
-    return html.unescape(value).strip().lower() if value else None
+    return html.unescape(value).strip().lower().translate(_DASHES) if value else None
 
 
 def score_paper(
@@ -210,7 +214,13 @@ def aggregate(papers: list[PaperResult], search_cost_usd: float) -> dict[str, fl
         metrics[f"api_calls.{k}"] = calls[k]
     metrics["cache_hit_rate"] = _ratio(hits, hits + total_calls)
     # Non-zero means a rate limit or outage affected the run: results are not comparable.
-    metrics["api_errors"] = sum(sum(p.stats.api_errors.values()) for p in papers)
+    errors: dict[str, int] = {}
+    for p in papers:
+        for k, v in p.stats.api_errors.items():
+            errors[k] = errors.get(k, 0) + v
+    metrics["api_errors"] = sum(errors.values())
+    for k in sorted(errors):
+        metrics[f"api_errors.{k}"] = errors[k]
     searches = sum(p.stats.openalex_searches for p in papers)
     metrics["openalex_searches_per_paper"] = _ratio(searches, len(papers))
     # Paid-price equivalent with a cold cache, so runs compare whatever was cached.
