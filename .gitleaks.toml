@@ -1,0 +1,9 @@
+# Default rules. Allowlist only proven false positives, with a reason.
+title = "refcheck gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder values in the example env file"
+paths = ['''^\.env\.example$''']
