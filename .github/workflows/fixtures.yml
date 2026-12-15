@@ -36,6 +36,7 @@ jobs:
           exit 1
       - run: uv run python scripts/make_tei_fixtures.py --grobid http://localhost:8070 --out fixtures-out
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: parsing-fixtures
           path: fixtures-out/
