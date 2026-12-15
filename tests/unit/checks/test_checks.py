@@ -342,3 +342,23 @@ def test_run_checks_sorts_by_severity(cfg: ChecksConfig) -> None:
     result = run_checks(inp, cfg)
     assert [f.severity for f in result.flags] == [Severity.HIGH, Severity.INFO]
     assert "self_citation_share" in result.metrics
+
+
+def test_c2_title_only_disagreement_is_not_a_mismatch(cfg: ChecksConfig) -> None:
+    # Title-less styles (e.g. chemistry): the parsed "title" is the journal abbreviation.
+    record = ScoredCandidate(
+        candidate=Candidate(sources=[Source.CROSSREF], doi="10.1021/x", title="A real title"),
+        features=Features(title=0.1, first_author=1.0, year=1.0, volume_pages=1.0),
+        score=0.57,
+        via=Method.DOI,
+    )
+    res = ResolvedReference(
+        idx=0,
+        status=MatchStatus.AMBIGUOUS,
+        method=Method.SEARCH,
+        confidence=0.57,
+        candidates=[record],
+        decision_path=["doi: found, metadata disagrees (score 0.57)", "decision: ambiguous"],
+    )
+    [flag] = _c2({"doi": "10.1021/x", "title": "Chem. Rev."}, res, cfg)
+    assert (flag.code, flag.severity) == ("incomplete_reference", Severity.INFO)

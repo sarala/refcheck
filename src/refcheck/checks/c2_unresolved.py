@@ -31,6 +31,18 @@ def _candidates(candidates: list[ScoredCandidate]) -> list[Evidence]:
     return out
 
 
+def _other_fields_agree(sc: ScoredCandidate) -> bool:
+    """At least two of first author, year, venue and volume/pages agree with the DOI record."""
+    f = sc.features
+    agree = [
+        f.first_author is not None and f.first_author >= 0.8,
+        f.year is not None and f.year >= 1.0,
+        f.venue is not None and f.venue >= 0.8,
+        f.volume_pages is not None and f.volume_pages >= 0.8,
+    ]
+    return sum(agree) >= 2
+
+
 def _looks_like_article(ref: RawReference) -> bool:
     return bool(ref.title and ref.venue and ref.year)
 
@@ -64,14 +76,15 @@ def _doi_flag(ref: RawReference, res: ResolvedReference, cited: str, encoded: bo
     else:
         title = via_doi.features.title
         found = clean_title(via_doi.candidate.title)
-        if title is None or not ref.title:
-            # No parsed title (a garbled or split reference): the DOI cannot be confirmed.
+        if title is None or not ref.title or _other_fields_agree(via_doi):
+            # No usable title (a garbled, split or title-less reference), or the title is the
+            # only disagreement: the DOI cannot be confirmed, but nothing contradicts it.
             if matched:
                 return None
             code, severity, confidence = "incomplete_reference", Severity.INFO, 0.4
             summary = (
-                f'Reference {n} is incomplete: its DOI points to "{found[:100]}", but the '
-                "reference has no title to confirm it."
+                f'Reference {n} could not be confirmed: its DOI points to "{found[:100]}", '
+                "but the reference has no matching title."
             )
         elif matched:
             code, severity, confidence = "doi_mismatch", Severity.REVIEW, res.confidence
