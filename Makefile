@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test test-integration migrate run
+.PHONY: check lint typecheck test test-integration migrate run eval eval-compare
 
 check: lint typecheck test
 
@@ -21,3 +21,13 @@ migrate:
 
 run:
 	uv run uvicorn refcheck.api.app:app --reload
+
+SET ?= refs-oa-200
+SPLIT ?= dev
+PARSER ?= jats
+
+eval:
+	uv run python -m refcheck.eval.run --set $(SET) --split $(SPLIT) --parser $(PARSER)
+
+eval-compare:
+	uv run python -m refcheck.eval.compare $(BASE) $(HEAD)

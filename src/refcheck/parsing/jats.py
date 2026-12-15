@@ -79,9 +79,32 @@ def _ids(citation: Element) -> dict[str, str]:
     return ids
 
 
+_SKIP_IN_RAW = {"pub-id", "ext-link", "comment", "uri"}
+
+
+def _join(a: str, b: str) -> str:
+    # Adjacent elements with no separator ("Ivanov" + "A") get a space; punctuation does not.
+    if a and b and a[-1].isalnum() and b[0].isalnum():
+        return f"{a} {b}"
+    return a + b
+
+
+def _spaced_text(el: Element) -> str:
+    """Element text as printed: "Ivanov A" rather than "IvanovA", identifiers left out."""
+    text = el.text or ""
+    for child in el:
+        if child.tag not in _SKIP_IN_RAW:
+            text = _join(text, _spaced_text(child))
+        text = _join(text, child.tail or "")
+    return text
+
+
 def _raw_text(citation: Element) -> str | None:
     string = citation.find("named-content[@content-type='citation-string']")
-    return _text(string if string is not None else citation)
+    if string is not None:
+        return _text(string)
+    value = _WS.sub(" ", _spaced_text(citation)).strip()
+    return value or None
 
 
 def _reference(idx: int, ref: Element) -> RawReference | None:

@@ -7,6 +7,7 @@ import httpx
 
 from refcheck.cache import Cache
 from refcheck.resolvers.crossref import CrossrefClient
+from refcheck.resolvers.http import ApiUsage
 from refcheck.resolvers.linker import ReferenceLinker
 from refcheck.resolvers.openalex import OpenAlexClient
 from refcheck.resolvers.settings import ResolutionConfig
@@ -39,8 +40,10 @@ class HttpResolverFactory:
                 base_url=oa_cfg.base_url, timeout=oa_cfg.timeout_seconds, headers=headers
             ) as oa_http,
         ):
+            usage = ApiUsage()
             yield ReferenceLinker(
-                CrossrefClient(cr_http, self._cache, cr_cfg, self._mailto),
-                OpenAlexClient(oa_http, self._cache, oa_cfg, self._api_key),
+                CrossrefClient(cr_http, self._cache, cr_cfg, self._mailto, usage),
+                OpenAlexClient(oa_http, self._cache, oa_cfg, self._api_key, usage),
                 self._config,
+                usage,
             )

@@ -35,9 +35,10 @@ token.json
 *.pdf
 !tests/fixtures/**/*.pdf
 
-# Eval runs (only baselines are committed)
+# Eval runs (only baselines are committed) and caches (kept by actions/cache)
 eval/runs/*
 !eval/runs/baselines/
+eval/cache/
 
 # Python
 __pycache__/

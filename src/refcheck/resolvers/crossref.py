@@ -7,7 +7,7 @@ from urllib.parse import quote
 import httpx
 
 from refcheck.cache import Cache
-from refcheck.resolvers.http import CachedApi, RateLimiter
+from refcheck.resolvers.http import ApiUsage, CachedApi, RateLimiter
 from refcheck.resolvers.models import Candidate, Source
 from refcheck.resolvers.normalize import clean_doi
 from refcheck.resolvers.settings import CrossrefConfig
@@ -57,9 +57,12 @@ class CrossrefClient:
         cache: Cache,
         config: CrossrefConfig,
         mailto: str | None,
+        usage: ApiUsage | None = None,
     ) -> None:
         limits = config.polite if mailto else config.public
-        self._api = CachedApi("crossref", http, cache, config.cache_ttl_seconds, config.max_retries)
+        self._api = CachedApi(
+            "crossref", http, cache, config.cache_ttl_seconds, config.max_retries, usage
+        )
         self._lookup_limiter = RateLimiter(limits.lookup_rps, limits.concurrency)
         self._query_limiter = RateLimiter(limits.query_rps, limits.concurrency)
         self._polite = {"mailto": mailto} if mailto else {}

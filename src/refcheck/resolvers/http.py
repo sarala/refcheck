@@ -46,6 +46,24 @@ class ApiError(RuntimeError):
     pass
 
 
+class ApiUsage:
+    """Counts network calls and cache hits per `source.kind`, for cost and eval reports."""
+
+    def __init__(self) -> None:
+        self.network: dict[str, int] = {}
+        self.cache_hits: dict[str, int] = {}
+        self.errors: dict[str, int] = {}
+
+    def record_error(self, source: str, kind: str) -> None:
+        key = f"{source}.{kind}"
+        self.errors[key] = self.errors.get(key, 0) + 1
+
+    def record(self, source: str, kind: str, cache_hit: bool) -> None:
+        counts = self.cache_hits if cache_hit else self.network
+        key = f"{source}.{kind}"
+        counts[key] = counts.get(key, 0) + 1
+
+
 class CachedApi:
     """GET JSON with a read-through cache. 404 is cached as None."""
 
@@ -56,8 +74,10 @@ class CachedApi:
         cache: Cache,
         cache_ttl_seconds: int,
         max_retries: int,
+        usage: ApiUsage | None = None,
     ) -> None:
         self.name = name
+        self._usage = usage or ApiUsage()
         self._http = http
         self._cache = cache
         self._ttl = cache_ttl_seconds
@@ -74,6 +94,7 @@ class CachedApi:
     ) -> dict[str, Any] | None:
         key = f"refcheck:{self.name}:{cache_key}"
         cached = await asyncio.to_thread(self._cache.get, key)
+        self._usage.record(self.name, kind, cache_hit=cached is not None)
         if cached is not None:
             log.debug("resolver call", extra={"source": self.name, "kind": kind, "cache": "hit"})
             loaded: dict[str, Any] | None = json.loads(cached)
@@ -97,10 +118,12 @@ class CachedApi:
                     return body
                 if response.status_code not in RETRY_STATUSES:
                     self._log(kind, status, start)
+                    self._usage.record_error(self.name, kind)
                     raise ApiError(f"{self.name} {kind} returned {status}")
             self._log(kind, status, start)
             if attempt < self._max_retries:
                 await asyncio.sleep(_backoff(attempt, retry_after))
+        self._usage.record_error(self.name, kind)
         raise ApiError(f"{self.name} {kind} failed after {self._max_retries + 1} attempts")
 
     def _log(self, kind: str, status: str, start: float) -> None:

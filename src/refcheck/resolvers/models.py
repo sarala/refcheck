@@ -80,3 +80,9 @@ class ResolutionStats(BaseModel):
     unresolved: int = 0
     openalex_searches: int = 0
     openalex_budget_exhausted: bool = False
+    # Network calls and cache hits keyed by "source.kind", e.g. "crossref.search".
+    api_calls: dict[str, int] = Field(default_factory=dict)
+    cache_hits: dict[str, int] = Field(default_factory=dict)
+    api_errors: dict[str, int] = Field(default_factory=dict)
+    # Paid-price equivalent of the OpenAlex searches made (cache hits are free).
+    openalex_cost_usd: float = 0.0

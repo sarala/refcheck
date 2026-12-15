@@ -1,0 +1,70 @@
+name: eval
+
+# Manual benchmark run. GROBID TEI and API responses are cached between runs so a
+# re-run only pays for what changed. Results are uploaded as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: Benchmark set
+        default: refs-oa-200
+      split:
+        description: dev or test
+        default: dev
+      parser:
+        description: jats (resolution only) or grobid (PDF end to end)
+        default: grobid
+      limit:
+        description: First N papers (empty for all)
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    services:
+      grobid:
+        image: grobid/grobid:0.9.1-crf
+        ports: ["8070:8070"]
+    env:
+      GROBID_URL: http://localhost:8070
+      CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - name: Restore eval cache
+        uses: actions/cache@v4
+        with:
+          path: eval/cache
+          key: eval-cache-${{ inputs.set }}-${{ github.run_id }}
+          restore-keys: eval-cache-${{ inputs.set }}-
+      - name: Wait for GROBID
+        if: inputs.parser == 'grobid'
+        run: |
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8070/api/isalive && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Run
+        env:
+          SET: ${{ inputs.set }}
+          SPLIT: ${{ inputs.split }}
+          PARSER: ${{ inputs.parser }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          uv run python -m refcheck.eval.run --set "$SET" --split "$SPLIT" --parser "$PARSER" \
+            ${LIMIT:+--limit "$LIMIT"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-run
+          path: eval/runs/
+          retention-days: 30

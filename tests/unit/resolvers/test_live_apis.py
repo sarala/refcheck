@@ -84,3 +84,15 @@ def test_every_candidate_is_explained(resolved: dict[int, ResolvedReference]) ->
     for r in resolved.values():
         assert r.decision_path
         assert all(c.features.title is not None or c.score == 0 for c in r.candidates)
+
+
+def test_usage_is_counted(fast_config: ResolutionConfig) -> None:
+    async def run() -> dict[str, int]:
+        factory = HttpResolverFactory(fast_config, MemoryCache(), None, None)
+        async with factory.open() as linker:
+            _, stats = await linker.resolve_all([refs.PMID_OK])
+        return stats.api_calls
+
+    with recorder().use_cassette("resolve_pone_0217918.yaml", allow_playback_repeats=True):
+        calls = asyncio.run(run())
+    assert calls == {"openalex.lookup": 1}

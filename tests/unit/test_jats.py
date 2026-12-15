@@ -29,6 +29,11 @@ def test_standard_jats_markup() -> None:
 
     assert fang.authors[0].surname == "Fang"
     assert (fang.first_page, fang.doi) == ("17028", "10.1073/pnas.1212247109")
+    # Printed text: name parts spaced, identifier links left out.
+    assert fang.raw_text == (
+        "Fang FC. Misconduct accounts for the majority of retracted scientific publications. "
+        "PNAS. 2012;109:17028."
+    )
 
 
 def test_europe_pmc_rendition() -> None:

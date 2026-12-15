@@ -58,3 +58,4 @@ rps = 8
 concurrency = 4
 # Search calls cost $0.001 each against the free $1/day key budget. Lookups are free.
 max_searches_per_job = 150
+search_cost_usd = 0.001
