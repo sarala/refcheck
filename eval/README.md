@@ -28,4 +28,4 @@ End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GR
 - **ece**: expected calibration error of the confidence of scorable matches.
 - **parse_\***: GROBID references aligned to gold and field accuracy (grobid mode).
 - **latency, api_calls, cache_hit_rate, \*_cost_usd_per_paper**: cost is at the paid price with a cold cache.
-- **api_errors**: non-zero means rate limits or outages affected the run; `api_errors.<source>.<kind>.<status>` breaks them down.
+- **api_errors**: non-zero means rate limits or outages affected the run; `api_errors.<source>.<kind>.<status>` breaks them down, and `refs_with_api_errors` counts scorable references whose lookup or search failed (flagged `api_error` in `results.json`, with the `decision_path`).

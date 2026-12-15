@@ -32,6 +32,9 @@ class RefOutcome(BaseModel):
     outcome: Outcome
     doi_in_input: bool = False
     top_candidate_correct: bool = False
+    # True when a lookup or search for this reference failed after retries.
+    api_error: bool = False
+    decision_path: list[str] = Field(default_factory=list)
 
 
 class PaperResult(BaseModel):
@@ -52,6 +55,11 @@ _DASHES = str.maketrans(dict.fromkeys("\u2010\u2011\u2012\u2013\u2014\u2212", "-
 
 def _doi(value: str | None) -> str | None:
     return html.unescape(value).strip().lower().translate(_DASHES) if value else None
+
+
+def _api_error(path: list[str]) -> bool:
+    # Failures that can change the decision; a failed OpenAlex id enrichment cannot.
+    return any(s.endswith("failed") and not s.startswith("openalex id:") for s in path)
 
 
 def score_paper(
@@ -87,6 +95,8 @@ def score_paper(
                 outcome=outcome,
                 doi_in_input=bool(pred_refs[p_idx].doi),
                 top_candidate_correct=gold_doi is not None and top == gold_doi,
+                api_error=_api_error(res.decision_path),
+                decision_path=res.decision_path,
             )
         )
 
@@ -179,6 +189,8 @@ def aggregate(papers: list[PaperResult], search_cost_usd: float) -> dict[str, fl
             sum(r.top_candidate_correct for r in abstained), len(abstained)
         ),
         "ece": _ece(refs),
+        # Scorable references whose lookup or search failed; their outcome may be degraded.
+        "refs_with_api_errors": sum(r.api_error and r.outcome != Outcome.NO_GOLD for r in refs),
     }
 
     fields: dict[str, int] = {}
