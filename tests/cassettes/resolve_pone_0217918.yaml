@@ -1,0 +1,2252 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1371/journal.pone.0170056
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work\", \"message-version\":
+        \"1.0.0\", \"message\": {\"indexed\": {\"date-parts\": [[2026, 9, 29]], \"date-time\":
+        \"2026-09-29T17:37:08Z\", \"timestamp\": 1790703428310, \"version\": \"4.1.0\"},
+        \"reference-count\": 22, \"publisher\": \"Public Library of Science (PLoS)\",
+        \"issue\": \"1\", \"content-domain\": {\"domain\": [\"www.plosone.org\"],
+        \"crossmark-restriction\": false}, \"short-container-title\": [\"PLoS ONE\"],
+        \"DOI\": \"10.1371/journal.pone.0170056\", \"type\": \"journal-article\",
+        \"created\": {\"date-parts\": [[2017, 1, 20]], \"date-time\": \"2017-01-20T18:34:44Z\",
+        \"timestamp\": 1484937284000}, \"page\": \"e0170056\", \"update-policy\":
+        \"https://doi.org/10.1371/journal.pone.corrections_policy\", \"source\": \"Crossref\",
+        \"is-referenced-by-count\": 21, \"title\": [\"Review and Analysis of Publication
+        Trends over Three Decades in Three High Impact Medicine Journals\"], \"prefix\":
+        \"10.1371\", \"volume\": \"12\", \"author\": [{\"given\": \"Alexander\", \"family\":
+        \"Ivanov\", \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"Beata A.\", \"family\": \"Kaczkowska\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Saadat A.\", \"family\": \"Khan\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"Jean\", \"family\": \"Ho\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Morteza\",
+        \"family\": \"Tavakol\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Ashok\", \"family\":
+        \"Prasad\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"Geetha\", \"family\": \"Bhumireddy\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Allan F.\", \"family\": \"Beall\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"Igor\", \"family\": \"Klem\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Parag\", \"family\": \"Mehta\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"William
+        M.\", \"family\": \"Briggs\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Terrence J.\", \"family\":
+        \"Sacchi\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"John F.\", \"family\": \"Heitner\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}], \"member\": \"340\", \"published-online\": {\"date-parts\":
+        [[2017, 1, 20]]}, \"container-title\": [\"PLOS ONE\"], \"original-title\":
+        [], \"language\": \"en\", \"deposited\": {\"date-parts\": [[2020, 5, 9]],
+        \"date-time\": \"2020-05-09T12:58:06Z\", \"timestamp\": 1589029086000}, \"score\":
+        1, \"resource\": {\"primary\": {\"URL\": \"https://dx.plos.org/10.1371/journal.pone.0170056\"}},
+        \"subtitle\": [], \"editor\": [{\"given\": \"Pablo\", \"family\": \"Dorta-Gonz\xE1lez\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"editor\"}]}], \"short-title\": [], \"issued\": {\"date-parts\": [[2017,
+        1, 20]]}, \"references-count\": 22, \"journal-issue\": {\"issue\": \"1\",
+        \"published-online\": {\"date-parts\": [[2017, 1, 20]]}}, \"URL\": \"https://doi.org/10.1371/journal.pone.0170056\",
+        \"relation\": {}, \"ISSN\": [\"1932-6203\"], \"issn-type\": [{\"value\": \"1932-6203\",
+        \"type\": \"electronic\"}], \"subject\": [], \"published\": {\"date-parts\":
+        [[2017, 1, 20]]}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '3406'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:48 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1136/jme.2010.040964
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work\", \"message-version\":
+        \"1.0.0\", \"message\": {\"indexed\": {\"date-parts\": [[2026, 12, 8]], \"date-time\":
+        \"2026-12-08T20:36:15Z\", \"timestamp\": 1796762175299, \"version\": \"4.11.3\"},
+        \"reference-count\": 12, \"publisher\": \"BMJ\", \"issue\": \"9\", \"content-domain\":
+        {\"domain\": [], \"crossmark-restriction\": false}, \"short-container-title\":
+        [\"J Med Ethics\"], \"accepted\": {\"date-parts\": [[2011, 3, 10]]}, \"published-print\":
+        {\"date-parts\": [[2011, 9]]}, \"DOI\": \"10.1136/jme.2010.040964\", \"type\":
+        \"journal-article\", \"created\": {\"date-parts\": [[2011, 4, 13]], \"date-time\":
+        \"2011-04-13T02:23:20Z\", \"timestamp\": 1302661400000}, \"page\": \"567-570\",
+        \"source\": \"Crossref\", \"is-referenced-by-count\": 213, \"title\": [\"Why
+        and how do journals retract articles? An analysis of Medline retractions 1988\u20132008\"],
+        \"prefix\": \"10.1136\", \"volume\": \"37\", \"author\": [{\"given\": \"Elizabeth\",
+        \"family\": \"Wager\", \"sequence\": \"first\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Peter\", \"family\":
+        \"Williams\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}], \"member\": \"239\", \"published-online\": {\"date-parts\":
+        [[2011, 4, 12]]}, \"container-title\": [\"Journal of Medical Ethics\"], \"original-title\":
+        [], \"language\": \"en\", \"deposited\": {\"date-parts\": [[2024, 5, 23]],
+        \"date-time\": \"2024-05-23T16:44:58Z\", \"timestamp\": 1716482698000}, \"score\":
+        1, \"resource\": {\"primary\": {\"URL\": \"https://jme.bmj.com/lookup/doi/10.1136/jme.2010.040964\"}},
+        \"subtitle\": [], \"short-title\": [], \"issued\": {\"date-parts\": [[2011,
+        4, 12]]}, \"references-count\": 12, \"journal-issue\": {\"issue\": \"9\",
+        \"published-online\": {\"date-parts\": [[2011, 8, 19]]}, \"published-print\":
+        {\"date-parts\": [[2011, 9]]}}, \"alternative-id\": [\"10.1136/jme.2010.040964\"],
+        \"URL\": \"https://doi.org/10.1136/jme.2010.040964\", \"relation\": {}, \"ISSN\":
+        [\"0306-6800\", \"1473-4257\"], \"issn-type\": [{\"value\": \"0306-6800\",
+        \"type\": \"print\"}, {\"value\": \"1473-4257\", \"type\": \"electronic\"}],
+        \"subject\": [], \"published\": {\"date-parts\": [[2011, 4, 12]]}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '2031'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:48 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/pmid:11099018?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"id": "https://openalex.org/W1659584642", "doi": "https://doi.org/10.1038/35042753",
+        "title": "Fraud: retracted articles are still being cited", "authorships":
+        [{"author_position": "first", "author": {"id": "https://openalex.org/A5014107018",
+        "display_name": "Juan Miguel Campanario", "type": null, "orcid": "https://orcid.org/0000-0003-2382-7783",
+        "observed_orcids": ["https://orcid.org/0000-0003-2382-7783"]}, "acted_on_behalf_of":
+        [], "is_corresponding": true, "contributor_roles": [], "raw_orcid": null}],
+        "publication_year": 2000, "primary_location": {"id": "doi:10.1038/35042753",
+        "doi": "https://doi.org/10.1038/35042753", "is_oa": false, "landing_page_url":
+        "https://doi.org/10.1038/35042753", "pdf_url": null, "source": {"id": "https://openalex.org/S137773608",
+        "display_name": "Nature", "issn_l": "0028-0836", "issn": ["0028-0836", "1476-4687"],
+        "is_oa": false, "is_in_doaj": false, "is_core": true, "is_suspected_hijacked":
+        false, "listed_in": ["anvur-class-a", "anvur-scientific", "cwts-core", "dongbi-a",
+        "doyens", "erih-plus", "jufo-3", "ki-jl-3", "medline", "norway-2", "poland-200",
+        "russia-white-list-1", "vabb-shw"], "host_organization": "https://openalex.org/P4310319908",
+        "host_organization_name": "Nature Portfolio", "host_organization_lineage":
+        ["https://openalex.org/P4310319908", "https://openalex.org/P4310319965"],
+        "host_organization_lineage_names": ["Nature Portfolio", "Springer Nature"],
+        "type": "journal"}, "license_id": null, "version": "publishedVersion", "is_accepted":
+        true, "is_published": true, "raw_source_name": "Nature", "raw_type": "journal-article"},
+        "biblio": {"volume": "408", "issue": "6810", "first_page": "288", "last_page":
+        "288"}, "type": "article"}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a2769e087b50c4-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '1698'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:48 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306408"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306408"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4989686'
+      x-ratelimit-remaining-usd:
+      - '498.9686'
+      x-ratelimit-reset:
+      - '72792'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.9999/not.a.real.doi
+  response:
+    body:
+      string: Resource not found.
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-type:
+      - text/plain
+      date:
+      - Tue, 15 Dec 2026 03:46:48 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      transfer-encoding:
+      - chunked
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Wager+E%2C+Williams+P.+Why+and+how+do+journals+retract+articles%3F+An+analysis+of+Medline+retractions+1988-2008.+J+Med+Ethics.+2011%3B37%289%29%3A567-70.&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work-list\", \"message-version\":
+        \"1.0.0\", \"message\": {\"facets\": {}, \"total-results\": 52356, \"items\":
+        [{\"short-container-title\": [\"J Med Ethics\"], \"DOI\": \"10.1136/jme.2010.040964\",
+        \"type\": \"journal-article\", \"page\": \"567-570\", \"title\": [\"Why and
+        how do journals retract articles? An analysis of Medline retractions 1988\u20132008\"],
+        \"volume\": \"37\", \"author\": [{\"given\": \"Elizabeth\", \"family\": \"Wager\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Peter\", \"family\": \"Williams\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}],
+        \"container-title\": [\"Journal of Medical Ethics\"], \"issued\": {\"date-parts\":
+        [[2011, 4, 12]]}}, {\"short-container-title\": [\"Sci Eng Ethics\"], \"DOI\":
+        \"10.1007/s11948-011-9292-0\", \"type\": \"journal-article\", \"page\": \"1-11\",
+        \"title\": [\"Exploring Why and How Journal Editors Retract Articles: Findings
+        From a Qualitative Study\"], \"volume\": \"19\", \"author\": [{\"given\":
+        \"Peter\", \"family\": \"Williams\", \"sequence\": \"first\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Elizabeth\", \"family\":
+        \"Wager\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}], \"container-title\": [\"Science and Engineering
+        Ethics\"], \"issued\": {\"date-parts\": [[2011, 7, 15]]}}, {\"short-container-title\":
+        [\"J Med Ethics\"], \"DOI\": \"10.1136/jme.2011.043133\", \"type\": \"journal-article\",
+        \"page\": \"688-692\", \"title\": [\"Retractions in the medical literature:
+        how many patients are put at risk by flawed research?\"], \"volume\": \"37\",
+        \"author\": [{\"given\": \"R Grant\", \"family\": \"Steen\", \"sequence\":
+        \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}],
+        \"container-title\": [\"Journal of Medical Ethics\"], \"issued\": {\"date-parts\":
+        [[2011, 5, 17]]}}, {\"short-container-title\": [\"J Med Ethics\"], \"DOI\":
+        \"10.1136/jme.2010.038125\", \"type\": \"journal-article\", \"page\": \"113-117\",
+        \"title\": [\"Retractions in the scientific literature: do authors deliberately
+        commit research fraud?\"], \"volume\": \"37\", \"author\": [{\"given\": \"R
+        Grant\", \"family\": \"Steen\", \"sequence\": \"first\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}], \"container-title\": [\"Journal of
+        Medical Ethics\"], \"issued\": {\"date-parts\": [[2010, 11, 15]]}}, {\"short-container-title\":
+        [\"BMJ\"], \"DOI\": \"10.1136/bmj.e2019\", \"type\": \"journal-article\",
+        \"page\": \"e2019-e2019\", \"title\": [\"Anaesthetics journals retract further
+        articles after ethics approval is found lacking\"], \"volume\": \"344\", \"author\":
+        [{\"given\": \"I.\", \"family\": \"Torjesen\", \"sequence\": \"first\", \"role\":
+        [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}], \"container-title\":
+        [\"BMJ\"], \"issued\": {\"date-parts\": [[2012, 3, 13]]}}], \"items-per-page\":
+        5, \"query\": {\"start-index\": 0, \"search-terms\": null}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '2769'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:48 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1371/journal.pone.0170056?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W2575582622\", \"doi\": \"https://doi.org/10.1371/journal.pone.0170056\",
+        \"title\": \"Review and Analysis of Publication Trends over Three Decades
+        in Three High Impact Medicine Journals\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5100691772\", \"display_name\":
+        \"Alexander V. Ivanov\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-2733-9584\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-2733-9584\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/data-curation\",
+        \"display_name\": \"Data curation\"}, {\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/resources\",
+        \"display_name\": \"Resources\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/validation\",
+        \"display_name\": \"Validation\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5084944396\",
+        \"display_name\": \"Beata A. Kaczkowska\", \"type\": null, \"orcid\": null,
+        \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/software\",
+        \"display_name\": \"Software\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5076303661\",
+        \"display_name\": \"Saadat Khan\", \"type\": null, \"orcid\": \"https://orcid.org/0009-0003-2863-6190\",
+        \"observed_orcids\": [\"https://orcid.org/0009-0003-2863-6190\", \"https://orcid.org/0000-0001-6494-4068\"]},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5112076991\", \"display_name\": \"Jean Ho\", \"type\":
+        null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5013835065\",
+        \"display_name\": \"Morteza Tavakol\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [{\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5022099294\",
+        \"display_name\": \"Ashok Prasad\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-1123-1950\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-1123-1950\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5044388457\",
+        \"display_name\": \"Geetha P. Bhumireddy\", \"type\": null, \"orcid\": null,
+        \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5011547356\",
+        \"display_name\": \"Allan F. Beall\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5079059959\", \"display_name\": \"Igor Klem\", \"type\":
+        null, \"orcid\": \"https://orcid.org/0000-0001-7113-9470\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0001-7113-9470\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}], \"raw_orcid\": null}, {\"author_position\":
+        \"middle\", \"author\": {\"id\": \"https://openalex.org/A5084139649\", \"display_name\":
+        \"Parag H. Mehta\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-6217-002X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-6217-002X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/project-administration\",
+        \"display_name\": \"Project administration\"}], \"raw_orcid\": null}, {\"author_position\":
+        \"middle\", \"author\": {\"id\": \"https://openalex.org/A5066514476\", \"display_name\":
+        \"William Matthew Briggs\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-8260-8244\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-8260-8244\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/validation\",
+        \"display_name\": \"Validation\"}], \"raw_orcid\": null}, {\"author_position\":
+        \"middle\", \"author\": {\"id\": \"https://openalex.org/A5073218429\", \"display_name\":
+        \"Terrence J. Sacchi\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [{\"id\": \"https://openalex.org/contributor-roles/project-administration\",
+        \"display_name\": \"Project administration\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/validation\",
+        \"display_name\": \"Validation\"}], \"raw_orcid\": null}, {\"author_position\":
+        \"last\", \"author\": {\"id\": \"https://openalex.org/A5043658281\", \"display_name\":
+        \"John F. Heitner\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": true, \"contributor_roles\":
+        [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\", \"display_name\":
+        \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/project-administration\",
+        \"display_name\": \"Project administration\"}, {\"id\": \"https://openalex.org/contributor-roles/resources\",
+        \"display_name\": \"Resources\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/validation\",
+        \"display_name\": \"Validation\"}], \"raw_orcid\": null}], \"publication_year\":
+        2017, \"primary_location\": {\"id\": \"doi:10.1371/journal.pone.0170056\",
+        \"doi\": \"https://doi.org/10.1371/journal.pone.0170056\", \"is_oa\": true,
+        \"landing_page_url\": \"https://doi.org/10.1371/journal.pone.0170056\", \"pdf_url\":
+        \"https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0170056&type=printable\",
+        \"source\": {\"id\": \"https://openalex.org/S202381698\", \"display_name\":
+        \"PLoS ONE\", \"issn_l\": \"1932-6203\", \"issn\": [\"1932-6203\"], \"is_oa\":
+        true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"doaj\", \"dongbi-c\", \"doyens\", \"erih-plus\", \"jufo-1\", \"ki-jl-1\",
+        \"medline\", \"norway-1\", \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"],
+        \"host_organization\": \"https://openalex.org/P4310315706\", \"host_organization_name\":
+        \"Public Library of Science\", \"host_organization_lineage\": [\"https://openalex.org/P4310315706\"],
+        \"host_organization_lineage_names\": [\"Public Library of Science\"], \"type\":
+        \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\", \"version\":
+        \"publishedVersion\", \"is_accepted\": true, \"is_published\": true, \"raw_source_name\":
+        \"PLOS ONE\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\":
+        \"12\", \"issue\": \"1\", \"first_page\": \"e0170056\", \"last_page\": \"e0170056\"},
+        \"type\": \"article\"}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a2769f982750c4-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '8921'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:48 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306408"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306408"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4989686'
+      x-ratelimit-remaining-usd:
+      - '498.9686'
+      x-ratelimit-reset:
+      - '72792'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=Why+and+how+do+journals+retract+articles%3F+An+analysis+of+Medline+retractions+1988-2008&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"meta\": {\"count\": 288, \"db_response_time_ms\": 168, \"page\":
+        1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works
+        with (Why \\\"and\\\" how do journals retract articles An analysis of Medline
+        retractions 1988-2008) in the title, abstract, or full text\", \"x_new_oql\":
+        \"get works with (Why \\\"and\\\" how do journals retract articles An analysis
+        of Medline retractions 1988-2008) in the title, abstract, or full text\",
+        \"oqo\": {\"get_rows\": \"works\", \"filter_rows\": [{\"column_id\": \"fulltext.search\",
+        \"value\": \"Why and how do journals retract articles An analysis of Medline
+        retractions 1988-2008\", \"operator\": \"has\"}]}, \"url\": \"/works?filter=fulltext.search:Why
+        and how do journals retract articles An analysis of Medline retractions 1988-2008&per_page=5\",
+        \"order\": \"best matches first\", \"order_default\": true}, \"cost_usd\":
+        0.001}, \"results\": [{\"id\": \"https://openalex.org/W2129970316\", \"doi\":
+        \"https://doi.org/10.1136/jme.2010.040964\", \"title\": \"Why and how do journals
+        retract articles? An analysis of Medline retractions 1988\u20132008\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5047625766\",
+        \"display_name\": \"Elizabeth Wager\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-4202-7813\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-4202-7813\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5088973852\",
+        \"display_name\": \"Peter Williams\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-8628-239X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-8628-239X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2011, \"primary_location\": {\"id\": \"doi:10.1136/jme.2010.040964\",
+        \"doi\": \"https://doi.org/10.1136/jme.2010.040964\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1136/jme.2010.040964\", \"pdf_url\": \"https://jme.bmj.com/content/medethics/37/9/567.full.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S70185877\", \"display_name\":
+        \"Journal of Medical Ethics\", \"issn_l\": \"0306-6800\", \"issn\": [\"0306-6800\",
+        \"1473-4257\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true,
+        \"is_suspected_hijacked\": false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\",
+        \"cwts-core\", \"doyens\", \"erih-plus\", \"jufo-3\", \"ki-jl-2\", \"medline\",
+        \"norway-2\", \"poland-140\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310319945\", \"host_organization_name\": \"BMJ\",
+        \"host_organization_lineage\": [\"https://openalex.org/P4310319945\"], \"host_organization_lineage_names\":
+        [\"BMJ\"], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/public-domain\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Journal of Medical Ethics\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"37\", \"issue\": \"9\", \"first_page\": \"567\",
+        \"last_page\": \"570\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W3013787806\",
+        \"doi\": \"https://doi.org/10.1016/j.ejim.2020.03.016\", \"title\": \"Exploring
+        the characteristics, global distribution and reasons for retraction of published
+        articles involving human research participants: A literature survey\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5100642969\",
+        \"display_name\": \"Bin Wang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-0012-9835\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-0012-9835\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0003-0012-9835\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5084244175\", \"display_name\":
+        \"Junkai Lai\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-2272-3870\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-2272-3870\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5101518999\",
+        \"display_name\": \"Xiaoyan Yan\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-6651-9372\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-6651-9372\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5041009172\",
+        \"display_name\": \"Feifei Jin\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-4991-0158\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-4991-0158\", \"https://orcid.org/0000-0001-6500-0800\"]},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"last\", \"author\": {\"id\":
+        \"https://openalex.org/A5100687220\", \"display_name\": \"Chen Yao\", \"type\":
+        null, \"orcid\": \"https://orcid.org/0000-0003-4224-5535\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0003-4224-5535\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\": null}],
+        \"publication_year\": 2020, \"primary_location\": {\"id\": \"doi:10.1016/j.ejim.2020.03.016\",
+        \"doi\": \"https://doi.org/10.1016/j.ejim.2020.03.016\", \"is_oa\": false,
+        \"landing_page_url\": \"https://doi.org/10.1016/j.ejim.2020.03.016\", \"pdf_url\":
+        null, \"source\": {\"id\": \"https://openalex.org/S138083468\", \"display_name\":
+        \"European Journal of Internal Medicine\", \"issn_l\": \"0953-6205\", \"issn\":
+        [\"0953-6205\", \"1879-0828\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\":
+        true, \"is_suspected_hijacked\": false, \"listed_in\": [\"anvur-scientific\",
+        \"cwts-core\", \"dongbi-b\", \"doyens\", \"jufo-1\", \"ki-jl-1\", \"medline\",
+        \"norway-1\", \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320990\", \"host_organization_name\": \"Elsevier
+        BV\", \"host_organization_lineage\": [\"https://openalex.org/P4310320990\"],
+        \"host_organization_lineage_names\": [\"Elsevier BV\"], \"type\": \"journal\"},
+        \"license_id\": null, \"version\": \"publishedVersion\", \"is_accepted\":
+        true, \"is_published\": true, \"raw_source_name\": \"European Journal of Internal
+        Medicine\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"78\",
+        \"issue\": null, \"first_page\": \"145\", \"last_page\": \"146\"}, \"type\":
+        \"article\"}, {\"id\": \"https://openalex.org/W2552237591\", \"doi\": \"https://doi.org/10.1136/bmjopen-2016-012047\",
+        \"title\": \"Why articles are retracted: a retrospective cross-sectional study
+        of retraction notices at BioMed Central\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5075498170\", \"display_name\":
+        \"Elizabeth C. Moylan\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-4651-4969\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-4651-4969\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-4651-4969\"}, {\"author_position\": \"last\",
+        \"author\": {\"id\": null, \"display_name\": \"Maria K Kowalczuk\", \"type\":
+        null, \"orcid\": \"https://orcid.org/0000-0001-9156-7130\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0001-9156-7130\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": \"https://orcid.org/0000-0001-9156-7130\"}],
+        \"publication_year\": 2016, \"primary_location\": {\"id\": \"doi:10.1136/bmjopen-2016-012047\",
+        \"doi\": \"https://doi.org/10.1136/bmjopen-2016-012047\", \"is_oa\": true,
+        \"landing_page_url\": \"https://doi.org/10.1136/bmjopen-2016-012047\", \"pdf_url\":
+        \"https://bmjopen.bmj.com/content/bmjopen/6/11/e012047.full.pdf\", \"source\":
+        {\"id\": \"https://openalex.org/S79054089\", \"display_name\": \"BMJ Open\",
+        \"issn_l\": \"2044-6055\", \"issn\": [\"2044-6055\"], \"is_oa\": true, \"is_in_doaj\":
+        true, \"is_core\": true, \"is_suspected_hijacked\": false, \"listed_in\":
+        [\"anvur-scientific\", \"cwts-core\", \"doaj\", \"dongbi-d\", \"doyens\",
+        \"jufo-1\", \"ki-jl-1\", \"medline\", \"norway-1\", \"oarl\", \"poland-100\",
+        \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310319945\",
+        \"host_organization_name\": \"BMJ\", \"host_organization_lineage\": [\"https://openalex.org/P4310319945\"],
+        \"host_organization_lineage_names\": [\"BMJ\"], \"type\": \"journal\"}, \"license_id\":
+        \"https://openalex.org/licenses/cc-by-nc\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"BMJ
+        Open\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"6\",
+        \"issue\": \"11\", \"first_page\": \"e012047\", \"last_page\": \"e012047\"},
+        \"type\": \"article\"}, {\"id\": \"https://openalex.org/W2118482224\", \"doi\":
+        \"https://doi.org/10.1128/iai.05661-11\", \"title\": \"Retracted Science and
+        the Retraction Index\", \"authorships\": [{\"author_position\": \"first\",
+        \"author\": {\"id\": \"https://openalex.org/A5083971720\", \"display_name\":
+        \"Ferric C. Fang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-3243-110X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-3243-110X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5077902719\",
+        \"display_name\": \"Arturo Casadevall\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-9402-9167\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-9402-9167\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2011, \"primary_location\": {\"id\": \"doi:10.1128/iai.05661-11\",
+        \"doi\": \"https://doi.org/10.1128/iai.05661-11\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1128/iai.05661-11\", \"pdf_url\": \"https://iai.asm.org/content/iai/79/10/3855.full.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S128227336\", \"display_name\":
+        \"Infection and Immunity\", \"issn_l\": \"0019-9567\", \"issn\": [\"0019-9567\",
+        \"1070-6313\", \"1098-5522\"], \"is_oa\": false, \"is_in_doaj\": true, \"is_core\":
+        true, \"is_suspected_hijacked\": false, \"listed_in\": [\"cwts-core\", \"doaj\",
+        \"dongbi-c\", \"doyens\", \"jufo-1\", \"ki-jl-1\", \"medline\", \"norway-1\",
+        \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320263\", \"host_organization_name\": \"American
+        Society for Microbiology\", \"host_organization_lineage\": [\"https://openalex.org/P4310320263\"],
+        \"host_organization_lineage_names\": [\"American Society for Microbiology\"],
+        \"type\": \"journal\"}, \"license_id\": null, \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Infection
+        and Immunity\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\":
+        \"79\", \"issue\": \"10\", \"first_page\": \"3855\", \"last_page\": \"3859\"},
+        \"type\": \"editorial\"}, {\"id\": \"https://openalex.org/W2530875690\", \"doi\":
+        \"https://doi.org/10.1177/0011392116663807\", \"title\": \"The visibility
+        of scientific misconduct: A review of the literature on retracted journal
+        articles\", \"authorships\": [{\"author_position\": \"first\", \"author\":
+        {\"id\": \"https://openalex.org/A5066194727\", \"display_name\": \"Felicitas
+        He\xDFelmann\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-5902-0511\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-5902-0511\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5046134996\",
+        \"display_name\": \"Verena Graf\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5036444918\", \"display_name\": \"Marion Andrea Schmidt\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-6970-3714\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0001-6970-3714\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5081017079\",
+        \"display_name\": \"Martin Reinhart\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-5507-8177\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-5507-8177\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2016, \"primary_location\": {\"id\": \"doi:10.1177/0011392116663807\",
+        \"doi\": \"https://doi.org/10.1177/0011392116663807\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1177/0011392116663807\", \"pdf_url\": null, \"source\":
+        {\"id\": \"https://openalex.org/S10591207\", \"display_name\": \"Current Sociology\",
+        \"issn_l\": \"0011-3921\", \"issn\": [\"0011-3921\", \"1461-7064\"], \"is_oa\":
+        false, \"is_in_doaj\": false, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"fnege-4\", \"jufo-2\", \"norway-1\", \"poland-140\", \"russia-white-list-1\",
+        \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310320017\",
+        \"host_organization_name\": \"SAGE Publishing\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310320017\"], \"host_organization_lineage_names\":
+        [\"SAGE Publishing\"], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by-nc\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Current Sociology\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"65\", \"issue\": \"6\", \"first_page\": \"814\",
+        \"last_page\": \"845\"}, \"type\": \"review\"}], \"group_by\": []}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a2769e9eb4d630-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '13158'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=LYM6hFxpKxzqp%2FeooOrZS1%2FMPcmZ0cGBMId8j643Sj4%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306408"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=LYM6hFxpKxzqp%2FeooOrZS1%2FMPcmZ0cGBMId8j643Sj4%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306408"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4998554'
+      x-ratelimit-remaining-usd:
+      - '499.8554'
+      x-ratelimit-reset:
+      - '72791'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.9999/not.a.real.doi?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"error": "Not Found", "message": "Work doi:10.9999/not.a.real.doi
+        not found"}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a276a12f6dd630-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '78'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=5jlpW6Sn9EQDr20ZVWZu%2FIiF274nxggA0V7AO1NJRLg%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306409"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=5jlpW6Sn9EQDr20ZVWZu%2FIiF274nxggA0V7AO1NJRLg%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306409"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4998554'
+      x-ratelimit-remaining-usd:
+      - '499.8554'
+      x-ratelimit-reset:
+      - '72791'
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=Retraction+Guidelines&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"meta\": {\"count\": 87260, \"db_response_time_ms\": 124, \"page\":
+        1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works
+        with (Retraction Guidelines) in the title, abstract, or full text\", \"x_new_oql\":
+        \"get works with (Retraction Guidelines) in the title, abstract, or full text\",
+        \"oqo\": {\"get_rows\": \"works\", \"filter_rows\": [{\"column_id\": \"fulltext.search\",
+        \"value\": \"Retraction Guidelines\", \"operator\": \"has\"}]}, \"url\": \"/works?filter=fulltext.search:Retraction
+        Guidelines&per_page=5\", \"order\": \"best matches first\", \"order_default\":
+        true}, \"cost_usd\": 0.001}, \"results\": [{\"id\": \"https://openalex.org/W2026324329\",
+        \"doi\": \"https://doi.org/10.1016/s0140-6736(09)62074-2\", \"title\": \"COPE's
+        retraction guidelines\", \"authorships\": [{\"author_position\": \"first\",
+        \"author\": {\"id\": \"https://openalex.org/A5090933350\", \"display_name\":
+        \"Sabine Kleinert\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7826-1188\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7826-1188\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2009, \"primary_location\": {\"id\": \"doi:10.1016/s0140-6736(09)62074-2\",
+        \"doi\": \"https://doi.org/10.1016/s0140-6736(09)62074-2\", \"is_oa\": false,
+        \"landing_page_url\": \"https://doi.org/10.1016/s0140-6736(09)62074-2\", \"pdf_url\":
+        null, \"source\": {\"id\": \"https://openalex.org/S49861241\", \"display_name\":
+        \"The Lancet\", \"issn_l\": \"0099-5355\", \"issn\": [\"0099-5355\", \"0140-6736\",
+        \"1474-547X\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true,
+        \"is_suspected_hijacked\": false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\",
+        \"cwts-core\", \"dongbi-a\", \"doyens\", \"jufo-3\", \"ki-jl-3\", \"medline\",
+        \"norway-2\", \"poland-200\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320990\", \"host_organization_name\": \"Elsevier
+        BV\", \"host_organization_lineage\": [\"https://openalex.org/P4310320990\"],
+        \"host_organization_lineage_names\": [\"Elsevier BV\"], \"type\": \"journal\"},
+        \"license_id\": null, \"version\": \"publishedVersion\", \"is_accepted\":
+        true, \"is_published\": true, \"raw_source_name\": \"The Lancet\", \"raw_type\":
+        \"journal-article\"}, \"biblio\": {\"volume\": \"374\", \"issue\": \"9705\",
+        \"first_page\": \"1876\", \"last_page\": \"1877\"}, \"type\": \"article\"},
+        {\"id\": \"https://openalex.org/W4285351943\", \"doi\": \"https://doi.org/10.24318/g5sxgs1t\",
+        \"title\": \"Gu\xEDas para la retractaci\xF3n\", \"authorships\": [], \"publication_year\":
+        2021, \"primary_location\": {\"id\": \"doi:10.24318/g5sxgs1t\", \"doi\": \"https://doi.org/10.24318/g5sxgs1t\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.24318/g5sxgs1t\",
+        \"pdf_url\": null, \"source\": null, \"license_id\": \"https://openalex.org/licenses/cc-by-nc-nd\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": null, \"raw_type\": \"report\"}, \"biblio\": {\"volume\":
+        null, \"issue\": null, \"first_page\": null, \"last_page\": null}, \"type\":
+        \"report\"}, {\"id\": \"https://openalex.org/W7220440499\", \"doi\": \"https://doi.org/10.13140/rg.2.2.36336.42243\",
+        \"title\": \"\u0625\u0631\u0634\u0627\u062F\u0627\u062A \u0633\u062D\u0628
+        \u0627\u0644\u0628\u062D\u0648\u062B \u0627\u0644\u0639\u0644\u0645\u064A\u0629
+        Retraction Guidelines\", \"authorships\": [{\"author_position\": \"first\",
+        \"author\": {\"id\": \"https://openalex.org/A5121890801\", \"display_name\":
+        \"Ali I. Al-Mosawi\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": true, \"contributor_roles\":
+        [], \"raw_orcid\": null}], \"publication_year\": 2026, \"primary_location\":
+        {\"id\": \"doi:10.13140/rg.2.2.36336.42243\", \"doi\": \"https://doi.org/10.13140/rg.2.2.36336.42243\",
+        \"is_oa\": false, \"landing_page_url\": \"https://doi.org/10.13140/rg.2.2.36336.42243\",
+        \"pdf_url\": null, \"source\": null, \"license_id\": null, \"version\": null,
+        \"is_accepted\": false, \"is_published\": false, \"raw_source_name\": null,
+        \"raw_type\": \"article-journal\"}, \"biblio\": {\"volume\": null, \"issue\":
+        null, \"first_page\": null, \"last_page\": null}, \"type\": \"article\"},
+        {\"id\": \"https://openalex.org/W4205299286\", \"doi\": \"https://doi.org/10.24069/sep-21-04\",
+        \"title\": \"COPE Retraction guidelines. Version 2. November 2019\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5052493502\",
+        \"display_name\": \"Article Editorial\", \"type\": null, \"orcid\": null,
+        \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        true, \"contributor_roles\": [], \"raw_orcid\": null}], \"publication_year\":
+        2022, \"primary_location\": {\"id\": \"doi:10.24069/sep-21-04\", \"doi\":
+        \"https://doi.org/10.24069/sep-21-04\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.24069/sep-21-04\", \"pdf_url\": \"https://www.scieditor.ru/jour/article/download/172/133\",
+        \"source\": {\"id\": \"https://openalex.org/S4210167706\", \"display_name\":
+        \"Science Editor and Publisher\", \"issn_l\": \"2542-0267\", \"issn\": [\"2542-0267\",
+        \"2541-8122\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": false,
+        \"is_suspected_hijacked\": false, \"listed_in\": [\"russia-white-list-1\"],
+        \"host_organization\": \"https://openalex.org/P4404678914\", \"host_organization_name\":
+        \"Association of Science Editors and Publishers\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4404678914\"], \"host_organization_lineage_names\":
+        [\"Association of Science Editors and Publishers\"], \"type\": \"journal\"},
+        \"license_id\": \"https://openalex.org/licenses/cc-by-nc-nd\", \"version\":
+        \"publishedVersion\", \"is_accepted\": true, \"is_published\": true, \"raw_source_name\":
+        \"Science Editor and Publisher\", \"raw_type\": \"journal-article\"}, \"biblio\":
+        {\"volume\": \"6\", \"issue\": \"2\", \"first_page\": \"148\", \"last_page\":
+        \"154\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W4416217785\",
+        \"doi\": \"https://doi.org/10.36591/se-4804-09\", \"title\": \"Committee on
+        Publication Ethics Updates Retraction Guidelines and Issues Guidance on Expressions
+        of Concern\", \"authorships\": [{\"author_position\": \"first\", \"author\":
+        {\"id\": \"https://openalex.org/A5000766633\", \"display_name\": \"Kristin
+        L Inman\", \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2025, \"primary_location\": {\"id\": \"doi:10.36591/se-4804-09\",
+        \"doi\": \"https://doi.org/10.36591/se-4804-09\", \"is_oa\": false, \"landing_page_url\":
+        \"https://doi.org/10.36591/se-4804-09\", \"pdf_url\": null, \"source\": {\"id\":
+        \"https://openalex.org/S4210189764\", \"display_name\": \"Science Editor\",
+        \"issn_l\": \"1535-5365\", \"issn\": [\"1535-5365\"], \"is_oa\": false, \"is_in_doaj\":
+        false, \"is_core\": true, \"is_suspected_hijacked\": false, \"listed_in\":
+        [\"cwts-core\"], \"host_organization\": \"https://openalex.org/P4310316915\",
+        \"host_organization_name\": \"Council of Science Editors\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310316915\"], \"host_organization_lineage_names\":
+        [\"Council of Science Editors\"], \"type\": \"journal\"}, \"license_id\":
+        null, \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Science Editor\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": null, \"issue\": null, \"first_page\": null, \"last_page\":
+        null}, \"type\": \"article\"}], \"group_by\": []}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a2769f9e1c1fe5-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '6996'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4994889'
+      x-ratelimit-remaining-usd:
+      - '499.4889'
+      x-ratelimit-reset:
+      - '72791'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=Misconduct+accounts+for+the+majority+of+retracted+scientific+publications&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"meta\": {\"count\": 2420, \"db_response_time_ms\": 219, \"page\":
+        1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works
+        with (Misconduct accounts for the majority of retracted scientific publications)
+        in the title, abstract, or full text\", \"x_new_oql\": \"get works with (Misconduct
+        accounts for the majority of retracted scientific publications) in the title,
+        abstract, or full text\", \"oqo\": {\"get_rows\": \"works\", \"filter_rows\":
+        [{\"column_id\": \"fulltext.search\", \"value\": \"Misconduct accounts for
+        the majority of retracted scientific publications\", \"operator\": \"has\"}]},
+        \"url\": \"/works?filter=fulltext.search:Misconduct accounts for the majority
+        of retracted scientific publications&per_page=5\", \"order\": \"best matches
+        first\", \"order_default\": true}, \"cost_usd\": 0.001}, \"results\": [{\"id\":
+        \"https://openalex.org/W2097110982\", \"doi\": \"https://doi.org/10.1073/pnas.1212247109\",
+        \"title\": \"Misconduct accounts for the majority of retracted scientific
+        publications\", \"authorships\": [{\"author_position\": \"first\", \"author\":
+        {\"id\": \"https://openalex.org/A5083971720\", \"display_name\": \"Ferric
+        C. Fang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-3243-110X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-3243-110X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5035415332\",
+        \"display_name\": \"R. Grant Steen\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3386-6575\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-3386-6575\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5077902719\",
+        \"display_name\": \"Arturo Casadevall\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-9402-9167\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-9402-9167\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2012, \"primary_location\": {\"id\": \"doi:10.1073/pnas.1212247109\",
+        \"doi\": \"https://doi.org/10.1073/pnas.1212247109\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1073/pnas.1212247109\", \"pdf_url\": \"https://www.pnas.org/content/pnas/109/42/17028.full.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S125754415\", \"display_name\":
+        \"Proceedings of the National Academy of Sciences\", \"issn_l\": \"0027-8424\",
+        \"issn\": [\"0027-8424\", \"1091-6490\"], \"is_oa\": false, \"is_in_doaj\":
+        false, \"is_core\": true, \"is_suspected_hijacked\": false, \"listed_in\":
+        [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\", \"dongbi-a\", \"doyens\",
+        \"erih-plus\", \"jufo-3\", \"ki-jl-3\", \"medline\", \"norway-2\", \"poland-200\",
+        \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310320052\",
+        \"host_organization_name\": \"National Academy of Sciences\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310320052\"], \"host_organization_lineage_names\":
+        [\"National Academy of Sciences\"], \"type\": \"journal\"}, \"license_id\":
+        null, \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Proceedings of the National Academy of Sciences\",
+        \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"109\", \"issue\":
+        \"42\", \"first_page\": \"17028\", \"last_page\": \"17033\"}, \"type\": \"article\"},
+        {\"id\": \"https://openalex.org/W4247378175\", \"doi\": \"https://doi.org/10.1073/pnas.1220649110\",
+        \"title\": \"Correction for Fang et al., Misconduct accounts for the majority
+        of retracted scientific publications\", \"authorships\": [], \"publication_year\":
+        2012, \"primary_location\": {\"id\": \"doi:10.1073/pnas.1220649110\", \"doi\":
+        \"https://doi.org/10.1073/pnas.1220649110\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1073/pnas.1220649110\", \"pdf_url\": \"https://www.pnas.org/content/pnas/110/3/1137.full.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S125754415\", \"display_name\":
+        \"Proceedings of the National Academy of Sciences\", \"issn_l\": \"0027-8424\",
+        \"issn\": [\"0027-8424\", \"1091-6490\"], \"is_oa\": false, \"is_in_doaj\":
+        false, \"is_core\": true, \"is_suspected_hijacked\": false, \"listed_in\":
+        [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\", \"dongbi-a\", \"doyens\",
+        \"erih-plus\", \"jufo-3\", \"ki-jl-3\", \"medline\", \"norway-2\", \"poland-200\",
+        \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310320052\",
+        \"host_organization_name\": \"National Academy of Sciences\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310320052\"], \"host_organization_lineage_names\":
+        [\"National Academy of Sciences\"], \"type\": \"journal\"}, \"license_id\":
+        null, \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Proceedings of the National Academy of Sciences\",
+        \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"110\", \"issue\":
+        \"3\", \"first_page\": \"1137\", \"last_page\": \"1137\"}, \"type\": \"erratum\"},
+        {\"id\": \"https://openalex.org/W4235193028\", \"doi\": \"https://doi.org/10.3410/f.717960407.793470672\",
+        \"title\": \"Faculty Opinions recommendation of Misconduct accounts for the
+        majority of retracted scientific publications.\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5049739586\", \"display_name\":
+        \"Larry J. Forney\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-2448-1219\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-2448-1219\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5102938885\",
+        \"display_name\": \"Zhanshan Sam Ma\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-4397-2630\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-4397-2630\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2013, \"primary_location\": {\"id\": \"doi:10.3410/f.717960407.793470672\",
+        \"doi\": \"https://doi.org/10.3410/f.717960407.793470672\", \"is_oa\": false,
+        \"landing_page_url\": \"https://doi.org/10.3410/f.717960407.793470672\", \"pdf_url\":
+        null, \"source\": {\"id\": \"https://openalex.org/S4363604054\", \"display_name\":
+        \"Faculty Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature\",
+        \"issn_l\": null, \"issn\": null, \"is_oa\": false, \"is_in_doaj\": false,
+        \"is_core\": false, \"is_suspected_hijacked\": false, \"listed_in\": [], \"host_organization\":
+        null, \"host_organization_name\": null, \"host_organization_lineage\": [],
+        \"host_organization_lineage_names\": [], \"type\": \"repository\"}, \"license_id\":
+        null, \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Faculty Opinions \u2013 Post-Publication Peer
+        Review of the Biomedical Literature\", \"raw_type\": \"dataset\"}, \"biblio\":
+        {\"volume\": null, \"issue\": null, \"first_page\": null, \"last_page\": null},
+        \"type\": \"peer-review\"}, {\"id\": \"https://openalex.org/W4243738860\",
+        \"doi\": \"https://doi.org/10.3410/f.717960407.793463452\", \"title\": \"Faculty
+        Opinions recommendation of Misconduct accounts for the majority of retracted
+        scientific publications.\", \"authorships\": [{\"author_position\": \"first\",
+        \"author\": {\"id\": \"https://openalex.org/A5069937373\", \"display_name\":
+        \"Pui Shing Ho\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-8082-4311\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-8082-4311\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-8082-4311\"}], \"publication_year\": 2012, \"primary_location\":
+        {\"id\": \"doi:10.3410/f.717960407.793463452\", \"doi\": \"https://doi.org/10.3410/f.717960407.793463452\",
+        \"is_oa\": false, \"landing_page_url\": \"https://doi.org/10.3410/f.717960407.793463452\",
+        \"pdf_url\": null, \"source\": {\"id\": \"https://openalex.org/S4363604054\",
+        \"display_name\": \"Faculty Opinions \u2013 Post-Publication Peer Review of
+        the Biomedical Literature\", \"issn_l\": null, \"issn\": null, \"is_oa\":
+        false, \"is_in_doaj\": false, \"is_core\": false, \"is_suspected_hijacked\":
+        false, \"listed_in\": [], \"host_organization\": null, \"host_organization_name\":
+        null, \"host_organization_lineage\": [], \"host_organization_lineage_names\":
+        [], \"type\": \"repository\"}, \"license_id\": null, \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Faculty
+        Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature\",
+        \"raw_type\": \"dataset\"}, \"biblio\": {\"volume\": null, \"issue\": null,
+        \"first_page\": null, \"last_page\": null}, \"type\": \"peer-review\"}, {\"id\":
+        \"https://openalex.org/W1999131703\", \"doi\": \"https://doi.org/10.7554/elife.02956\",
+        \"title\": \"Financial costs and personal consequences of research misconduct
+        resulting in retracted publications\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5081552804\", \"display_name\":
+        \"Andrew M. Stern\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-8589-6891\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-8589-6891\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5077902719\",
+        \"display_name\": \"Arturo Casadevall\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-9402-9167\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-9402-9167\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5035415332\",
+        \"display_name\": \"R. Grant Steen\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3386-6575\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-3386-6575\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5083971720\",
+        \"display_name\": \"Ferric C. Fang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-3243-110X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-3243-110X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2014, \"primary_location\": {\"id\": \"doi:10.7554/elife.02956\",
+        \"doi\": \"https://doi.org/10.7554/elife.02956\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.7554/elife.02956\", \"pdf_url\": \"https://elifesciences.org/articles/02956.bib\",
+        \"source\": {\"id\": \"https://openalex.org/S1336409049\", \"display_name\":
+        \"eLife\", \"issn_l\": \"2050-084X\", \"issn\": [\"2050-084X\"], \"is_oa\":
+        true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-scientific\", \"cwts-core\", \"doaj\", \"dongbi-a\",
+        \"jufo-2\", \"ki-jl-2\", \"medline\", \"norway-2\", \"oarl\", \"poland-200\",
+        \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310311710\",
+        \"host_organization_name\": \"eLife Sciences Publications Ltd\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310311710\"], \"host_organization_lineage_names\":
+        [\"eLife Sciences Publications Ltd\"], \"type\": \"journal\"}, \"license_id\":
+        \"https://openalex.org/licenses/cc-by\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"eLife\",
+        \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"3\", \"issue\":
+        null, \"first_page\": \"e02956\", \"last_page\": \"e02956\"}, \"type\": \"article\"}],
+        \"group_by\": []}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a276a05bf450c4-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '11233'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4989676'
+      x-ratelimit-remaining-usd:
+      - '498.9676'
+      x-ratelimit-reset:
+      - '72791'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Wager+E%2C+Barbour+V%2C+Yentis+S%2C+Kleinert+S%2C+on+behalf+of+COPE+Council.+Retraction+Guidelines.+Available+from%3A+https%3A%2F%2Fpublicationethics.org%2Ffiles%2Fretraction%2520guidelines.pdf&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: '{"status": "ok", "message-type": "work-list", "message-version": "1.0.0",
+        "message": {"facets": {}, "total-results": 5291, "items": [{"short-container-title":
+        ["Obesity Reviews"], "DOI": "10.1111/j.1467-789x.2009.00702.x", "type": "journal-article",
+        "page": "64-66", "title": ["Retractions: guidance from the Committee on Publication
+        Ethics (COPE)"], "volume": "11", "author": [{"given": "E.", "family": "Wager",
+        "sequence": "first", "role": [{"vocabulary": "crossref", "role": "author"}]},
+        {"given": "V.", "family": "Barbour", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "S.", "family": "Yentis", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "S.", "family": "Kleinert", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"name": "on behalf of COPE Council", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}], "container-title":
+        ["Obesity Reviews"], "issued": {"date-parts": [[2009, 12, 22]]}}, {"DOI":
+        "10.24318/2019.1.4", "title": ["Guidelines for retracting articles"], "author":
+        [{"given": "Virginia", "family": "Barbour", "sequence": "first", "role": [{"role":
+        "author", "vocabulary": "crossref"}]}, {"given": "Sabine", "family": "Kleinert",
+        "sequence": "additional", "role": [{"role": "author", "vocabulary": "crossref"}]},
+        {"given": "Elizabeth", "family": "Wager", "sequence": "additional", "role":
+        [{"role": "author", "vocabulary": "crossref"}]}, {"given": "Steve", "family":
+        "Yentis", "sequence": "additional", "role": [{"role": "author", "vocabulary":
+        "crossref"}]}], "issued": {"date-parts": [[2009, 9, 1]]}, "type": "report"},
+        {"DOI": "10.24318/cope.2019.1.4", "title": ["Guidelines for retracting articles"],
+        "author": [{"given": "Virginia", "family": "Barbour", "sequence": "first",
+        "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given": "Sabine",
+        "family": "Kleinert", "sequence": "additional", "role": [{"vocabulary": "crossref",
+        "role": "author"}]}, {"given": "Elizabeth", "family": "Wager", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "Steven", "family": "Yentis", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}], "issued": {"date-parts": [[2009, 9, 1]]},
+        "type": "report"}, {"short-container-title": ["International Journal of Polymer
+        Analysis and Characterization"], "DOI": "10.1080/10236660903474522", "type":
+        "journal-article", "page": "2-6", "title": ["Retractions: Guidance from the
+        Committee on Publication Ethics (COPE)"], "volume": "15", "author": [{"given":
+        "Elizabeth", "family": "Wager", "sequence": "first", "role": [{"role": "author",
+        "vocabulary": "crossref"}]}, {"given": "Virginia", "family": "Barbour", "sequence":
+        "additional", "role": [{"role": "author", "vocabulary": "crossref"}]}, {"given":
+        "Steven", "family": "Yentis", "sequence": "additional", "role": [{"role":
+        "author", "vocabulary": "crossref"}]}, {"given": "Sabine", "family": "Kleinert
+        on behalf of COPE Council", "sequence": "additional", "role": [{"role": "author",
+        "vocabulary": "crossref"}]}], "container-title": ["International Journal of
+        Polymer Analysis and Characterization"], "issued": {"date-parts": [[2010,
+        1, 14]]}}, {"short-container-title": ["Maturitas"], "DOI": "10.1016/j.maturitas.2009.09.018",
+        "type": "journal-article", "page": "201-203", "title": ["Retractions: Guidance
+        from the Committee on Publication Ethics (COPE)"], "volume": "64", "author":
+        [{"given": "Elizabeth", "family": "Wager", "sequence": "first", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "Virginia", "family": "Barbour",
+        "sequence": "additional", "role": [{"vocabulary": "crossref", "role": "author"}]},
+        {"given": "Steven", "family": "Yentis", "sequence": "additional", "role":
+        [{"vocabulary": "crossref", "role": "author"}]}, {"given": "Sabine", "family":
+        "Kleinert", "sequence": "additional", "role": [{"vocabulary": "crossref",
+        "role": "author"}]}], "container-title": ["Maturitas"], "issued": {"date-parts":
+        [[2009, 12]]}}], "items-per-page": 5, "query": {"start-index": 0, "search-terms":
+        null}}}'
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '4170'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=Rosenkrantz+AB.+Retracted+publications+within+radiology+journals.+AJR+Am+J+Roentgenol.+2016%3B206%282%29%3A231-5.&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"meta\": {\"count\": 10, \"db_response_time_ms\": 260, \"page\":
+        1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works
+        with (Rosenkrantz AB. Retracted publications \\\"within\\\" radiology journals.
+        AJR Am J Roentgenol. 2016 206 2 :231-5.) in the title, abstract, or full text\",
+        \"x_new_oql\": \"get works with (Rosenkrantz AB. Retracted publications \\\"within\\\"
+        radiology journals. AJR Am J Roentgenol. 2016 206 2 :231-5.) in the title,
+        abstract, or full text\", \"oqo\": {\"get_rows\": \"works\", \"filter_rows\":
+        [{\"column_id\": \"fulltext.search\", \"value\": \"Rosenkrantz AB. Retracted
+        publications within radiology journals. AJR Am J Roentgenol. 2016;206(2):231-5.\",
+        \"operator\": \"has\"}]}, \"url\": \"/works?filter=fulltext.search:Rosenkrantz
+        AB. Retracted publications within radiology journals. AJR Am J Roentgenol.
+        2016%3B206%282%29:231-5.&per_page=5\", \"order\": \"best matches first\",
+        \"order_default\": true}, \"cost_usd\": 0.001}, \"results\": [{\"id\": \"https://openalex.org/W2730842159\",
+        \"doi\": \"https://doi.org/10.1186/s13104-017-2576-y\", \"title\": \"A survey
+        of retracted articles in dentistry\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5091277597\", \"display_name\":
+        \"T\xFAlio Eduardo Nogueira\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-8199-0808\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-8199-0808\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5078328217\",
+        \"display_name\": \"Andr\xE9ia Souza Gon\xE7alves\", \"type\": null, \"orcid\":
+        \"https://orcid.org/0000-0003-1787-3521\", \"observed_orcids\": [\"https://orcid.org/0000-0003-1787-3521\"]},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [{\"id\": \"https://openalex.org/contributor-roles/formal-analysis\", \"display_name\":
+        \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5077825521\",
+        \"display_name\": \"Cl\xE1udio Rodrigues Leles\", \"type\": null, \"orcid\":
+        \"https://orcid.org/0000-0002-6812-4849\", \"observed_orcids\": [\"https://orcid.org/0000-0002-6812-4849\"]},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [{\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5085825839\",
+        \"display_name\": \"Aline Carvalho Batista\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-2117-5593\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-2117-5593\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": null},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5085957731\",
+        \"display_name\": \"Luciane Rezende Costa\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7637-0049\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7637-0049\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/project-administration\",
+        \"display_name\": \"Project administration\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-7637-0049\"}],
+        \"publication_year\": 2017, \"primary_location\": {\"id\": \"doi:10.1186/s13104-017-2576-y\",
+        \"doi\": \"https://doi.org/10.1186/s13104-017-2576-y\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1186/s13104-017-2576-y\", \"pdf_url\": \"https://bmcresnotes.biomedcentral.com/counter/pdf/10.1186/s13104-017-2576-y\",
+        \"source\": {\"id\": \"https://openalex.org/S100014455\", \"display_name\":
+        \"BMC Research Notes\", \"issn_l\": \"1756-0500\", \"issn\": [\"1756-0500\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-scientific\", \"cwts-core\", \"doaj\", \"dongbi-c\",
+        \"jufo-1\", \"ki-jl-1\", \"medline\", \"norway-1\", \"oarl\", \"poland-70\",
+        \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310320256\",
+        \"host_organization_name\": \"BioMed Central\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310320256\", \"https://openalex.org/P4310319965\"],
+        \"host_organization_lineage_names\": [\"BioMed Central\", \"Springer Nature\"],
+        \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"BMC Research Notes\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"10\", \"issue\": \"1\", \"first_page\": \"253\",
+        \"last_page\": \"253\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W3150230263\",
+        \"doi\": \"https://doi.org/10.4103/sja.sja_1110_20\", \"title\": \"A scoping
+        review of retracted publications in anesthesiology\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5022039652\", \"display_name\":
+        \"Marco Fiore\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7263-0229\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7263-0229\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5002018288\",
+        \"display_name\": \"Aniello Alfieri\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-1330-5968\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-1330-5968\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5061436596\",
+        \"display_name\": \"Maria Caterina Pace\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-9352-4780\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-9352-4780\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5047513866\",
+        \"display_name\": \"Vittorio Simeon\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-2387-4125\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-2387-4125\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5048229494\",
+        \"display_name\": \"Paolo Chiodini\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-0139-2264\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-0139-2264\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5044361502\",
+        \"display_name\": \"Sebastiano Leone\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7852-4101\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7852-4101\", \"https://orcid.org/0000-0002-7488-6727\"]},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5020570536\", \"display_name\": \"Stefan Wirz\", \"type\":
+        null, \"orcid\": \"https://orcid.org/0000-0001-8842-6679\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0001-8842-6679\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5028425468\",
+        \"display_name\": \"Arturo Cuomo\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-1165-6713\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-1165-6713\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5005477660\",
+        \"display_name\": \"Vincenzo Stoia\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-8919-861X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-8919-861X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5035279182\",
+        \"display_name\": \"Marco Cascella\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-5236-3132\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-5236-3132\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2021, \"primary_location\": {\"id\": \"doi:10.4103/sja.sja_1110_20\",
+        \"doi\": \"https://doi.org/10.4103/sja.sja_1110_20\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.4103/sja.sja_1110_20\", \"pdf_url\": null, \"source\":
+        {\"id\": \"https://openalex.org/S59148946\", \"display_name\": \"Saudi Journal
+        of Anaesthesia\", \"issn_l\": \"0975-3125\", \"issn\": [\"0975-3125\", \"1658-354X\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"cwts-core\", \"doaj\", \"poland-40\", \"russia-white-list-2\"],
+        \"host_organization\": \"https://openalex.org/P4310320448\", \"host_organization_name\":
+        \"Medknow\", \"host_organization_lineage\": [\"https://openalex.org/P4310320448\",
+        \"https://openalex.org/P4310318547\"], \"host_organization_lineage_names\":
+        [\"Medknow\", \"Wolters Kluwer\"], \"type\": \"journal\"}, \"license_id\":
+        \"https://openalex.org/licenses/cc-by-nc-sa\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Saudi
+        Journal of Anaesthesia\", \"raw_type\": \"journal-article\"}, \"biblio\":
+        {\"volume\": \"15\", \"issue\": \"2\", \"first_page\": \"179\", \"last_page\":
+        \"188\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W4289836350\",
+        \"doi\": \"https://doi.org/10.47316/cajmhe.2022.3.2.04\", \"title\": \"ANALYSIS
+        OF RETRACTED PUBLICATIONS FROM KAZAKHSTAN\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5085440971\", \"display_name\":
+        \"Burhan Fatih Ko\xE7yi\u011Fit\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6065-8002\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6065-8002\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-6065-8002\"}, {\"author_position\": \"last\",
+        \"author\": {\"id\": \"https://openalex.org/A5120950212\", \"display_name\":
+        \"Ahmet Akyol\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-8953-5196\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-8953-5196\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-8953-5196\"}], \"publication_year\": 2022, \"primary_location\":
+        {\"id\": \"doi:10.47316/cajmhe.2022.3.2.04\", \"doi\": \"https://doi.org/10.47316/cajmhe.2022.3.2.04\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.47316/cajmhe.2022.3.2.04\",
+        \"pdf_url\": \"https://cajmhe.com/index.php/journal/article/download/177/74\",
+        \"source\": {\"id\": \"https://openalex.org/S4210236850\", \"display_name\":
+        \"Central Asian Journal of Medical Hypotheses and Ethics\", \"issn_l\": \"2708-9800\",
+        \"issn\": [\"2708-9800\"], \"is_oa\": true, \"is_in_doaj\": true, \"is_core\":
+        false, \"is_suspected_hijacked\": false, \"listed_in\": [\"doaj\", \"erih-plus\",
+        \"norway-1\"], \"host_organization\": \"https://openalex.org/I4210117112\",
+        \"host_organization_name\": \"South Kazakhstan Medical Academy\", \"host_organization_lineage\":
+        [\"https://openalex.org/I4210117112\"], \"host_organization_lineage_names\":
+        [], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Central Asian Journal of Medical Hypotheses and
+        Ethics\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"3\",
+        \"issue\": \"2\", \"first_page\": \"111\", \"last_page\": \"118\"}, \"type\":
+        \"article\"}, {\"id\": \"https://openalex.org/W3150609869\", \"doi\": \"https://doi.org/10.1111/1471-0528.15689\",
+        \"title\": \"Plagiarism and data falsification are the most common reasons
+        for retracted publications in obstetrics and gynaecology\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5110758617\",
+        \"display_name\": \"LM Chambers\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-3773-7060\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-3773-7060\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-3773-7060\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5067090684\", \"display_name\":
+        \"Chad M. Michener\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-5170-6626\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-5170-6626\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5060422449\",
+        \"display_name\": \"Tommaso Falcone\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-6857-1780\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-6857-1780\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2019, \"primary_location\": {\"id\": \"doi:10.1111/1471-0528.15689\",
+        \"doi\": \"https://doi.org/10.1111/1471-0528.15689\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1111/1471-0528.15689\", \"pdf_url\": \"https://obgyn.onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1471-0528.15689\",
+        \"source\": {\"id\": \"https://openalex.org/S4210173111\", \"display_name\":
+        \"BJOG An International Journal of Obstetrics & Gynaecology\", \"issn_l\":
+        \"0306-5456\", \"issn\": [\"0306-5456\", \"1365-215X\", \"1470-0328\", \"1471-0528\"],
+        \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-scientific\", \"cwts-core\", \"dongbi-b\",
+        \"doyens\", \"jufo-2\", \"ki-jl-2\", \"medline\", \"norway-2\", \"poland-140\",
+        \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310320595\",
+        \"host_organization_name\": \"Wiley\", \"host_organization_lineage\": [\"https://openalex.org/P4310320595\"],
+        \"host_organization_lineage_names\": [\"Wiley\"], \"type\": \"journal\"},
+        \"license_id\": null, \"version\": \"publishedVersion\", \"is_accepted\":
+        true, \"is_published\": true, \"raw_source_name\": \"BJOG: An International
+        Journal of Obstetrics &amp; Gynaecology\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"126\", \"issue\": \"9\", \"first_page\": \"1134\",
+        \"last_page\": \"1140\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W3216209843\",
+        \"doi\": \"https://doi.org/10.34172/ps.2021.72\", \"title\": \"Analysis of
+        Retracted Articles in Pharmacology and Pharmacy\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5038457301\", \"display_name\":
+        \"Sara Jalalzadeh\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-9281-9934\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-9281-9934\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-9281-9934\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5076717669\", \"display_name\":
+        \"Ali Shayanfar\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7507-9057\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7507-9057\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-7507-9057\"}, {\"author_position\": \"last\",
+        \"author\": {\"id\": \"https://openalex.org/A5080701033\", \"display_name\":
+        \"Fahimeh Abbasi\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}], \"publication_year\": 2021, \"primary_location\":
+        {\"id\": \"doi:10.34172/ps.2021.72\", \"doi\": \"https://doi.org/10.34172/ps.2021.72\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.34172/ps.2021.72\",
+        \"pdf_url\": \"https://ps.tbzmed.ac.ir/PDF/ps-28-1.pdf\", \"source\": {\"id\":
+        \"https://openalex.org/S4210185955\", \"display_name\": \"Pharmaceutical Sciences\",
+        \"issn_l\": \"1735-403X\", \"issn\": [\"1735-403X\", \"2383-2886\"], \"is_oa\":
+        true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"cwts-core\", \"doaj\", \"oarl\", \"poland-40\", \"russia-white-list-3\"],
+        \"host_organization\": \"https://openalex.org/P4310319102\", \"host_organization_name\":
+        \"Tabriz University of Medical Sciences\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310319102\"], \"host_organization_lineage_names\":
+        [\"Tabriz University of Medical Sciences\"], \"type\": \"journal\"}, \"license_id\":
+        \"https://openalex.org/licenses/cc-by-nc\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Pharmaceutical
+        Sciences\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"28\",
+        \"issue\": \"1\", \"first_page\": null, \"last_page\": null}, \"type\": \"editorial\"}],
+        \"group_by\": []}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a276a039dc8185-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '17969'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4995926'
+      x-ratelimit-remaining-usd:
+      - '499.5926'
+      x-ratelimit-reset:
+      - '72791'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=Honorary+authorship+in+radiologic+research+articles%3A+assessment+of+frequncy+and+associated+factors&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"meta": {"count": 0, "db_response_time_ms": 289, "page": 1, "per_page":
+        5, "groups_count": null, "x_query": {"oql": "get works with (Honorary authorship
+        in radiologic research articles: assessment of frequncy \"and\" associated
+        factors) in the title, abstract, or full text", "x_new_oql": "get works with
+        (Honorary authorship in radiologic research articles: assessment of frequncy
+        \"and\" associated factors) in the title, abstract, or full text", "oqo":
+        {"get_rows": "works", "filter_rows": [{"column_id": "fulltext.search", "value":
+        "Honorary authorship in radiologic research articles: assessment of frequncy
+        and associated factors", "operator": "has"}]}, "url": "/works?filter=fulltext.search:Honorary
+        authorship in radiologic research articles: assessment of frequncy and associated
+        factors&per_page=5", "order": "best matches first", "order_default": true},
+        "cost_usd": 0.001}, "results": [], "group_by": []}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a276a1ea45d630-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '916'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:49 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4998544'
+      x-ratelimit-remaining-usd:
+      - '499.8544'
+      x-ratelimit-reset:
+      - '72791'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Rosenkrantz+AB.+Retracted+publications+within+radiology+journals.+AJR+Am+J+Roentgenol.+2016%3B206%282%29%3A231-5.&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work-list\", \"message-version\":
+        \"1.0.0\", \"message\": {\"facets\": {}, \"total-results\": 126407, \"items\":
+        [{\"short-container-title\": [\"American Journal of Roentgenology\"], \"DOI\":
+        \"10.2214/ajr.15.15163\", \"type\": \"journal-article\", \"page\": \"231-235\",
+        \"title\": [\"Retracted Publications Within Radiology Journals\"], \"volume\":
+        \"206\", \"author\": [{\"given\": \"Andrew B.\", \"family\": \"Rosenkrantz\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}], \"container-title\": [\"American Journal of Roentgenology\"],
+        \"issued\": {\"date-parts\": [[2016, 2]]}}, {\"short-container-title\": [\"American
+        Journal of Roentgenology\"], \"DOI\": \"10.2214/ajr.16.16229\", \"type\":
+        \"journal-article\", \"page\": \"W7-W7\", \"title\": [\"Reply to \u201CRetracted
+        Publications Within Journals: Further Causes for Concern\u201D\"], \"volume\":
+        \"207\", \"author\": [{\"given\": \"Andrew B.\", \"family\": \"Rosenkrantz\",
+        \"sequence\": \"first\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}], \"container-title\": [\"American Journal of Roentgenology\"],
+        \"issued\": {\"date-parts\": [[2016, 7]]}}, {\"short-container-title\": [\"Academic
+        Radiology\"], \"DOI\": \"10.1016/j.acra.2016.08.011\", \"type\": \"journal-article\",
+        \"page\": \"1573-1581\", \"title\": [\"Use of a Machine-learning Method for
+        Predicting Highly Cited Articles Within General Radiology Journals\"], \"volume\":
+        \"23\", \"author\": [{\"given\": \"Andrew B.\", \"family\": \"Rosenkrantz\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Ankur M.\", \"family\": \"Doshi\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"ORCID\": \"https://orcid.org/0000-0002-0183-7246\", \"authenticated-orcid\":
+        false, \"given\": \"Luke A.\", \"family\": \"Ginocchio\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Yindalon\", \"family\": \"Aphinyanaphongs\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}], \"container-title\":
+        [\"Academic Radiology\"], \"issued\": {\"date-parts\": [[2016, 12]]}}, {\"short-container-title\":
+        [\"Academic Radiology\"], \"DOI\": \"10.1016/j.acra.2016.01.002\", \"type\":
+        \"journal-article\", \"page\": \"628-633\", \"title\": [\"Most Common Publication
+        Types in Radiology Journals:\"], \"volume\": \"23\", \"author\": [{\"given\":
+        \"Andrew B.\", \"family\": \"Rosenkrantz\", \"sequence\": \"first\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Niveditha\",
+        \"family\": \"Pinnamaneni\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"James S.\", \"family\":
+        \"Babb\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"Ankur M.\", \"family\": \"Doshi\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}], \"container-title\": [\"Academic Radiology\"], \"issued\":
+        {\"date-parts\": [[2016, 5]]}}, {\"short-container-title\": [\"American Journal
+        of Roentgenology\"], \"DOI\": \"10.2214/ajr.16.16165\", \"type\": \"journal-article\",
+        \"page\": \"W6-W6\", \"title\": [\"Retracted Publications Within Journals:
+        Further Causes for Concern\"], \"volume\": \"207\", \"author\": [{\"given\":
+        \"Beuy\", \"family\": \"Joob\", \"sequence\": \"first\", \"role\": [{\"role\":
+        \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\": \"Viroj\", \"family\":
+        \"Wiwanitkit\", \"sequence\": \"additional\", \"role\": [{\"role\": \"author\",
+        \"vocabulary\": \"crossref\"}]}], \"container-title\": [\"American Journal
+        of Roentgenology\"], \"issued\": {\"date-parts\": [[2016, 7]]}}], \"items-per-page\":
+        5, \"query\": {\"start-index\": 0, \"search-terms\": null}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '3514'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:50 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.2214/ajr.15.15163?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"id": "https://openalex.org/W2281153742", "doi": "https://doi.org/10.2214/ajr.15.15163",
+        "title": "Retracted Publications Within Radiology Journals", "authorships":
+        [{"author_position": "first", "author": {"id": "https://openalex.org/A5019845487",
+        "display_name": "Andrew B. Rosenkrantz", "type": null, "orcid": "https://orcid.org/0000-0002-1558-5350",
+        "observed_orcids": ["https://orcid.org/0000-0002-1558-5350"]}, "acted_on_behalf_of":
+        [], "is_corresponding": true, "contributor_roles": [], "raw_orcid": null}],
+        "publication_year": 2016, "primary_location": {"id": "doi:10.2214/ajr.15.15163",
+        "doi": "https://doi.org/10.2214/ajr.15.15163", "is_oa": false, "landing_page_url":
+        "https://doi.org/10.2214/ajr.15.15163", "pdf_url": null, "source": {"id":
+        "https://openalex.org/S161085503", "display_name": "American Journal of Roentgenology",
+        "issn_l": "0002-9580", "issn": ["0002-9580", "0361-803X", "1546-3141"], "is_oa":
+        false, "is_in_doaj": false, "is_core": true, "is_suspected_hijacked": false,
+        "listed_in": ["cwts-core", "dongbi-b", "doyens", "jufo-1", "ki-jl-2", "medline",
+        "norway-2", "poland-100", "russia-white-list-1", "vabb-shw"], "host_organization":
+        "https://openalex.org/P4310315781", "host_organization_name": "American Roentgen
+        Ray Society", "host_organization_lineage": ["https://openalex.org/P4310315781"],
+        "host_organization_lineage_names": ["American Roentgen Ray Society"], "type":
+        "journal"}, "license_id": null, "version": "publishedVersion", "is_accepted":
+        true, "is_published": true, "raw_source_name": "American Journal of Roentgenology",
+        "raw_type": "journal-article"}, "biblio": {"volume": "206", "issue": "2",
+        "first_page": "231", "last_page": "235"}, "type": "article"}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a276abacb350c4-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '1699'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:50 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=tiT6cdFHeNbmhnqw68LPHfe%2BTbDXb%2B%2FiI5FUsuO1dtM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306410"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=tiT6cdFHeNbmhnqw68LPHfe%2BTbDXb%2B%2FiI5FUsuO1dtM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306410"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4989676'
+      x-ratelimit-remaining-usd:
+      - '498.9676'
+      x-ratelimit-reset:
+      - '72790'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Fang+FC%2C+Steen+RG%2C+Casadevall+A.+Misconduct+accounts+for+the+majority+of+retracted+scientific+publications.+Proc+Natl+Acad+Sci+U+S+A.+2012%3B109%2842%29%3A17028-33.+doi%3A10.1136%2Fjme.2010.040964&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work-list\", \"message-version\":
+        \"1.0.0\", \"message\": {\"facets\": {}, \"total-results\": 20745, \"items\":
+        [{\"short-container-title\": [\"Proc. Natl. Acad. Sci. U.S.A.\"], \"DOI\":
+        \"10.1073/pnas.1212247109\", \"type\": \"journal-article\", \"page\": \"17028-17033\",
+        \"title\": [\"Misconduct accounts for the majority of retracted scientific
+        publications\"], \"volume\": \"109\", \"author\": [{\"given\": \"Ferric C.\",
+        \"family\": \"Fang\", \"sequence\": \"first\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"R. Grant\", \"family\":
+        \"Steen\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"Arturo\", \"family\": \"Casadevall\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}], \"container-title\": [\"Proceedings of the National Academy
+        of Sciences\"], \"issued\": {\"date-parts\": [[2012, 10]]}}, {\"DOI\": \"10.1073/pnas.1220649110\",
+        \"title\": [\"Correction for Fang et al., Misconduct accounts for the majority
+        of retracted scientific publications\"], \"issued\": {\"date-parts\": [[2012,
+        12, 17]]}, \"container-title\": [\"Proceedings of the National Academy of
+        Sciences\"], \"short-container-title\": [\"Proc. Natl. Acad. Sci. U.S.A.\"],
+        \"volume\": \"110\", \"page\": \"1137-1137\", \"type\": \"journal-article\"},
+        {\"DOI\": \"10.7554/elife.02956.008\", \"title\": [\"Author response: Financial
+        costs and personal consequences of research misconduct resulting in retracted
+        publications\"], \"author\": [{\"given\": \"Andrew M\", \"family\": \"Stern\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Arturo\", \"family\": \"Casadevall\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"R Grant\", \"family\": \"Steen\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Ferric C\", \"family\": \"Fang\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}], \"issued\": {\"date-parts\":
+        [[2014, 7, 3]]}, \"type\": \"peer-review\"}, {\"DOI\": \"10.7554/elife.02956\",
+        \"title\": [\"Financial costs and personal consequences of research misconduct
+        resulting in retracted publications\"], \"author\": [{\"given\": \"Andrew
+        M\", \"family\": \"Stern\", \"sequence\": \"first\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Arturo\", \"family\":
+        \"Casadevall\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"R Grant\", \"family\":
+        \"Steen\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"Ferric C\", \"family\": \"Fang\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}],
+        \"issued\": {\"date-parts\": [[2014, 8, 14]]}, \"container-title\": [\"eLife\"],
+        \"volume\": \"3\", \"type\": \"journal-article\"}, {\"DOI\": \"10.3410/f.717960407.793463452\",
+        \"title\": [\"Faculty Opinions recommendation of Misconduct accounts for the
+        majority of retracted scientific publications.\"], \"author\": [{\"ORCID\":
+        \"https://orcid.org/0000-0002-8082-4311\", \"authenticated-orcid\": true,
+        \"given\": \"P Shing\", \"family\": \"Ho\", \"sequence\": \"first\", \"role\":
+        [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}], \"issued\": {\"date-parts\":
+        [[2012, 10, 18]]}, \"container-title\": [\"Faculty Opinions \u2013 Post-Publication
+        Peer Review of the Biomedical Literature\"], \"type\": \"dataset\"}], \"items-per-page\":
+        5, \"query\": {\"start-index\": 0, \"search-terms\": null}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '3386'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:51 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Eisenberg+RL%2C+Ngo+L%2C+Boiselle+PM%2C+Bankier+AA.+Honorary+authorship+in+radiologic+research+articles%3A+assessment+of+frequncy+and+associated+factors.+Radiology.+2011%3B259%282%29%3A479-86.&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: '{"status": "ok", "message-type": "work-list", "message-version": "1.0.0",
+        "message": {"facets": {}, "total-results": 954, "items": [{"short-container-title":
+        ["Radiology"], "DOI": "10.1148/radiol.11101500", "type": "journal-article",
+        "page": "479-486", "title": ["Honorary Authorship in Radiologic Research Articles:
+        Assessment of Frequency and Associated Factors"], "volume": "259", "author":
+        [{"given": "Ronald L.", "family": "Eisenberg", "sequence": "first", "role":
+        [{"role": "author", "vocabulary": "crossref"}]}, {"given": "Long", "family":
+        "Ngo", "sequence": "additional", "role": [{"role": "author", "vocabulary":
+        "crossref"}]}, {"given": "Philip M.", "family": "Boiselle", "sequence": "additional",
+        "role": [{"role": "author", "vocabulary": "crossref"}]}, {"given": "Alexander
+        A.", "family": "Bankier", "sequence": "additional", "role": [{"role": "author",
+        "vocabulary": "crossref"}]}], "container-title": ["Radiology"], "issued":
+        {"date-parts": [[2011, 5]]}}, {"short-container-title": ["Radiology"], "DOI":
+        "10.1148/radiol.13131710", "type": "journal-article", "page": "472-478", "title":
+        ["Honorary Authorship in Radiologic Research Articles: Do Geographic Factors
+        Influence the Frequency?"], "volume": "271", "author": [{"given": "Ronald
+        L.", "family": "Eisenberg", "sequence": "first", "role": [{"vocabulary": "crossref",
+        "role": "author"}]}, {"given": "Long H.", "family": "Ngo", "sequence": "additional",
+        "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given": "Alexander
+        A.", "family": "Bankier", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}], "container-title": ["Radiology"], "issued":
+        {"date-parts": [[2014, 5]]}}, {"short-container-title": ["Academic Radiology"],
+        "DOI": "10.1016/j.acra.2018.02.023", "type": "journal-article", "page": "1451-1456",
+        "title": ["Honorary Authorship in Radiologic Research Articles"], "volume":
+        "25", "author": [{"given": "Ronald L.", "family": "Eisenberg", "sequence":
+        "first", "role": [{"role": "author", "vocabulary": "crossref"}]}, {"given":
+        "Long H.", "family": "Ngo", "sequence": "additional", "role": [{"role": "author",
+        "vocabulary": "crossref"}]}, {"ORCID": "https://orcid.org/0000-0002-4827-2457",
+        "authenticated-orcid": false, "given": "Benedikt H.", "family": "Heidinger",
+        "sequence": "additional", "role": [{"role": "author", "vocabulary": "crossref"}]},
+        {"given": "Alexander A.", "family": "Bankier", "sequence": "additional", "role":
+        [{"role": "author", "vocabulary": "crossref"}]}], "container-title": ["Academic
+        Radiology"], "issued": {"date-parts": [[2018, 11]]}}, {"short-container-title":
+        ["Radiology"], "DOI": "10.1148/radiol.11110422", "type": "journal-article",
+        "page": "324-327", "title": ["Where Is the Honor in Honorary Authorship?"],
+        "volume": "259", "author": [{"given": "Herbert Y.", "family": "Kressel", "sequence":
+        "first", "role": [{"role": "author", "vocabulary": "crossref"}]}, {"given":
+        "Adrian K.", "family": "Dixon", "sequence": "additional", "role": [{"role":
+        "author", "vocabulary": "crossref"}]}], "container-title": ["Radiology"],
+        "issued": {"date-parts": [[2011, 5]]}}, {"short-container-title": ["Radiology"],
+        "DOI": "10.1148/radiol.09091556", "type": "journal-article", "page": "218-224",
+        "title": ["Compliance with Fleischner Society Guidelines for Management of
+        Small Lung Nodules: A Survey of 834 Radiologists"], "volume": "255", "author":
+        [{"given": "Ronald L.", "family": "Eisenberg", "sequence": "first", "role":
+        [{"vocabulary": "crossref", "role": "author"}]}, {"given": "Alexander A.",
+        "family": "Bankier", "sequence": "additional", "role": [{"vocabulary": "crossref",
+        "role": "author"}]}, {"given": "Philip M.", "family": "Boiselle", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}], "container-title":
+        ["Radiology"], "issued": {"date-parts": [[2010, 4]]}}], "items-per-page":
+        5, "query": {"start-index": 0, "search-terms": null}}}'
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '3917'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:52 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1148/radiol.11101500?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"id": "https://openalex.org/W1987628016", "doi": "https://doi.org/10.1148/radiol.11101500",
+        "title": "Honorary Authorship in Radiologic Research Articles: Assessment
+        of Frequency and Associated Factors", "authorships": [{"author_position":
+        "first", "author": {"id": "https://openalex.org/A5044788254", "display_name":
+        "Ronald L. Eisenberg", "type": null, "orcid": "https://orcid.org/0000-0001-9241-9201",
+        "observed_orcids": ["https://orcid.org/0000-0001-9241-9201"]}, "acted_on_behalf_of":
+        [], "is_corresponding": false, "contributor_roles": [], "raw_orcid": null},
+        {"author_position": "middle", "author": {"id": "https://openalex.org/A5087979959",
+        "display_name": "Long H. Ngo", "type": null, "orcid": "https://orcid.org/0000-0001-9349-7981",
+        "observed_orcids": ["https://orcid.org/0000-0001-9349-7981", "https://orcid.org/0009-0002-7254-4464"]},
+        "acted_on_behalf_of": [], "is_corresponding": false, "contributor_roles":
+        [], "raw_orcid": null}, {"author_position": "middle", "author": {"id": "https://openalex.org/A5110261058",
+        "display_name": "Philip M. Boiselle", "type": null, "orcid": null, "observed_orcids":
+        []}, "acted_on_behalf_of": [], "is_corresponding": false, "contributor_roles":
+        [], "raw_orcid": null}, {"author_position": "last", "author": {"id": "https://openalex.org/A5057441104",
+        "display_name": "Alexander A. Bankier", "type": null, "orcid": "https://orcid.org/0000-0002-4752-6726",
+        "observed_orcids": ["https://orcid.org/0000-0002-4752-6726"]}, "acted_on_behalf_of":
+        [], "is_corresponding": false, "contributor_roles": [], "raw_orcid": null}],
+        "publication_year": 2011, "primary_location": {"id": "doi:10.1148/radiol.11101500",
+        "doi": "https://doi.org/10.1148/radiol.11101500", "is_oa": false, "landing_page_url":
+        "https://doi.org/10.1148/radiol.11101500", "pdf_url": null, "source": {"id":
+        "https://openalex.org/S50280174", "display_name": "Radiology", "issn_l": "0033-8419",
+        "issn": ["0033-8419", "1527-1315"], "is_oa": false, "is_in_doaj": false, "is_core":
+        true, "is_suspected_hijacked": false, "listed_in": ["anvur-scientific", "cwts-core",
+        "dongbi-a", "doyens", "jufo-3", "ki-jl-3", "medline", "norway-2", "poland-200",
+        "russia-white-list-1", "vabb-shw"], "host_organization": "https://openalex.org/P4310315931",
+        "host_organization_name": "Radiological Society of North America", "host_organization_lineage":
+        ["https://openalex.org/P4310315931"], "host_organization_lineage_names": ["Radiological
+        Society of North America"], "type": "journal"}, "license_id": null, "version":
+        "publishedVersion", "is_accepted": true, "is_published": true, "raw_source_name":
+        "Radiology", "raw_type": "journal-article"}, "biblio": {"volume": "259", "issue":
+        "2", "first_page": "479", "last_page": "486"}, "type": "article"}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a276b67c0c50c4-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '2733'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 03:46:52 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=k3Rf05sa%2FZgOzMRCtkGeK9p1SoZN9%2BfbLJ1PgAxJJMI%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306412"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=k3Rf05sa%2FZgOzMRCtkGeK9p1SoZN9%2BfbLJ1PgAxJJMI%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306412"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4989676'
+      x-ratelimit-remaining-usd:
+      - '498.9676'
+      x-ratelimit-reset:
+      - '72788'
+    status:
+      code: 200
+      message: OK
+version: 1

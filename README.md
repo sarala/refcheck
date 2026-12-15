@@ -8,6 +8,8 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 
 **M0 skeleton:** FastAPI app, Alembic migrations, health checks, and `POST /v1/checks` that stores a PDF and runs a no-op job inline. CI runs lint, types, unit tests, and an end-to-end test on Postgres and Redis.
 
+**M1 reference resolution:** each parsed reference is linked to Crossref and OpenAlex through verified identifiers or scored candidate search, and stored with a status (`matched`, `ambiguous`, `unresolved`), a confidence and an explanation. See [ADR 3](docs/decisions/0003-reference-resolution.md).
+
 ## API (so far)
 
 | Method | Path | What it does |

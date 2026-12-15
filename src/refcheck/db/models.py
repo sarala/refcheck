@@ -1,11 +1,21 @@
-"""Database tables for M0: checks, manuscripts and stage results (SPEC section 9)."""
+"""Database tables (SPEC section 9)."""
 
 import uuid
 from datetime import UTC, datetime, timedelta
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, LargeBinary, String, Text, UniqueConstraint
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -69,3 +79,21 @@ class GrobidCache(Base):
     tei_xml: Mapped[bytes] = mapped_column(LargeBinary)
     grobid_version: Mapped[str] = mapped_column(String(50))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Reference(Base):
+    """One resolved reference per row (SPEC section 9). Full stage output is in stage_results."""
+
+    __tablename__ = "references"
+
+    check_id: Mapped[str] = mapped_column(ForeignKey("checks.id"), primary_key=True)
+    idx: Mapped[int] = mapped_column(Integer, primary_key=True)
+    raw_text: Mapped[str | None] = mapped_column(Text)
+    parsed: Mapped[dict[str, Any]] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(20))
+    doi: Mapped[str | None] = mapped_column(String(255), index=True)
+    openalex_id: Mapped[str | None] = mapped_column(String(32))
+    confidence: Mapped[float] = mapped_column(Float)
+    method: Mapped[str] = mapped_column(String(20))
+    candidates: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    decision_path: Mapped[list[str]] = mapped_column(JSON)

@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     grobid_timeout_seconds: float = Field(default=120, gt=0)
     dev_inline: bool = True
     max_upload_bytes: int = Field(default=20 * 1024 * 1024, gt=0)
+    config_dir: str = "config"
+    crossref_mailto: str | None = None
+    openalex_api_key: SecretStr | None = None
 
 
 @lru_cache

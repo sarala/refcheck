@@ -14,7 +14,7 @@ test:
 
 test-integration:
 	uv run alembic upgrade head
-	uv run pytest -m integration
+	uv run pytest -m integration -s
 
 migrate:
 	uv run alembic upgrade head
