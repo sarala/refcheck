@@ -1,8 +1,6 @@
-"""Runs the pipeline for one check.
+"""Runs the pipeline for one check, saving each stage's result to stage_results.
 
-In M0 the pipeline has a single no-op stage. Later milestones add parse,
-resolve, enrich, checks, llm_review and report, each saved to stage_results so
-a failed job can resume from the last good stage.
+A failed job can be retried: stages that already completed are skipped.
 """
 
 from collections.abc import Callable
@@ -11,18 +9,15 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from refcheck.db.models import Check, CheckStatus, StageResult, utcnow
+from refcheck.pipeline.context import PipelineContext
+from refcheck.pipeline.parse import StageError, parse_stage
 
-Stage = Callable[[Session, Check], dict[str, Any]]
+Stage = Callable[[Session, Check, PipelineContext], dict[str, Any]]
 
-
-def noop_stage(session: Session, check: Check) -> dict[str, Any]:
-    return {"message": "no-op stage ran"}
-
-
-STAGES: list[tuple[str, Stage]] = [("noop", noop_stage)]
+STAGES: list[tuple[str, Stage]] = [("parse", parse_stage)]
 
 
-def run_check(session: Session, check_id: str) -> None:
+def run_check(session: Session, check_id: str, ctx: PipelineContext) -> None:
     check = session.get(Check, check_id)
     if check is None or check.status == CheckStatus.COMPLETED:
         return
@@ -30,19 +25,24 @@ def run_check(session: Session, check_id: str) -> None:
     session.commit()
 
     for name, stage in STAGES:
-        result = StageResult(check_id=check_id, stage=name, status="running", started_at=utcnow())
-        session.merge(result)
+        result = session.get(StageResult, (check_id, name))
+        if result is not None and result.status == "completed":
+            continue
+        result = session.merge(
+            StageResult(check_id=check_id, stage=name, status="running", started_at=utcnow())
+        )
         session.commit()
         try:
-            output = stage(session, check)
+            output = stage(session, check, ctx)
         except Exception as exc:
-            result.status, result.error, result.finished_at = "failed", type(exc).__name__, utcnow()
-            session.merge(result)
+            session.rollback()
+            # Only our own StageError messages are stored; others may echo manuscript content.
+            result.error = str(exc) if isinstance(exc, StageError) else type(exc).__name__
+            result.status, result.finished_at = "failed", utcnow()
             check.status = CheckStatus.FAILED
             session.commit()
             return
         result.status, result.output, result.finished_at = "completed", output, utcnow()
-        session.merge(result)
         session.commit()
 
     check.status = CheckStatus.COMPLETED

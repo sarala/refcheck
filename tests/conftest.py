@@ -5,10 +5,28 @@ import pytest
 from fastapi.testclient import TestClient
 
 from refcheck.api.app import create_app
-from refcheck.config import get_settings
+from refcheck.config import Settings, get_settings
 from refcheck.db.session import get_engine
+from refcheck.pipeline.context import PipelineContext
+from refcheck.storage import LocalStorage
 
 MINIMAL_PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
+MINIMAL_TEI = (Path(__file__).parent / "fixtures" / "tei" / "minimal.tei.xml").read_bytes()
+
+
+class FakeGrobid:
+    """Stands in for GROBID in unit tests: returns a saved TEI fixture."""
+
+    def __init__(self, tei: bytes = MINIMAL_TEI) -> None:
+        self.tei = tei
+        self.calls = 0
+
+    def version(self) -> str:
+        return "fake"
+
+    def process_fulltext(self, pdf: bytes) -> bytes:
+        self.calls += 1
+        return self.tei
 
 
 def _reset_caches() -> None:
@@ -17,7 +35,20 @@ def _reset_caches() -> None:
 
 
 @pytest.fixture
-def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+def fake_grobid(monkeypatch: pytest.MonkeyPatch) -> FakeGrobid:
+    fake = FakeGrobid()
+
+    def build(settings: Settings) -> PipelineContext:
+        return PipelineContext(storage=LocalStorage(settings.storage_dir), parser=fake)
+
+    monkeypatch.setattr("refcheck.worker.inline.build_context", build)
+    return fake
+
+
+@pytest.fixture
+def client(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_grobid: FakeGrobid
+) -> Iterator[TestClient]:
     """App wired to a throwaway SQLite database, migrated with Alembic."""
     from alembic import command
     from alembic.config import Config
@@ -26,6 +57,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "storage"))
     monkeypatch.setenv("DEV_INLINE", "1")
     monkeypatch.delenv("REDIS_URL", raising=False)
+    monkeypatch.delenv("GROBID_URL", raising=False)
     _reset_caches()
     command.upgrade(Config("alembic.ini"), "head")
     with TestClient(create_app()) as test_client:

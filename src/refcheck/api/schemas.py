@@ -8,6 +8,7 @@ class StageOut(BaseModel):
     status: str
     started_at: datetime
     finished_at: datetime | None
+    error: str | None = None
 
 
 class CheckOut(BaseModel):

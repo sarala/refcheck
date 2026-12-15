@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from tests.conftest import MINIMAL_PDF
+from tests.conftest import MINIMAL_PDF, FakeGrobid
 
 
 def test_healthz(client: TestClient) -> None:
@@ -25,8 +25,26 @@ def test_create_check_runs_inline_to_completion(client: TestClient) -> None:
     fetched = client.get(f"/v1/checks/{check_id}").json()
     assert fetched["status"] == "completed"
     assert fetched["external_id"] == "ms-1"
-    assert [s["stage"] for s in fetched["stages"]] == ["noop"]
+    assert [s["stage"] for s in fetched["stages"]] == ["parse"]
     assert fetched["stages"][0]["status"] == "completed"
+
+
+def test_same_pdf_is_parsed_once(client: TestClient, fake_grobid: FakeGrobid) -> None:
+    for _ in range(2):
+        response = client.post(
+            "/v1/checks", files={"file": ("p.pdf", MINIMAL_PDF, "application/pdf")}
+        )
+        assert client.get(f"/v1/checks/{response.json()['id']}").json()["status"] == "completed"
+    assert fake_grobid.calls == 1
+
+
+def test_parse_failure_marks_check_failed(client: TestClient, fake_grobid: FakeGrobid) -> None:
+    fake_grobid.tei = b"<not-xml"
+    response = client.post("/v1/checks", files={"file": ("p.pdf", MINIMAL_PDF, "application/pdf")})
+    fetched = client.get(f"/v1/checks/{response.json()['id']}").json()
+    assert fetched["status"] == "failed"
+    assert fetched["stages"][0]["status"] == "failed"
+    assert fetched["stages"][0]["error"] == "ParseError"
 
 
 def test_rejects_non_pdf(client: TestClient) -> None:

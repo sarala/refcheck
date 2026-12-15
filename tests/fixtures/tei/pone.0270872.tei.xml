@@ -1,0 +1,1255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">A protocol to gather, characterize and analyze incoming citations of retracted articles</title>
+				<funder>
+					<orgName type="full">Nijveen</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2022-07-19">July 19, 2022</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author role="corresp">
+							<persName><forename type="first">Ivan</forename><surname>Heibi</surname></persName>
+							<email>redacted@example.org</email>
+							<idno type="ORCID">0000-0001-5366-5194</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation"><label>1</label> Department of Classical Philology and Italian Studies , Research Centre for Open Scholarly Metadata , University of Bologna , Bologna , Italy,</note>
+								<orgName type="department">Department of Classical Philology and Italian Studies</orgName>
+								<orgName type="laboratory">Research Centre for Open Scholarly Metadata</orgName>
+								<orgName type="institution">University of Bologna</orgName>
+								<address>
+									<settlement>Bologna</settlement>
+									<country key="IT">Italy</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff1">
+								<note type="raw_affiliation"><label>2</label> Department of Classical Philology and Italian Studies , Digital Humanities Advanced Research Centre (/DH.arc) , University of Bologna , Bologna , Italy</note>
+								<orgName type="department" key="dep1">Department of Classical Philology and Italian Studies</orgName>
+								<orgName type="department" key="dep2">Digital Humanities Advanced Research Centre (/DH.arc)</orgName>
+								<orgName type="institution">University of Bologna</orgName>
+								<address>
+									<settlement>Bologna</settlement>
+									<country key="IT">Italy</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff2">
+								<note type="raw_affiliation">Sreenidhi Institute of Science and Technology , INDIA</note>
+								<orgName type="institution">Sreenidhi Institute of Science and Technology</orgName>
+								<address>
+									<country key="IN">INDIA</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Silvio</forename><surname>Peroni</surname></persName>
+							<affiliation key="aff0">
+								<note type="raw_affiliation"><label>1</label> Department of Classical Philology and Italian Studies , Research Centre for Open Scholarly Metadata , University of Bologna , Bologna , Italy,</note>
+								<orgName type="department">Department of Classical Philology and Italian Studies</orgName>
+								<orgName type="laboratory">Research Centre for Open Scholarly Metadata</orgName>
+								<orgName type="institution">University of Bologna</orgName>
+								<address>
+									<settlement>Bologna</settlement>
+									<country key="IT">Italy</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff1">
+								<note type="raw_affiliation"><label>2</label> Department of Classical Philology and Italian Studies , Digital Humanities Advanced Research Centre (/DH.arc) , University of Bologna , Bologna , Italy</note>
+								<orgName type="department" key="dep1">Department of Classical Philology and Italian Studies</orgName>
+								<orgName type="department" key="dep2">Digital Humanities Advanced Research Centre (/DH.arc)</orgName>
+								<orgName type="institution">University of Bologna</orgName>
+								<address>
+									<settlement>Bologna</settlement>
+									<country key="IT">Italy</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">A protocol to gather, characterize and analyze incoming citations of retracted articles</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2022-07-19">July 19, 2022</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">F91C1379E3E959F7D00D6FD37AADA2CB</idno>
+					<idno type="DOI">10.1371/journal.pone.0270872</idno>
+					<note type="submission">Received: June 3, 2021 Accepted: June 8, 2022</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-12-15T03:45+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.1</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=true, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>In this article, we present a methodology which takes as input a collection of retracted articles, gathers the entities citing them, characterizes such entities according to multiple dimensions (disciplines, year of publication, sentiment, etc.), and applies a quantitative and qualitative analysis on the collected values.</s><s>The methodology is composed of four phases:</s></p><p><s>(1) identifying, retrieving, and extracting basic metadata of the entities which have cited a retracted article, (2) extracting and labeling additional features based on the textual content of the citing entities, (3) building a descriptive statistical summary based on the collected data, and finally (4) running a topic modeling analysis.</s><s>The goal of the methodology is to generate data and visualizations that help understanding possible behaviors related to retraction cases.</s><s>We present the methodology in a structured step-by-step form following its four phases, discuss its limits and possible workarounds, and list the planned future improvements.</s></p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p><s>Retracting a scholarly peer-reviewed article means that the venue that published it (e.g. the journal) withdrawn it, though it may be still reachable and accessible.</s><s>A retraction is issued through a decision made by the venue's editorial board.</s><s>The reasons of retraction may be either severe (e.g., data fabrication, plagiarism, or author/s misconduct) or factual (e.g., errors in the research, problems with the research reproducibility, or duplicate publishing).</s><s>Ideally, a retracted article should not be used as reliable source of information, especially if the reasons for retractions were severe.</s><s>Pragmatically, this should mean that other articles should not cite and make good use of the methodology, results, or conclusions of a retracted article <ref type="bibr" target="#b0">[1]</ref>.</s></p><p><s>In case only a small part of an article reports erroneous data and needs a correction, then the article might go through one or more partial retractions.</s><s>However, if the proposed corrections are not enough to defend the claims of the articles and the journal editor is convinced that the publication is seriously flawed and misleading, then the article can be fully retracted.</s><s>It is worth noticing that, in some circumstances, a full retraction can be done without having a partial retraction of an article in advance.</s><s>Citations to retracted articles continue also after its full retraction, even if usually, for different reasons.</s><s>For instance, while entities that have cited an article before its formal retraction might have been using its methodology or its findings, entities which have cited it after the retraction could have talked about it in a negative connotation and without using it to back a research claim.</s></p><p><s>In 2009 the Committee on Publication Ethics (COPE) published a document for the retraction guidelines <ref type="bibr" target="#b1">[2]</ref>.</s><s>COPE recommends that the retraction notices should provide sufficient information about the reason for retraction and why the findings are considered unreliable and should explicitly distinguish forms of misconduct from honest error.</s><s>In addition, retraction notices should be freely available: they should be published and linked to the original article that has been retracted.</s><s>Indeed, scholars might cite a retracted article unconsciously if such recommendations are not respected.</s><s>For instance, a study done on the retracted articles of MEDLINE from 1966 to 1997, revealed that almost 94% of the citations to retracted works have been made without having any knowledge regarding their retraction <ref type="bibr" target="#b2">[3]</ref>.</s></p><p><s>A citation analysis over one or more retracted article can help us identify facts regarding either a specific case (i.e. one single retracted article) or on the retraction phenomenon related to a particular collection of retracted articles (e.g.</s><s>those related to a particular scholarly discipline).</s><s>These kinds of analysis have been largely discussed by scientometricians, and mainly concerned (a) large scale analysis and (b) case of study analysis.</s></p><p><s>Works belonging to category (a) usually try to answer general questions such as how retractions influence the impact on the authors, institutions and the retracted work itself with the application of an analysis of a single field of study or a broader domain, such as a macro area.</s><s>Notable examples consist of works such as <ref type="bibr" target="#b3">[4]</ref> that used the citation data collected from Web of Science to demonstrate that a single retraction could trigger citation losses through an author's prior body of work.</s><s>Other negative repercussions on authors and co-authors of retracted articles have been demonstrated also by other works such as <ref type="bibr" target="#b4">[5]</ref><ref type="bibr" target="#b5">[6]</ref><ref type="bibr" target="#b6">[7]</ref>.</s><s>Another interesting and recent work done by <ref type="bibr" target="#b7">[8]</ref> has defined a multi-dimensional observation framework for retracted publications based on four dimensions: scientific impact, technological impact, funding impact and Altmetric impact.</s><s>The aim of <ref type="bibr" target="#b7">[8]</ref> was to describe and represent the impact of the retracted publications on the scientific community more comprehensively.</s><s>Beside taking into consideration the entire life cycle of the retracted articles, the authors of <ref type="bibr" target="#b8">[9]</ref> for example focused on the analysis of the citations made before the retraction.</s></p><p><s>Works of category (b) consider either a single or a restricted number of retraction cases (usually, popular ones) and apply their analysis on the entities which have cited the retracted articles taken in consideration.</s><s>Usually, these studies want to build a general approach to apply on a large-scale scenario starting from the findings they obtain on a restricted number of retraction cases.</s><s>Notable works part of this category focused on post-retraction citations and analyzed their sentiment toward the retracted article <ref type="bibr" target="#b9">[10]</ref>, classified the citation contexts <ref type="bibr" target="#b10">[11]</ref>, or applied a network analysis study <ref type="bibr" target="#b11">[12]</ref>.</s><s>The work done by <ref type="bibr" target="#b12">[13]</ref> is a notable example that has combined the features we have just mentioned, in order to demonstrate how retracted research can still gain popularity and how the information environment contributes to such problematic phenomena.</s></p><p><s>In this paper we took cues from both the kinds of study above and formulated a methodological approach toward the application of a citation analysis starting from an arbitrary number of retracted articles.</s><s>The method does not have any restriction on the domain of the retracted article/s, neither on the reason for their retraction.</s><s>The method considers only fully retracted articles-that may or may not have received partial retractions and that: a. have received the full retraction notice at least a year after their publication year; b. have received some citations either before or after the retraction year; c. have been cited by other articles published at least one year after the retraction year.</s><s>These constraints are crucial for having a minimal amount of data to enable us analyzing the citing behavior before and after a full retraction event.</s></p><p><s>The aim of our methodology is to output data and visualizations that help us investigating and inferring behaviors related to the retraction case/s analyzed.</s><s>In the future, we want to use this methodology for investigating the retraction phenomenon in the humanities domain, which has gained less attention in the past.</s></p><p><s>In particular, in this paper, we present a methodology that takes one or more retracted articles as input and performs a quantitative and qualitative citation analysis, following four main phases: (1) identifying, retrieving, and extracting basic metadata of the entities which have cited retracted articles, (2) extracting and labeling additional data from the textual content of the citing entities (e.g.</s><s>abstracts), (3) building a descriptive statistical summary, and finally (4) running a topic modeling analysis.</s><s>The final outcome of our methodology is an annotated dataset containing a collection of the entities that have cited retracted articles accompanied by a set of features that characterize them, along with a number of charts and dynamic visualizations to help us observe interesting insights from the generated results.</s></p><p><s>The Section "Methodology" is dedicated to the complete definition of the methodology, based on the four phases we have mentioned above.</s><s>Then, in Section "Discussion and conclusions", we discuss possible limits and workarounds to overcome them.</s><s>To this end, we use some of the outcomes of our preliminary experience on the analysis of a specific retraction case: "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children" by <ref type="bibr">Wakefield et al., published in 1998 [14]</ref>.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Methodology</head><p><s>Our methodology is based on four phases, each phase consists of one or more steps as it is summarized in Fig <ref type="figure" target="#fig_0">1</ref>, which contains a graphical overview of the methodology workflow (i.e., the four phases), and in Table <ref type="table">1</ref>.</s></p><p><s>The first two phases produce a dataset which stores the entities that have cited the retracted articles taken into consideration.</s><s>Each entity (i.e. each record in the dataset) will have a set of annotated features (columns).</s><s>The third phase analyzes the information stored in the dataset (produced and annotated in the first two phases) and summarizes the quantitative aspects into a collection of static charts.</s><s>Finally, the topic modeling analysis done on the fourth phase takes the textual information (which have been extracted from the full text of the citing entities and stored in the dataset), trains two topic models using this information as input, and builds a set of dynamic visualizations to have an overview on the generated topics and investigate the relation of such topics with the features of the citing entities.</s></p><p><s>Before executing the methodology, we should select the retracted articles we want to analyze.</s><s>A useful service that can be used for this purpose, which keeps track and collects retractions of scholarly articles, is Retraction Watch (<ref type="url" target="http://retractionwatch.com/">http://retractionwatch.com/</ref>).</s><s>Using the Retraction Watch database (<ref type="url" target="http://retractiondatabase.org/">http://retractiondatabase.org/</ref>),</s><s>we can look for the retracted articles we want to use in our analysis.</s><s>The methodology we describe here takes in consideration only the articles that have officially received one or more retraction notices and have been fully retracted.</s></p><p><s>The Retraction Watch database keeps track of several information for each retracted article.</s><s>In the context of our methodology, we need to keep note of (a) the DOI of the original publication (if any), (b) the year of publication, (c) the authors, (d) the subjects ("History", "Philosophy", etc.) and (e) the year of the retraction notice.</s></p><p><s>We discuss each phase of the methodology separately in the following subsections.</s><s>For simplicity, throughout our discussion, we refer to the retracted articles to consider with the abbreviation RET-SET.</s><s>All the elaborations on RET-SET rely only on open and free services, in order to foster the reproducibility of the methodology.</s><s>In addition, our approach has no restrictions regarding the adopted language, although this choice should be consistent along the workflow, such that the generated dataset should contain values written in only one specific language (e.g., English).</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Phase 1: Identifying, retrieving, and extracting basic metadata of the entities which have cited a retracted article</head><p><s>Starting from the RET-SET, this phase first identifies all the entities which have cited it and characterize them with their main metadata, such as the title and the year of publication.</s><s>Then, we check whether any of the citing entities has been or has not been retracted as well, and finally, we classify the citing entities according to their areas of study and specific subject categories, following the Scimago classification (<ref type="url" target="https://www.scimagojr.com/">https://www.scimagojr.com/</ref>).</s></p><p><s>The output of this phase is a dataset containing the citing entities (the records) which have cited the RET-SET, with their main metadata (the columns).</s><s>The same dataset will be further populated with additional data/features on the next phase.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 1.a: Gathering the citing entities.</head><p><s>To get the list of the entities which have cited the RET-SET, we rely on and query only open repositories storing scholarly bibliographic data, to foster the reproducibility of the methodology.</s><s>Notable examples part of this category are: Microsoft Academic Graph (MAG, <ref type="url" target="https://www.microsoft.com/en-us/research/project/microsoft-academic-graph/">https://www.microsoft.com/en-us/research/project/  microsoft-academic-graph/</ref>) <ref type="bibr" target="#b14">[15]</ref>, Crossref (<ref type="url" target="https://www.crossref.org/">https://www.crossref.org/</ref>)</s><s><ref type="bibr" target="#b15">[16]</ref>, and OpenCitations (<ref type="url" target="http://opencitations.net/">http://opencitations.net/</ref>)</s><s><ref type="bibr" target="#b16">[17]</ref>.</s><s>OpenCitations provides COCI (<ref type="url" target="https://opencitations.net/index/coci">https://opencitations.  net/index/coci</ref>), a citation index which contains details of all the DOI-to-DOI citation links retrieved by processing the open bibliographic references available in Crossref <ref type="bibr" target="#b17">[18]</ref>.</s><s>It also provides a free APIs service to query and retrieve the COCI data at <ref type="url" target="http://opencitations.net/index/coci/api/v1">http://opencitations.net/index/  coci/api/v1</ref>.</s><s>Crossref makes available a REST API service (<ref type="url" target="https://api.crossref.org/">https://api.crossref.org</ref>)</s><s>that exposes the metadata that Crossref members (i.e.</s><s>publishers) deposit in it, such as basic descriptive metadata of publications, funding data, license information, full-text links, ORCIDs, reference lists, etc. Users can search and filter publication information contained in Crossref, that are returned by the API in JSON (a popular open standard file format to store and transmit data objects based on attribute-value pairs).</s><s>MAG is a knowledge graph which contains the scientific publication records, citations, authors, institutions, journals, conferences, and fields of study.</s><s>MAG provides a free REST API (<ref type="url" target="https://www.microsoft.com/en-us/research/project/academic-knowledge/">https://www.microsoft.com/en-us/research/project/  academic-knowledge/</ref>) to search, filter and retrieve such data.</s></p><p><s>Table 1.</s><s>An overview of the phases of the methodology described in this article.</s><s>Phase 1: identifying, retrieving, and extracting basic metadata of the entities which have cited RET-SET Phase 2: extracting additional data and labeling the textual content of the citing entities Phase 3: building a descriptive statistical summary Phase 4: running a topic modeling analysis Step 1.a: gathering the citing entities: identifying the list of entities citing the RET-SET and storing their main metadata Step 2.a: extracting textual values from the citing entities: extracting the citing entities' abstracts and, for each in-text citation (i.e. the location where the citing article cites another work within its content) referencing to the RET-SET, the in-text reference pointer (i.e. the textual device denoting a bibliographic reference such as "[1]"), the textual context of the citation, and the title of the section where it appears Step 3.a: analyzing the citing entities: inferring some descriptive statistics from the data of the citing entities gathered in the previous phases Step 4.a: analyzing the abstracts of the citing entities: automatically extracting the topics through an analysis of the abstracts of the citing entities Input: RET-SET Output: For each citing entity: (1.a.1) DOI, (1.a.2) year of publication, (1.a.3) title, (1.a.4) venue id (ISSN/ISBN), (1.</s><s>a.5) venue title Input: The citing entities main metadata Input: The dataset produced after phase 2 Input: The abstracts of the citing entities Output: For each citing entity: (2.a.1) abstract, (2.a.2) in-text citation sections, (2.a.3) in-text citation contexts, (2.a.4) intext reference pointers Output: (3.a.1) a collection of charts to summarize the descriptive statistics of the citing entities Output: (4.a.1) a dataset containing the N most important keywords of each topic, (4.a.2) a dataset containing a list of all the documents of the corpus and their representativeness against each topic, (4.</s><s>a.3) a collection of dynamic visualizations to observe and investigate the topic modeling results Step 1.b: marking the retracted entities: Annotating whether any of the citing entities has been or has not been retracted Input: The main metadata of the citing entities Output: For each citing entity: (1.b.1) is / is not retracted Step 2.b: annotating the in-text citations characteristics: annotating the intent (why an article is cited, e.g. because it uses a method defined in the cited article) and sentiment (positive, neutral, negative) of each in-text citation, and specifying whether the text of the citation context mentions the retraction of the cited article Step 3.b: analyzing the in-text citations: inferring some descriptive statistics from the data of the in-text citations gathered in the previous phases Step 4.b: analyzing the in-text citation contexts: automatically extracting the topics through an analysis of the in-text citation contexts Step 1.c: classifying the citing entities into subject areas and subject categories: classifying the citing entities into areas of study and specific subjects, following the Scimago classification (<ref type="url" target="https://www.scimagojr.com/">https://www.  scimagojr.com/</ref>)</s><s>Input: In-text citations and their contexts Input: The dataset produced after phase 2 Input: The in-text citation contexts Output: For each in-text citation: (2.b.1) citation intent, (2.b.2) citation sentiment, (2.b.3) retraction is / is not mentioned Input: The venues of the citing entities Output: (3.b.1) a collection of charts to summarize the descriptive statistics of the in-text citations Output: (4.b.1) a dataset containing the N most important keywords of each topic, (4.b.2) a dataset containing a list of all the documents of the corpus and their representativeness against each topic, (4.</s><s>b.3) a collection of dynamic visualizations to observe and investigate the topic modeling results Output: For each citing entity: (1.c.1) subject area, (1.c.2) subject category</s></p><p><s>For each phase (column), we list its corresponding steps (cells).</s><s>Each step is accompanied with a brief description, the inputs needed, and the expected output.</s></p><p><s><ref type="url" target="https://doi.org/10.1371/journal.pone.0270872.t001">https://doi.org/10.1371/journal.pone.0270872.t001</ref></s></p><p><s>These are only some notable examples, additional services (which are open) could be integrated and used in this phase.</s><s>The choice of the most suitable services relies on the nature of our analysis.</s><s>For instance, if we are only interested in collecting the citing entities having a DOI value, we might decide to use only COCI which stores only DOI-to-DOI citations.</s><s>We need to make sure that the adopted service can return the list of entities which have cited a given set of articles (i.e., the RET-SET) and that some basic metadata of such citing entities can be retrieved, in particular: (a) the DOI value, (b) the year of publication, (c) the title of the article, (d) the ID (ISSN/ISBN) of the publication venue, and (e) the title of the publication venue.</s><s>For instance, the COCI API provides a specific operation, i.e. <ref type="url" target="http://opencitations.net/index/coci/api/v1#/metadata/">http://opencitations.net/index/  coci/api/v1#/metadata/</ref>, which takes a DOI of an entity as input and returns its main metadata, including the citing and cited DOIs of such entity.</s></p><p><s>If any of the collected entities is either a bibliography, retraction notification, a presentation, or data repository, then it should not be considered in the analysis.</s><s>Indeed, these items have a limited (or a totally insignificant) impact for the quantitative and qualitative analysis of the methodology described in this article, and it might also produce noise in the data and results, e.g., a retraction notification document always cite the retracted article, although it must not be included in the analysis with the other citing entities.</s><s>Apart from these publication types that are excluded from the analysis, the methodology takes into consideration several publication types-journal articles, books, book chapters, conference papers, pre-prints, thesis, editorials, etc.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 1.b: Marking the retracted entities.</head><p><s>We look over all the citing entities of the dataset and manually check them in the Retraction Watch database using their DOIs, to mark them as retracted if included in such a database.</s><s>In case a citing entity does not have a corresponding DOI, we search for any other metadata attribute, e.g., the title or the author.</s><s>The corresponding entity will be marked with "yes" only if it has received a full retraction notice.</s></p><p><s>Step 1.c: Classifying the citing entities according to subject areas and subject categories.</s><s>At this step we want to annotate the subject areas and subject categories of each citing entity in the dataset.</s><s>To do this we consider the titles and IDs (either ISSN or ISBN) of the venues and classify them into specific subject areas and subject categories using the Scimago Journal Classification (<ref type="url" target="https://www.scimagojr.com/">https://www.scimagojr.com/</ref>).</s><s>The Scimago Journal Classification groups the journals into 27 main subject areas (medicine, social sciences, computer science, etc.) and 313 subject categories (for medicine, psychiatry and anatomy, for social sciences, law and political science, etc.).</s><s>These values define two different levels: (1) a macro layer for the subject area, and (2) a lower layer for the specific subject category.</s><s>We first focus on the journal articles, and then we analyze books/book chapters.</s></p><p><s>We map each venue of the dataset having an ISSN value into its corresponding area and category following the values specified in the Scimago journal classification.</s><s>This process is done in a semi-automatic way.</s><s>If we have an ISSN associated to a citing entity, this check can be automated by matching such value with the venues index of Scimago.</s><s>Otherwise, we need to manually look for the venue title using the Scimago Journal Rank service at <ref type="url" target="https://www.scimagojr.com/">https://www.scimagojr.  com/</ref>.</s><s>In case that journals are assigned with more than one subject area or subject category, we will take into consideration all these values.</s><s>In case we did not find any corresponding value in Scimago for a specific venue, then we search for it using an external source (such as JSTOR at <ref type="url" target="https://www.jstor.org/">https://www.jstor.org</ref>),</s><s>we annotate it with only one major subject area which is the most consistent with our findings, and we use the same value of the subject area followed by the postfix "(miscellaneous)" (following the Scimago schema) to annotate the subject category.</s></p><p><s>We also need to classify books and book chapters.</s><s>We use the ISBNDB service (<ref type="url" target="https://isbndb.com/">https://  isbndb.com/</ref>) to look up for the related Library of Congress Classification (LCC, <ref type="url" target="https://www.loc.gov/catdir/cpso/lcco/">https://www.  loc.gov/catdir/cpso/lcco/</ref>).</s><s>Then, we map the LCC categories found into Scimago subject areas as follows:</s></p><p><s>1. We consider only the starting alphabetic segment of the LCC code and find the corresponding LCC discipline using a pre-built lookup index <ref type="bibr" target="#b18">[19]</ref>.</s><s>For instance, "RC360" !</s><s>"RC" !</s><s>"Medicine".</s></p><p><s>2. We check whether the value of the LCC subject matches the exact value of a Scimago area using a pre-built Scimago mapping index <ref type="bibr" target="#b18">[19]</ref>.</s><s>If the corresponding value is present, we annotate the subject area with such a value, while the subject category will have the same value with the addition of suffix "(miscellaneous)".</s><s>In case no corresponding Scimago area is found, we continue to point 3, otherwise we stop.</s></p><p><s>3. We check whether the value of the LCC subject is a Scimago category using the same prebuilt Scimago mapping index.</s><s>If the corresponding value is present, we annotate the corresponding category with such value, while the area will have the same value used in the Scimago classification to denote the macro area of such a category.</s><s>In case no corresponding Scimago category is found, we continue to point 4, otherwise we stop.</s></p><p><s>4. The ISBNs that were not processed in the previous steps need to be manually annotated through the consultation of the complete LCC index (<ref type="url" target="http://www.loc.gov/catdir/cpso/lcco/">http://www.loc.gov/catdir/cpso/lcco/</ref> ).</s><s>In case we did not find any entry in the LCC index for the corresponding ISBN value, we continue to point 5, otherwise we stop.</s></p><p><s>5. We manually search for the entity using any of its available metadata (e.g., title) and we annotate its subject area with one major category (the one we found to be the most suitable).</s><s>The subject category is annotated with the same value followed by the word "(miscellaneous)".</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Phase 2: Extracting and labeling additional data from the textual content of the citing entities</head><p><s>This phase requires accessing the full text of the citing entities.</s><s>In case the full text is not accessible at all, e.g., due to paywalls restrictions, the corresponding entity will still be part of the dataset, but it will not take part in some of the quantitative analysis of the third phase (such as those related to the in-text citations), and it will be completely excluded from the textual analysis of the fourth phase.</s><s>The process is divided in two main steps: (a) extracting the textual values from the full-text of the citing entities, and (b) characterizing the in-text citations.</s><s>More precisely, once we have access to the full-text of a citing entity, we will first extract the article abstract, then the section title and its type, the in-text reference pointer, and context of its in-text citations to the RET-SET.</s><s>In the second part of this step, we will characterize each in-text citation with three main features: the intent, the sentiment, and whether the context mentions or does not mention the retraction of the cited retracted article.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 2.a: Extracting textual values from the citing entities.</head><p><s>From the full text of the citing entities, we first need to extract the abstracts.</s><s>Some of the entities might lack an abstractfor example, if we consider the editorials or some book chapters.</s><s>In this case the abstract slot will be left as empty.</s><s>Then, we focus on the in-text citations: for each in-text citation to RET-SET, we extract and annotate its in-text reference pointer, context and the title of the section where it appears in.</s></p><p><s>We define the in-text citation context as the sentence that contains the in-text reference pointer to the bibliographic reference of any article in the RET-SET (i.e., the anchor sentence), plus the preceding and following sentences.</s><s>There are some exceptions which need to be handled differently, according to where the in-text reference pointer has been specified:</s></p><p><s>• In a title of a section-the citation context is the entire title;</s></p><p><s>• In a cell of a table-the citation context is the entire cell;</s></p><p><s>• In the first sentence of a section-the citation context is the anchor sentence plus the following sentence;</s></p><p><s>• In the last sentence of a section-the citation context is the anchor sentence plus the previous sentence.</s></p><p><s>The sections containing the in-text citation are specified according to their type-using the categories "introduction", "method", "abstract", "results", "conclusions", "background", and "discussion" listed in <ref type="bibr" target="#b19">[20]</ref>.</s><s>These categories are used when the intent of the section is clear from its title, otherwise we use other three residual categories, i.e., "first section", "final section" and "middle section" combined with the original title of the section.</s><s>If the examined full text of the citing entity is not organized into sections (for instance, when we consider some editorials), then the value of its in-text citation section is set to "None".</s><s>The section title to associate with an in-text citation should always be the heading of the first-level section, even if the in-text citation appears in a lower subsection.</s><s>For instance, if a citation occurs inside the Section 2.1, then the heading of Section 2 will be considered.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 2.b: Annotating the in-text citations characteristics.</head><p><s>The characteristics we want to analyze are inferred from the observation of the citation context of each in-text citation gathered in the previous step.</s><s>We examine each in-text citation retrieved and annotate:</s></p><p><s>• the author's sentiment regarding the cited entity of the RET-SET;</s></p><p><s>• whether at least one citation context of a particular citing entity does explicitly mention the fact that the cited entity has been retracted, i.e., the citation context contains the word "retract" or one of its derivative words-"retractions", "retracted", etc.;</s></p><p><s>• the citation intent (or citation function), defined as the authors' reason for citing a specific article (e.g., the citing entity uses a method defined in the cited entity).</s></p><p><s>To specify the citation sentiment, we follow the classification proposed in <ref type="bibr" target="#b9">[10]</ref>.</s><s>Thus, we annotate each in-text citation with one of the following values:</s></p><p><s>• positive, when the retracted article was cited as sharing valid conclusions, and its findings could have been also used in the citing study;</s></p><p><s>• negative, if the citing study cited the retracted article and addressed its findings as inappropriate and/or invalid;</s></p><p><s>• neutral, when the author of the citing article referred to the retracted article without including any judgment or personal opinion regarding its validity.</s></p><p><s>To annotate the citation intent, we use the citation functions specified in the Citation Typing Ontology (CiTO, <ref type="url" target="http://purl.org/spar/cito">http://purl.org/spar/cito</ref>)</s><s><ref type="bibr" target="#b20">[21]</ref>, an ontology for the characterization of factual and rhetorical bibliographic citations.</s><s>Although an in-text citation might refer to more than one citation function at the same time, we annotate each in-text citation with one citation function only.</s><s>This decision has been taken in order to avoid possible ambiguities when analyzing these values.</s></p><p><s>To annotate the in-text citation intent we use a decision model which serves as a guiding scheme for the annotator, as it is represented in Fig <ref type="figure" target="#fig_1">2</ref>. This decision model is based on a priority ranked strategy that works as follows:</s></p><p><s>1. we match each in-text citation against at least one of the three macro-categories, i.e. "Reviewing. .</s><s>.", "Affecting. .</s><s>." and "Referring. .</s><s>." (first row in Fig <ref type="figure" target="#fig_1">2</ref>); 2. for each macro-category we have selected in (1), we choose one or more citation functions from those provided by CiTO;</s></p><p><s>3. in case we select only one citation function, then we annotate the in-text citation intent with such a value; otherwise 4. we calculate the priority of each citation function we have selected by summing its value in parenthesis (from 0.1 to 0.6) with the corresponding value in the y-axis (from 10 to 50) and in the x-axis (from 1 to 8) shown in Fig <ref type="figure" target="#fig_1">2</ref>. The smaller the sum, the more priority the citation function has.</s><s>For instance, the priority of the citation function "confirms" is 11.2 that is higher than the one of the citation function "describes", which is 43.2.</s><s>Finally, we select the citation function that has higher priority and annotate the in-text citation function with it.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Phase 3: Building a descriptive statistical summary</head><p><s>As a result of the first two phases of our methodology, we produce a dataset containing all the entities which have cited the RET-SET accompanied by their gathered information (basic metadata, textual content, citation intent, etc.).</s><s>In Table <ref type="table" target="#tab_0">2</ref>, we show a summary of all the features contained in the dataset, accompanied by some examples.</s><s>Based on the collected data, the phase presented in this section generates a set of charts which represent a descriptive overview of all the entities gathered.</s><s>Before presenting each step of this phase, we need to clarify the terms we use and that support the overall organization of this phase.</s><s>In our methodology, we define and refer to four distinct events (happening in a specific year):</s></p><p><s>• E-RetPub, i.e., the publication of the retracted article; • E-PR, i.e., its (possible) first partial retraction;</s></p><p><s>• E-FR, i.e., its full retraction;</s></p><p><s>• E-LastCit, i.e., the last citation it received.</s></p><p><s>In addition, we define the following five periods by combining the events mentioned above:</s></p><p><s>• P0, either [E-RetPub, E-PR] or [E-RetPub, E-FR]-from the year of publication of the retracted article to the year before the one of the first retraction notice, i.e., either from E-RetPub (inclusive) to E-PR (exclusive) or from E-RetPub (inclusive) to E-FR (exclusive) in case the retracted item does not have a partial retraction or if the partial retraction date coincides with the full retraction date; The steps of the two phases are mentioned in separated cells.</s><s>Each step adds a list of features in the dataset (the first column of the inner tables in each cell).</s><s>An example of the expected value is given next to each feature (the second column of the inner tables in each cell).</s></p><p><s><ref type="url" target="https://doi.org/10.1371/journal.pone.0270872.t002">https://doi.org/10.1371/journal.pone.0270872.t002</ref></s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>• P1, [E-PR, E-PR]-the same year of the first partial retraction;</head><p><s>• P2, [E-PR, E-FR]-from the year after the first partial retraction to the year before the full retraction, i.e., between E-PR and E-FR, exclusive;</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>• P3, [E-FR, E-FR]-the same year of the full retraction;</head><p><s>• P4, [E-FR, E-LastCit]-from the year after the full retraction to the year of the last citation received by the retracted article, i.e. from E-FR (exclusive) to E-LastCit (inclusive).</s></p><p><s>For the rest of this paper, we use the annotation PERIOD-SET when referring to the above set of periods.</s><s>Any retracted item in the RET-SET belong to one of these two categories of retracted items: (RET-A) those that have received one partial retraction at least one year before being fully retracted, and (RET-B) those which have received only a full retraction with no partial retractions.</s><s>The retracted items in RET-B do not have P1 and P2 specified and P0 is set as [E-RetPub, E-FR]-i.e. its PERIOD-SET is equal to {P0, P3, P4}.</s></p><p><s>Each citing entity have two corresponding values:</s></p><p><s>• P CIT is the sequences of the inclusive years of the period P X (among P0-P4) in which the citing entity has been published;</s></p><p><s>• P CUT is a number between -1 and +1 which identifies if the publication date of the citing entity (and, consequently, the date of the citation it does to the retracted article) is closer to the left margin of P CIT (i.e. when P CUT is close to -1) or if it is closer to the right margin of P CIT (i.e. when P CUT is close to +1).</s></p><p><s>Considering the years [Y 1 , Y 2 , . .</s><s>., Y i , Y i+1 , . .</s><s>., Y f ] in P CIT , the formula to compute P CUT is defined as follows:</s></p><formula xml:id="formula_0">P CUT citing ð Þ ¼ ðciting date À Y 1 Þ À ðY f À citing date Þ jP cit j À 1</formula><p><s>In practice, the P CUT of a citing entity is equal to the difference of the distance in years between the publication date of the citing entity and the first year in P CIT and the distance in years between the publication date of the citing entity and the final year in P CIT , over the number of years in P CIT minus one.</s><s>It is worth noticing that if the publication year of the citing entity is less than the publication year of the cited retracted article, then citing date should be rounded up to the publication year of the cited retracted article.</s><s>While rare, this situation may happen when the citing article cites the retracted one and the latter has not been formally published yet-but indeed its text was available as, for instance, a preprint.</s></p><p><s>For instance, let us consider a citing entity A published in 2010 that cites a retracted article R published in 2002, which has received a partial retraction notice in 2008 and a full retraction notice in 2012.</s><s>Since the publication date of A is included in P2, P CIT (A) is <ref type="bibr">[2009,</ref><ref type="bibr">2010,</ref><ref type="bibr">2011]</ref> and P CUT (A) is 0 (i.e., 0 /2), meaning that the citation that A does to R happened in the middle of P2.</s><s>Similarly, if another citing entity B published in 2009 cites R, then P CIT (B) is equal to P CIT (A) and P CUT (B) is -1 (i.e., -2/2), meaning that the citation that B does to R happened in the initial part of P2.</s><s>It is worth mentioning that the computation of P CUT is possible only for a P CIT that includes more than one year.</s><s>Thus, according to the formula P CUT is undefined in P1 and P3 and when the P CIT calculated in P0, P2, and P4 contains only one year.</s><s>In these cases, we assign the value 0 to P CUT , practically, it means that the corresponding citations are collocated in the middle of the periods.</s></p><p><s>Using this approach, we can calculate P CIT and P CUT for each citing entity we have collected.</s><s>These two metrics let us treat all the citing entitles consistently independently from their specific publication dates and the other dates related to the retracted articles they cite.</s><s>Thus, we outline a general picture of the entire PERIOD-SET by mapping all the citing entities using the P CIT and P CUT values.</s></p><p><s>In this phase we analyze separately (as two independent entities) the citing entities and their in-text citations.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 3.a: Citing entities.</head><p><s>We want to analyze the distribution of the citing entities as a function of two features: (D1) the period P X characterizing P CIT and the related P CUT , and (D2) their subject areas.</s><s>These distributions are built as a function of the values in the PERIOD-SET.</s><s>The results should also highlight, visually, the citing entities that have/have not mentioned the retraction.</s></p><p><s>Considering D1 and the periods in PERIOD-SET, we count the number of citing entities for each fifth in the ), and classify them into those that have/have not mentioned the retraction.</s><s>For instance, a citing entity having P CUT equal to 6/7 and P X equal to P4 is classified in D1 in the [0.61, 1.0] slice (since 6/7 is equal to 0.857) of the period P4.</s><s>It is worth mentioning that the choice of splitting the [-1.0, 1.0] interval in balanced fifth is subjective.</s><s>In principle, according to the analyzed data, one can even decide to split interval in less or more groups.</s></p><p><s>The visualization created using these values should have a similar format to the one in Fig <ref type="figure" target="#fig_4">3</ref>.</s><s>The results are sketched using a grouped bar chart which represents the number of entities as a function of their P CUT and P X values.</s><s>The visualization has two versions according to the category of the retracted articles, i.e.</s><s>RET-A and RET-B mentioned above.</s><s>Those having a partial retraction (i.e., RET-A) have all the periods P0-P4 plotted in the chart (i.e., the PERIOD-SET is equal to [P0, P4]), while those that received only a full retraction notice with no partial retractions (i.e., RET-B) have only the periods P0, P3, and P4 plotted in the chart (i.e., the PER-IOD-SET is equal to {P0, P3, P4}).</s><s>In case the RET-SET contains retracted articles from both types, then each type is treated separately and has its own visualization.</s></p><p><s>The visualization also highlights the citing entities that have/have not mentioned the retraction using a green bar and a red bar, respectively.</s><s>Of course, the indication of this last feature could be applied only if we have successfully accessed the full text of such entities.</s><s>To highlight the entities for which we do not have a corresponding full text for, we use a gray bar.</s><s>The line chart on top of the bar chart of the periods shows the absolute number of citing entities in each slice.</s><s>The values of the periods P1 and P3 are not part of the line chart, since these values do not follow the [-1.0, 1.0] intervals defined for the other periods.</s></p><p><s>To represent the distribution of the citing entities among the subject areas we use a pie chart graphic, as in Fig <ref type="figure" target="#fig_5">4</ref>. We show the 10 most representative subject areas (each one represented by a color).</s><s>The rest of the subject areas are grouped under one category "Other subject areas".</s><s>In addition, we show the percentage of entities that have/have not mentioned the retraction (using the same colors of Fig <ref type="figure" target="#fig_4">3</ref>), along with the absolute number of entities part of each different subject area.</s><s>A similar visualization must be generated for each period in the PERIOD-SET.</s><s>In case RET-SET contains retracted articles of the two types (i.e., RET-A and RET-B), then this visualization is repeated for each type.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 3.b: In-text citations.</head><p><s>Considering the in-text citations and their related data, we want to analyze the distribution as a function of three features: (D1) the period P X characterizing P CIT and the related P CUT of the citing entities containing the in-text citations, (D2) citation intent of each single citation, and (D3) the section where the in-text citation is contained.</s><s>The distributions are divided according to the periods in the PERIOD-SET, as we have shown in the previous subsection.</s><s>These distributions are accompanied with the value of the citation sentiment.</s><s>in red, yellow and green, respectively.</s><s>In addition, we also display the absolute number of intext citations for each period in the same way we do for citing entities, as described in the previous subsection.</s><s>In particular, the periods P0, P2, and P4 are characterized by means of fifth slices in the [-1.0, +1.0] interval, while the periods P1 and P3 are represented using one single bar chart and their values are not part of the line chart.</s></p><p><s>We use a horizontal bar chart to plot D2 and D3, as shown in Figs <ref type="figure" target="#fig_7">6</ref> and <ref type="figure" target="#fig_8">7</ref>, respectively.</s><s>The bars in the chart are grouped considering the sentiment (i.e., negative/neutral/positive) and use the same colors adopted in D1.</s><s>The length/percentage of the bars is proportional in relation to the total number of in-text citations of related to a particular slice.</s><s>The absolute numbers are listed next to the chart.</s><s>Both the visualizations in Figs <ref type="figure" target="#fig_7">6</ref> and <ref type="figure" target="#fig_8">7</ref> need to be built for each period of the PERIOD-SET and refers only to the citing articles for which we can access their full text.</s><s>For instance, in Fig <ref type="figure" target="#fig_7">6</ref>, citation function 4 represents almost 14% of the total in-text citations of that period, and it contains around 3% of the negative in-text citations of that same period.</s><s>Fig <ref type="figure" target="#fig_7">6</ref> plots only the section values listed in <ref type="bibr" target="#b19">[20]</ref>, the other values are part of a separated group labeled "unclassified".</s><s>In case RET-SET contains retracted articles of RET-A and RET-B, then both the visualizations are repeated for each type.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Phase 4: Running a topic modeling analysis</head><p><s>A topic modeling analysis is a statistical modeling for automatically discovering the topics (represented as a set of words) that occur in a collection of documents.</s><s>The approach we propose is not restricted to a specific language.</s><s>A standard workflow for building a topic model is based on three main steps: tokenization, vectorization, and topic model (TM) creation.</s></p><p><s>Tokenization is the process of converting the text into a list of words, by removing punctuations, unnecessary characters, and stop words.</s><s>This operation let the topic model analysis focus on the main concepts, by omitting the words that do not have a meaningful impact on the interpretation of the generated topics.</s><s>In this step, we can also decide to lemmatize and stem the extracted tokens.</s><s>The lemmatization converts words from third person to first person and verbs in past and future tenses to present.</s><s>On the other hand, stemming reduces the words to their root form.</s><s>The aim of these two operations is to reduce inflectional forms and the derivative forms of a word to a common base form.</s></p><p><s>Then, we create vectors for each of the tokens retrieved.</s><s>On this step, we can choose between two main models: (a) the term frequency-inverse document frequency (TF-IDF) model <ref type="bibr" target="#b21">[22]</ref>, or (b) a Bag of Words (BoW) model <ref type="bibr" target="#b22">[23]</ref>.</s><s>This choice depends on the type and size of our corpus.</s><s>Works such as <ref type="bibr" target="#b23">[24]</ref> and <ref type="bibr" target="#b24">[25]</ref> have investigated this aspect.</s><s>On the one hand, the authors in <ref type="bibr" target="#b23">[24]</ref> suggested that BoW is an appropriate choice when we have to represent the most frequent words but not always the most informative.</s><s>On the other hand, TF-IDF is a better choice for general purpose cases and when the moderately frequent terms may not be representative of document topics.</s><s>One of the main findings in <ref type="bibr" target="#b24">[25]</ref> is the fact that LDA accuracy depend on the size of the vocabulary and TF-IDF works better with a larger one.</s><s>Finally, we build the topic model using the Latent Dirichlet Allocation (LDA) model <ref type="bibr" target="#b26">[26]</ref>.</s><s>As a preliminary step, we need to determine in advance the number of topics to retrieve.</s><s>Several approaches have been proposed to determine the correct number of topics <ref type="bibr" target="#b27">[27,</ref><ref type="bibr" target="#b28">28]</ref>.</s><s>A popular approach is based on the value of the topic coherence score, as suggested in <ref type="bibr" target="#b30">[29]</ref>.</s><s>The coherence score is used to measure the degree of the semantic similarity between high scoring words in the topic, and it helps us compare topics that are semantically interpretable from the topics that are artifacts of a mere statistical inference.</s><s>Throughout this methodology, we decided to adopt this approach.</s><s>Thus, we calculate the average coherence score for a range of topic models trained with a different number of topics.</s><s>Then, we plot these values and observe the number of topics for which the average score plateaued, and we select a number of topics indicated in the plateau.</s><s>For instance, Fig <ref type="figure" target="#fig_9">8</ref> shows the coherence score values of different LDA  topic models built with a number of topics ranging from 1 to 40.</s><s>The coherence score plateaued around 22-23 topics.</s><s>Thus, we might decide to train the LDA topic model with 22 topics.</s></p><p><s>We build and run the LDA topic model using MITAO <ref type="bibr" target="#b31">[30]</ref> (<ref type="url" target="https://github.com/catarsi/mitao">https://github.com/catarsi/  mitao</ref>), a visual interface to create a customizable visual workflow for text analysis.</s><s>Using MITAO we generate two datasets:</s></p><p><s>• the N most important keywords of each topic, which represent the N most useful and probable terms for interpreting a topic, ranked according to their probability value.</s></p><p><s>• documents representativeness, i.e., the lists of all the documents of the corpus and their representativeness against each topic.</s></p><p><s>We use MITAO to also generate two dynamic visualizations which help us gathering new insights from the results of the topic modeling.</s><s>These visualizations are named LDAvis (Latent Dirichlet Allocation Visualization) and MTMvis (Metadata-based Topic Modeling Visualization).</s></p><p><s>LDAvis, shown in Fig <ref type="figure" target="#fig_10">9</ref>, provides a graphical overview of the topic modeling results <ref type="bibr" target="#b32">[31]</ref>.</s><s>This visualization plots the topics as circles in a two-dimensional plane whose centers are determined by computing the distance between the topics and uses a multidimensional scaling to project the inter-topic distances onto two dimensions.</s><s>The topic prevalence is represented by the dimension of the area of each circle.</s><s>In addition, LDAvis shows a global list of 30 terms ranked using the term saliency measure.</s><s>This saliency measure combines the overall probability of a term with its distinctiveness: how informative is a specific term for determining the generation of a topic versus any other randomly selected term <ref type="bibr" target="#b33">[32]</ref>.</s><s>In addition, by selecting a particular topic, LDAvis shows a list of 30 terms ranked using the relevancy measure which is used to rank terms within each topic to aid users in topic interpretation activities.</s><s>This measure is controlled by a weight parameter λ, which allows one either to rank the terms in a decreasing order of their topic-specific probability if close to 1 or to rank terms solely by their lift if close to 0.</s></p><p><s>MTMvis, shown in Fig <ref type="figure" target="#fig_11">10</ref>, is a dynamic and interactive visualization that shows the representativeness of the topics in the documents based on customizable metadata accompanying these documents.</s></p><p><s>Fig <ref type="figure" target="#fig_12">11</ref> shows how the topic model workflow is specified in MITAO.</s><s>The workflow takes a collection of documents (i.e., the node "documents"), builds the LDA topic model (i.e., the "A"   rectangle in red), generates the two datasets (i.e., the "B" rectangle in blue), and builds the two visualizations LDAvis and MTMvis (i.e., the "C" rectangle in green) using the metadata of the original documents (i.e., the node "meta").</s></p><p><s>We apply a topic modeling analysis on the abstracts of the citing entities and on their intext citation contexts citing articles in RET-SET.</s><s>Each analysis follows the process we have discussed above, with some adaptations depending on the initial document corpus to use (article abstracts and in-text citation contexts).</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 4.a: Abstracts.</head><p><s>In this case, the "documents" in Fig <ref type="figure" target="#fig_12">11</ref> represent the collection of the abstracts of all the citing articles that cites RET-SET.</s><s>Citing entities with no abstract, due to the scenarios mentioned in Section "Step 2.a: extracting textual values from the citing entities" (e.g., editorials), are not part of the analysis.</s><s>Each document contains one abstract, and the total number of documents considered in the creation of this topic model is equal to the number of citing entities for which we were able to retrieve the abstract.</s><s>In the tokenization process, we need to remove the stop words (such as "the", "they", and "you") and other words which are very common in abstracts and cause noise in the obtained results, such as "background", "summary", "method", "results", etc.</s><s>Finally, we build two MTMvis graphs on top of the two metadata attributes: (a) PERIOD-SET, and (b) subject area.</s><s>In case RET-SET contains retracted articles of type RET-A and RET-B, then these visualizations are done for each type.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 4.b:</head><p><s>In-text citation contexts.</s><s>In this case, the "documents" in Fig <ref type="figure" target="#fig_12">11</ref> represent the intext citation contexts where a citation to RET-SET is contained.</s><s>Each document contains the context of one in-text citation, and the total number of documents considered in the creation of this topic model is equal to the total number of in-text citation contexts we were able to retrieve.</s><s>Citing entities with no in-text citations, because their full text was inaccessible, are not part of this analysis.</s><s>In the tokenization process, we need to remove the stop words and other additional words which are part of the bibliographic reference of the cited retracted articles, e.g., name of the author (s) or the title of the publication cited.</s><s>Finally, we build two MTMvis graphs using the same metadata attributes: (a) PERIOD-SET, and (b) subject area.</s><s>In case RET-SET contains retracted articles of type RET-A and RET-B, then these visualizations are done for each type.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p><s>The methodology we have presented in this article has been devised after long studies of methods, results, and experience gained from our previous works, such as <ref type="bibr" target="#b35">[33]</ref> which focused on a citation analysis of a popular and highly cited retracted article "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children" by Wakefield et al. published in 1998.</s><s>Even if conducted on a single retracted article, such a study gave us an overview of the nature of the data and the common issues that may arise with a citation analysis on retracted papers.</s><s>In this section, we will discuss some important aspects and limits that our methodology may have, providing some insights and examples taken from <ref type="bibr" target="#b35">[33]</ref>.</s></p><p><s>Our methodology has no restrictions on the number of retracted articles to take as input, contrary to the analysis done on <ref type="bibr" target="#b35">[33]</ref> which is based only on one retraction case.</s><s>This flexibility was essential, since we plan on reusing this methodology on a larger scale and especially for the investigation of the retraction phenomenon in the humanities domain, which gained less attention in the past.</s><s>In addition, the methodology described in this article allows us also to consider and group the analysis according to two distinct retraction scenarios, i.e., when partial retractions either are or are not characterizing the life of a retracted article.</s><s>A consistent quantitative and qualitative analysis on the entities citing the RET-SET, despite of the heterogeneity in the years when the various events (i.e., publication date, partial retraction date, retraction date, last citation date) involving the RET-SET happened, is possible by calculating the two values P CIT and P CUT for each citing entity.</s><s>Using these two values we can classify the citing entities under the correct slice according to each period in PERIOD-SET.</s></p><p><s>We perform two separated quantitative and qualitative analysis (and generate their visualizations) following the retracted items type (i.e.</s><s>RET-A and RET-B).</s><s>Although, in theory, RET-A and RET-B could be combined together if we analyze the periods they have in common (i.e.</s><s>P0, P3, and P4), we think that having two distinct analysis for RET-A and RET-B is the best choice since, currently, we do not know whether having either partial retractions or only the full retraction has the same effect on the citation behaviors in P0.</s></p><p><s>The various phases of the methodology may be run by combining automated and computational approaches with manual elaboration.</s><s>Our plan is to clearly devise and describe which approach (i.e.</s><s>computational vs manual) to use to run the various steps of the methodology in a forthcoming and separated document that will be published in Protocols.io</s><s>(<ref type="url" target="https://www.protocols.io/">https://www.  protocols.io/</ref>).</s><s>In particular, the Protocols.io</s><s>document will include the automatable operations as scripts, while the manual operations will be formalized as a set of conditions which can guide, simplify, and limit the ambiguities of the user on its annotation.</s><s>In addition, all the data gathered, and the visualization produced will be published in Zenodo (<ref type="url" target="https://zenodo.org/">https://zenodo.org/</ref>).</s></p><p><s>The first phase of the methodology can be easily implemented by means of a computational approach, by using scripts which can query OpenCitations' APIs or MAG's APIs.</s><s>Other services could be adopted as well but we will need to further investigate how to integrate them using additional ad-hoc scripts.</s><s>Thus, the time of execution of this phase should relatively low.</s></p><p><s>Instead, marking the citing entities which have been retracted is the higher time-consuming step, this is due to the fact that this step relies on manual querying of the Retraction Watch database using its web search interface.</s><s>An automatic approach is possible if we can access the complete dataset, and this could be done only by signing an agreement with Retraction Watch and on behalf of an institution.</s><s>This part has not been considered as a direct part of the methodology, due to its bureaucratical nature.</s></p><p><s>The subject area and category classification step can potentially introduce some biases, in particular when we did not manage to find the venues of the articles citing RET-SET in Scimago.</s><s>In these cases, indeed, it is needed a manual subjective interpretation from the annotator.</s><s>Although, based on our experience from the previous studies, we found a limited number of venues without a corresponding classification in Scimago.</s></p><p><s>Another crucial attribute to investigate and consider in this phase, e.g. in possible future adoptions of this methodology, concerns the classification of journals in Q1-Q4 quartiles (an indicator for the journal quality).</s><s>This information is part of the data provided by Scimago.</s><s>However, we cannot apply this classification to citing entities of type books/book chapters and, as such, books and book chapters cannot take part of such an analysis that consider the quartiles as shown in Scimago.</s></p><p><s>Although the reason of retraction is part of the information that we can get from Retraction Watch, this property has not been included in the list of attributes to annotate and has not been considered in the methodology-e.g., to distinguish forms of misconduct from honest error.</s><s>The choice of considering articles retracted for a particular reason instead of another affects the initial input set of retracted articles to analyze using our methodology and, as such, it should be an explicit choice made by adopters of the methodology who may decide to include some articles (e.g.</s><s>those retracted for misconducts) instead of others.</s><s>Due to the variability of these choices, we decided not to track explicitly retraction reasons in the methodology, which can be added anyway if necessary for a specific study.</s></p><p><s>The second phase is the highest time-consuming phase.</s><s>It is totally based on a manual processing, consequently, it is prone to human errors, e.g., text typing, text translation, the correct definition of the in-text citation context windows, etc.</s><s>However, these errors could be detected in the second step of the phase while annotating the characteristics of the in-text citations, since the annotator needs to read the extracted text again.</s><s>An important limit of this phase is related to its dependency on the availability of the full text of the citing entities, which relies on the user having access to paywall contents.</s><s>In case of using English as main language for the documents, non-English full texts are also accepted as long as the original text is written in a Latin alphabet language.</s><s>In this case, the dataset produce by the methodology stores a translated version of the original text done by the annotator or by means of automatic tools such as Google Translate.</s><s>As a result of this flexibility, the translated text may not accurately represent the original one and we might lose some crucial information.</s><s>Although, since the topic modeling analysis aim is to infer a collection of meaningful keywords, we think this trade-off is reasonable, since we are not interested in a perfect representation of the text.</s></p><p><s>From our prior experience, we think that the second step of the second phase, i.e., "Annotating the in-text citations characteristics", the most delicate one.</s><s>As direct consequence of several studies we have conducted in the past on the manual and automatic identification of citation functions, such as <ref type="bibr" target="#b36">[34]</ref> and <ref type="bibr" target="#b37">[35]</ref>, we have defined a guiding schema (summarized in Fig <ref type="figure" target="#fig_1">2</ref>) to help the annotator in the definition of the citation intent.</s><s>Of course, this process could still be biased by human's subjective judgement while reading and analyzing the in-text citation context.</s><s>We expect that a future adoption of this guiding schema, which we have already experimented in <ref type="bibr" target="#b35">[33]</ref>, may give us additional clues to, eventually, refine and extend the proposed schema with additional constraints to limit possible ambiguities.</s><s>For instance, a particular ambiguous situation we faced in <ref type="bibr" target="#b35">[33]</ref> arose when trying to annotate the following in-text citation context: "This study revealed that mental health correlated with religiosity . .</s><s>.".</s><s>In that sentence, the word "This" may be referred to either the article itself (the citing one) or another study cited and discussed in the previous sentence.</s><s>In these cases, for example, we can decide to always apply the second option, or to force a larger definition of the context window.</s><s>Another aid could come from formalizing the annotation of the citation sentiment into a decisional schema, similarly to what we have done for the citation intent.</s><s>This may help the annotator in the choice and reduce his subjective interpretations.</s><s>For example, a possible rule to include in a potential decisional schema is: if the citing article uses the word "controversial" in reference to the cited retracted article, then the citation sentiment should be marked as negative.</s><s>However, in our methodology, we did not propose any annotation schema for mapping the citation sentiment.</s></p><p><s>The calculation of P CIT and P CUT should be done automatically to each citing entity.</s><s>In addition, we think that the Protocols.io</s><s>document should also include the description of an automatic process for building the charts we have presented in the section describing the third phase of our methodology.</s><s>We want to ensure that this activity, though, is done using open services and software to foster the reproducibility of the methodology.</s><s>Our idea is to create a customizable workflow as it has been done in MITAO for what it concerns the fourth phase of the methodology.</s><s>In addition, a potential improvement would be to convert the static charts into a dynamic format (e.g., dynamically outlined following the definition of some filters).</s></p><p><s>In the last phase of the methodology (i.e., "Running a topic modeling analysis"), most of the execution is handled by MITAO.</s><s>However, the preparation of the documents to use as input of the process is up to the user.</s><s>Our plan is to integrate an additional sub-module in MITAO which takes the annotated dataset as input and automatically generates a collection of documents based on an established criterion.</s><s>Such extension would allow MITAO to automatically generate the abstracts and in-text citation contexts collections from the dataset generated in the previous phases of the methodology, as well as other documents collections based on different attributes, e.g., the subject area.</s></p><p><s>It is worth mentioning that a first descriptive version of this methodology has been published on Protocols.io</s><s><ref type="bibr" target="#b38">[36]</ref>.</s><s>However, it needs to be redefined and formalized following the phases and elaborations introduced in this paper.</s></p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Fig 1 .</head><label>1</label><figDesc><div><p><s>Fig 1.</s><s>A graphical schema representing the methodology in its four phases (form left to right): (1) identifying, retrieving, and characterizing the citing entities, (2) defining additional features based on the citing entities contents, (3) building a descriptive statistical summary, and (4) applying a topic modeling (TM) analysis.</s><s>https://doi.org/10.1371/journal.pone.0270872.g001</s></p></div></figDesc><graphic coords="4,131.98,78.01,443.96,241.40" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Fig 2 .</head><label>2</label><figDesc><div><p><s>Fig 2. The decision model for the selection of a CiTO citation function to use for the annotation of the citation intent of an examined in-text citation based on its context.</s><s>The first large row contains the three macro-categories: (1) "Reviewing . .</s><s>.", (2) "Affecting . .</s><s>.", and (3) "Referring . .</s><s>.".</s><s>Each macrocategory has at least two subcategories, and each subcategory refers to a set of citation functions.</s><s>The first row defines the suitable citation functions for it with the help of a guiding sentence to be completed according to the chosen sub-category and citation function.</s><s>https://doi.org/10.1371/journal.pone.0270872.g002</s></p></div></figDesc><graphic coords="9,72.00,76.59,504.00,233.97" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><figDesc><div><p><s>[-1.0, +1.0] interval characterizing the P CUT values (i.e., [-1.0, -0.61], [-0.60, -0.21], [-0.20, 0.20], [0.21, 0.60], [0.61, 1.0]</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Fig 5</head><label>5</label><figDesc><div><p><s>Fig 5 shows how to represent D1.</s><s>The visualization is based on a grouped bar chart and the number of in-text citations as a function of the P X and P CUT of the related citing entities for which we can access their full text.</s><s>As for the citing entities, the visualization has two versions based on the retracted articles category.</s><s>In case the RET-SET contains retracted articles of type RET-A and RET-B, then each type is treated separately and has its version.</s><s>The in-text citations are classified under the three citation sentiments: negative, neutral, and positive, indicated</s></p></div></figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Fig 3 .</head><label>3</label><figDesc><div><p><s>Fig 3. A graphical representation for the distribution of the citing entities in the PERIOD-SET.</s><s>The graphic has two different versions sketched according to the retracted articles categories, i.e.</s><s>RET-A (A) and RET-B (B).</s><s>It also highlights the citing entities that have/have not mentioned the retraction, along with the citing entities that do not have an accessible full text.</s><s>https://doi.org/10.1371/journal.pone.0270872.g003</s></p></div></figDesc><graphic coords="13,192.98,78.01,383.02,485.97" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Fig 4 .</head><label>4</label><figDesc><div><p><s>Fig 4. A pie chart used to represent the distribution of the citing entities across the subject areas.</s><s>The chart shows the 10 most representative subject areas and groups the rest under the "Other subject areas" category.</s><s>The graphic shows also the absolute number of entities for each category, along with the percentages of entities which have/have not mentioned the retraction.</s><s>https://doi.org/10.1371/journal.pone.0270872.g004</s></p></div></figDesc><graphic coords="14,132.72,78.01,443.23,154.32" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head>Fig 5 .</head><label>5</label><figDesc><div><p><s>Fig 5.</s><s>A graphical representation for the distribution of the in-text citations in the PERIOD-SET.</s><s>The periods P0, P2, and P4 are split in fifths, while P1 and P3 are represented using in one slice.</s><s>The graphic has two different based on the categories of the retracted articles, i.e.</s><s>RET-A (in the top) and RET-B (in the bottom).</s><s>The graphic also highlights the neutral, negative and positive in-text citations.</s><s>https://doi.org/10.1371/journal.pone.0270872.g005</s></p></div></figDesc><graphic coords="15,190.55,71.94,385.40,477.58" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><head>Fig 6 .</head><label>6</label><figDesc><div><p><s>Fig 6.</s><s>A horizontal bar chart representing the distribution of the in-text citations according to their citation functions.</s><s>The graphic highlights the negative/neutral/positive percentages of in-text citations and mentions, between brackets, the total number on in-text citations annotated with such a citation function.</s><s>The length (total percentage value) of the bars is in relation to the total number of in-text citation for the period in the PERIOD-SET shown by the graph.</s><s>https://doi.org/10.1371/journal.pone.0270872.g006</s></p></div></figDesc><graphic coords="16,184.54,78.01,391.41,184.76" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>Fig 7 .</head><label>7</label><figDesc><div><p><s>Fig 7. A horizontal bar chart representing the distribution of the in-text citations according to the section where they appear in.</s><s>The graphic highlights the percentages of negative/neutral/positive in-text citations and mentions, between brackets, the total number on in-text citations annotated with such a section.</s><s>The length (total percentage value) of the bars is in relation to the total number of in-text citation for the period in the PERIOD-SET shown by the graph and is used to sort the values of the sections.</s><s>https://doi.org/10.1371/journal.pone.0270872.g007</s></p></div></figDesc><graphic coords="16,178.30,489.71,397.64,155.51" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><head>Fig 8 .</head><label>8</label><figDesc><div><p><s>Fig 8.</s><s>A plot example of the coherence score of different LDA topic models built using a variable number of topics, from 1 to 40.</s><s>The orange line is the average value, and it plateaus around 22-23 topics.</s><s>https://doi.org/10.1371/journal.pone.0270872.g008</s></p></div></figDesc><graphic coords="17,124.55,78.01,451.39,149.27" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><head>Fig 9 .</head><label>9</label><figDesc><div><p><s>Fig 9.</s><s>The LDAvis interface.</s><s>The left side of the visualization plots the topics in a two-dimensional plane whose centers are determined by computing the distance between topics.</s><s>On the right side LDAvis lists 30 terms ranked using the term saliency measure, this list might show the 30 terms ranked using the relevancy measure of a specific topic if selected from the left graphic.</s><s>https://doi.org/10.1371/journal.pone.0270872.g009</s></p></div></figDesc><graphic coords="18,124.55,78.01,451.39,283.64" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_11"><head>Fig 10 .</head><label>10</label><figDesc><div><p><s>Fig 10.</s><s>The MTMvis interface.</s><s>On the left side, users can modify some visual and filtering parameters to dynamically change the main visualization.</s><s>Each topic is colored differently.</s><s>The chart plots the topics as a function of an established metadata attribute (X-axis values), e.g., the PERIOD-SET.</s><s>https://doi.org/10.1371/journal.pone.0270872.g010</s></p></div></figDesc><graphic coords="18,124.55,433.59,451.39,230.63" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_12"><head>Fig 11 .</head><label>11</label><figDesc><div><p><s>Fig 11.</s><s>The MITAO workflow used for building a LDA topic model (i.e., rectangle A) and generating the datasets (rectangle B), and the visualizations (rectangle C).</s><s>The workflow takes two inputs: the documents, and the metadata of the documents.</s><s>https://doi.org/10.1371/journal.pone.0270872.g011</s></p></div></figDesc><graphic coords="19,128.18,457.06,447.82,216.68" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 2 . A summary of all the features included in the dataset, generated after the execution of the first two phases of our methodology. Phase 1) Identifying, retrieving, and extracting basic metadata of the entities which have cited RET-SET Phase 2) Extracting additional data and labeling the textual content of the citing entities Step 1.a Step 2.a DOI: the</head><label>2</label><figDesc><div><p><s>DOI of the citing articleNone abstract: the abstract of the citing article "In this article, we show the results of a quantitative and qualitative . . .</s><s>"</s></p></div></figDesc><table><row><cell>year of publication: the year of publication</cell><cell>2021</cell><cell>in-text citation section: the kind of section in</cell><cell>Introduction</cell></row><row><cell>of the citing article</cell><cell></cell><cell>the citing entity which includes the in-text</cell><cell></cell></row><row><cell></cell><cell></cell><cell>citation, taken from the list in [20]</cell><cell></cell></row><row><cell>title: the title of the citing article</cell><cell>A qualitative and quantitative</cell><cell>in-text citation context: the textual context in</cell><cell>". . . to those introduced in the latter set</cell></row><row><cell></cell><cell>citation analysis toward</cell><cell>the citing entity which includes the in-text</cell><cell>of studies. In particular, we want to</cell></row><row><cell></cell><cell>retracted articles: a case of</cell><cell>citation</cell><cell>focus on a highly cited retracted article,</cell></row><row><cell></cell><cell>study</cell><cell></cell><cell>i.e. [1], that suggested . . ."</cell></row><row><cell>venue id (ISSN/ISBN): the ID (ISSN/ISBN)</cell><cell>1588-2861</cell><cell>in-text reference pointer: the string</cell><cell>[1]</cell></row><row><cell>of the venue of publication of the citing</cell><cell></cell><cell>representing the in-text reference pointer to</cell><cell></cell></row><row><cell>article</cell><cell></cell><cell>the retracted article</cell><cell></cell></row><row><cell>venue title: the title of the venue of</cell><cell>Scientometrics</cell><cell></cell><cell></cell></row><row><cell>publication of the citing article</cell><cell></cell><cell></cell><cell></cell></row><row><cell>Step 1.b</cell><cell></cell><cell>Step 2.b</cell><cell></cell></row><row><cell>is / is not retracted: a yes/no value</cell><cell>no</cell><cell>citation intent: the citation intent of each in-</cell><cell>uses data from</cell></row><row><cell>depending on whether the citing article has</cell><cell></cell><cell>text citation in the citing entity, according to</cell><cell></cell></row><row><cell>("yes") or has not ("no") received at least one</cell><cell></cell><cell>the citation functions defined in CiTO</cell><cell></cell></row><row><cell>retraction notification.</cell><cell></cell><cell></cell><cell></cell></row><row><cell>no</cell><cell></cell><cell></cell><cell></cell></row><row><cell>Step 1.c</cell><cell></cell><cell>citation sentiment: the sentiment of each in-</cell><cell>neutral</cell></row><row><cell></cell><cell></cell><cell>text citation in the citing entity, classified as</cell><cell></cell></row><row><cell></cell><cell></cell><cell>positive/negative/neutral, conveyed by the</cell><cell></cell></row><row><cell></cell><cell></cell><cell>citation context of an in-text citation</cell><cell></cell></row><row><cell>subject area: the subject areas of the venue of</cell><cell>+ Computer Science</cell><cell>retraction is / is not mentioned: a yes/no</cell><cell>yes</cell></row><row><cell>publication of the citing article, based on the</cell><cell>+ Social Science</cell><cell>value that indicates if at least one of the</cell><cell></cell></row><row><cell>Scimago Journal Classification (https://www.</cell><cell></cell><cell>citation contexts of the citing article explicitly</cell><cell></cell></row><row><cell>scimagojr.com/)</cell><cell></cell><cell>mentions ("yes") or does not mention ("no")</cell><cell></cell></row><row><cell>subject category: the subject categories of the</cell><cell>+ Computer Science</cell><cell>the fact that the cited entity is retracted</cell><cell></cell></row><row><cell>venue of publication of the citing article,</cell><cell>Applications</cell><cell></cell><cell></cell></row><row><cell>based on the Scimago Journal Classification</cell><cell>+ Library and Information</cell><cell></cell><cell></cell></row><row><cell>(https://www.scimagojr.com/)</cell><cell>Sciences</cell><cell></cell><cell></cell></row><row><cell></cell><cell>+ Social Sciences</cell><cell></cell><cell></cell></row><row><cell></cell><cell>(miscellaneous)</cell><cell></cell><cell></cell></row></table></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p><s>PLOS ONE | https://doi.org/10.1371/journal.pone.0270872</s><s>July 19, 2022</s></p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><p><s>Another potential future improvement to the current methodology would be the integration of a citation network analysis step, e.g., through the introduction of an additional phase to be executed after the generation of the citing entities datasets.</s><s>For instance, we could use either the retracted article(s) or its citing entities as seed, as suggested by the work of <rs type="person">Van der Vet</rs> and <rs type="funder">Nijveen</rs> <ref type="bibr" target="#b39">[37]</ref>, who proved the importance of such analysis in similar research contexts.</s><s>This analysis can enlighten us on the negative outcomes of the propagation of the retracted research results, enabling us to investigate whether the original retraction had affected the decision of retraction of the citing article.</s><s>However, we will leave this extension as a future work to test on an appropriate dataset which includes citation chains of retracted articles.</s></p></div>
+			</div>
+
+			<div type="funding">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>The author(s) received no specific funding for this work.</s></p></div>
+			</div>
+
+
+			<listOrg type="funding">
+			</listOrg>
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>No datasets were generated or analysed during the current study.</s><s>All relevant data from this study will be made available upon study completion.</s></p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>The authors have declared that no competing interests exist.</s></p></div>
+			</div>
+
+
+			<div type="contribution">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Author Contributions</head><p><s>Conceptualization: Silvio Peroni.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data curation: Ivan Heibi.</head><p><s>Investigation: Ivan Heibi.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Methodology: Ivan Heibi.</head><p><s>Resources: Ivan Heibi.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Software: Ivan Heibi.</head><p><s>Supervision: Silvio Peroni.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Visualization: Ivan Heibi.</head><p><s>Writing -review &amp; editing: Ivan Heibi, Silvio Peroni.</s></p></div>
+			</div>
+
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Highly cited retracted papers</title>
+		<author>
+			<persName><forename type="first">Teixeira</forename><surname>Da Silva</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dobra</forename></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-016-2227-4</idno>
+		<ptr target="https://doi.org/10.1007/s11192-016-2227-4" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">110</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1653" to="1661" />
+			<date type="published" when="2017-03">2017 Mar</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Teixeira da Silva JA, Dobra ´nszki J. Highly cited retracted papers. Scientometrics. 2017 Mar; 110 (3):1653-61. https://doi.org/10.1007/s11192-016-2227-4</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<title level="m" type="main">Guidelines for retracting articles</title>
+		<author>
+			<persName><forename type="first">V</forename><surname>Barbour</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Kleinert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wager</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Yentis</surname></persName>
+		</author>
+		<idno type="DOI">10.24318/cope.2019.1.4</idno>
+		<ptr target="https://doi.org/10.24318/cope.2019.1.4" />
+		<imprint>
+			<date type="published" when="2009-09">2009 Sep</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Barbour V, Kleinert S, Wager E, Yentis S. Guidelines for retracting articles. Committee on Publication Ethics; 2009 Sep. https://doi.org/10.24318/cope.2019.1.4</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">Phenomena of Retraction: Reasons for Retraction and Citations to the Publications</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Budd</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Sievert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">R</forename><surname>Schultz</surname></persName>
+		</author>
+		<idno type="DOI">10.1001/jama.280.3.296</idno>
+		<idno type="PMID">9676689</idno>
+		<ptr target="https://doi.org/10.1001/jama.280.3.296" />
+	</analytic>
+	<monogr>
+		<title level="j">JAMA</title>
+		<imprint>
+			<biblScope unit="volume">280</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page">296</biblScope>
+			<date type="published" when="1998-07-15">1998 Jul 15</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Budd JM, Sievert M, Schultz TR. Phenomena of Retraction: Reasons for Retraction and Citations to the Publications. JAMA. 1998 Jul 15; 280(3):296. https://doi.org/10.1001/jama.280.3.296 PMID: 9676689</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">The Retraction Penalty: Evidence from the Web of</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">F</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">Z</forename><surname>Jin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Uzzi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Jones</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/srep03146</idno>
+		<idno type="PMID">24192909</idno>
+		<ptr target="https://doi.org/10.1038/srep03146" />
+	</analytic>
+	<monogr>
+		<title level="j">Science. Sci Rep</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">3146</biblScope>
+			<date type="published" when="2013-12">2013 Dec</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lu SF, Jin GZ, Uzzi B, Jones B. The Retraction Penalty: Evidence from the Web of Science. Sci Rep. 2013 Dec; 3(1):3146. https://doi.org/10.1038/srep03146 PMID: 24192909</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">The career effects of scandal: Evidence from scientific retractions</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Azoulay</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Bonatti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">L</forename><surname>Krieger</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.respol.2017.07.003</idno>
+		<ptr target="https://doi.org/10.1016/j.respol.2017.07.003" />
+	</analytic>
+	<monogr>
+		<title level="j">Res Policy</title>
+		<imprint>
+			<biblScope unit="volume">46</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="1552" to="1569" />
+			<date type="published" when="2017-11">2017 Nov</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Azoulay P, Bonatti A, Krieger JL. The career effects of scandal: Evidence from scientific retractions. Res Policy. 2017 Nov; 46(9):1552-69. https://doi.org/10.1016/j.respol.2017.07.003</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Costly collaborations: The impact of scientific fraud on co-authors&apos; careers: Costly Collaborations: The Impact of Scientific Fraud on Co-Authors&apos; Careers</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Mongeon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Larivière</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/asi.23421</idno>
+		<ptr target="https://doi.org/10.1002/asi.23421" />
+	</analytic>
+	<monogr>
+		<title level="j">J Assoc Inf Sci Technol</title>
+		<imprint>
+			<biblScope unit="volume">67</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="535" to="542" />
+			<date type="published" when="2016-03">2016 Mar</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mongeon P, Larivière V. Costly collaborations: The impact of scientific fraud on co-authors&apos; careers: Costly Collaborations: The Impact of Scientific Fraud on Co-Authors&apos; Careers. J Assoc Inf Sci Technol. 2016 Mar; 67(3):535-42. https://doi.org/10.1002/asi.23421</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">A Multidimensional Investigation of the Effects of Publication Retraction on Scholarly Impact</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Shuai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Rollins</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Moulinier</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Custis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Edmunds</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Schilder</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/asi.23826</idno>
+		<ptr target="https://doi.org/10.1002/asi.23826" />
+	</analytic>
+	<monogr>
+		<title level="j">J Assoc Inf Sci Technol</title>
+		<imprint>
+			<biblScope unit="volume">68</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="2225" to="2236" />
+			<date type="published" when="2017-09">2017 Sep</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Shuai X, Rollins J, Moulinier I, Custis T, Edmunds M, Schilder F. A Multidimensional Investigation of the Effects of Publication Retraction on Scholarly Impact. J Assoc Inf Sci Technol. 2017 Sep; 68(9):2225- 36. https://doi.org/10.1002/asi.23826</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">An observation framework for retracted publications in multiple dimensions</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yuan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Yang</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-020-03702-3</idno>
+		<ptr target="https://doi.org/10.1007/s11192-020-03702-3" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">125</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="1445" to="1457" />
+			<date type="published" when="2020-11">2020 Nov</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Feng L, Yuan J, Yang L. An observation framework for retracted publications in multiple dimensions. Scientometrics. 2020 Nov; 125(2):1445-57. https://doi.org/10.1007/s11192-020-03702-3</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Citation of retracted publications: A challenging problem</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Bolland</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Grey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Avenell</surname></persName>
+		</author>
+		<idno type="DOI">10.1080/08989621.2021.1886933</idno>
+		<idno type="PMID">33557605</idno>
+		<ptr target="https://doi.org/10.1080/08989621.2021.1886933" />
+	</analytic>
+	<monogr>
+		<title level="j">Account Res</title>
+		<imprint>
+			<biblScope unit="page" from="1" to="8" />
+			<date type="published" when="2021-02-15">2021 Feb 15</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Bolland MJ, Grey A, Avenell A. Citation of retracted publications: A challenging problem. Account Res. 2021 Feb 15;1-8. https://doi.org/10.1080/08989621.2021.1886933 PMID: 33557605</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Post retraction citations in context: a case study</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Bar-Ilan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Halevi</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-017-2242-0</idno>
+		<idno type="PMID">29056790</idno>
+		<ptr target="https://doi.org/10.1007/s11192-017-2242-0" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">113</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="547" to="565" />
+			<date type="published" when="2017-10">2017 Oct</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Bar-Ilan J, Halevi G. Post retraction citations in context: a case study. Scientometrics. 2017 Oct; 113 (1):547-65. https://doi.org/10.1007/s11192-017-2242-0 PMID: 29056790</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<monogr>
+		<title level="m" type="main">Context Analysis of Top Seven Retracted Articles: Should Retraction Watch Revisit the List? Context [Internet</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Jan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Bano</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Mehraj</surname></persName>
+		</author>
+		<ptr target="https://digitalcommons.unl.edu/libphilprac/2016/" />
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jan R, Bano S, Mehraj M, et al. Context Analysis of Top Seven Retracted Articles: Should Retraction Watch Revisit the List? Context [Internet]. 2018; Available from: https://digitalcommons.unl.edu/ libphilprac/2016/</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Patterns of connections and movements in dual-map overlays: A new method of publication portfolio analysis</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Leydesdorff</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/asi.22968</idno>
+		<ptr target="https://doi.org/10.1002/asi.22968" />
+	</analytic>
+	<monogr>
+		<title level="j">J Assoc Inf Sci Technol</title>
+		<imprint>
+			<biblScope unit="volume">65</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="334" to="351" />
+			<date type="published" when="2014-02">2014 Feb</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Chen C, Leydesdorff L. Patterns of connections and movements in dual-map overlays: A new method of publication portfolio analysis. J Assoc Inf Sci Technol. 2014 Feb; 65(2):334-51. https://doi.org/10. 1002/asi.22968</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Continued post-retraction citation of a fraudulent clinical trial report, 11 years after it was retracted for falsifying data</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Schneider</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">M</forename><surname>Hill</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">S</forename><surname>Whitehorn</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-020-03631-1</idno>
+		<ptr target="https://doi.org/10.1007/s11192-020-03631-1" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">125</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="2877" to="2913" />
+			<date type="published" when="2020-12">2020 Dec</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Schneider J, Ye D, Hill AM, Whitehorn AS. Continued post-retraction citation of a fraudulent clinical trial report, 11 years after it was retracted for falsifying data. Scientometrics. 2020 Dec; 125(3):2877-913. https://doi.org/10.1007/s11192-020-03631-1</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<monogr>
+		<title level="m" type="main">RETRACTED: Ileal-lymphoidnodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Wakefield</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Murch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anthony</forename><forename type="middle">A</forename><surname>Linnell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Casson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Malik</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename></persName>
+		</author>
+		<idno type="DOI">10.1016/S0140-6736%2897%2911096-0</idno>
+		<ptr target="https://doi.org/10.1016/S0140-6736(97)11096-0" />
+		<imprint>
+			<date type="published" when="1998-02">1998 Feb</date>
+			<biblScope unit="volume">351</biblScope>
+			<biblScope unit="page" from="637" to="641" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wakefield A, Murch S, Anthony A, Linnell J, Casson D, Malik M, et al. RETRACTED: Ileal-lymphoid- nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet. 1998 Feb; 351(9103):637-41. https://doi.org/10.1016/S0140-6736(97)11096-0</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<monogr>
+		<title level="m" type="main">Microsoft academic graph: When experts are not enough. Quantitative Science Studies</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">H</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Kanakia</surname></persName>
+		</author>
+		<idno type="DOI">10.1162/qss%5Fa%5F00021</idno>
+		<ptr target="https://doi.org/10.1162/qss_a_00021" />
+		<imprint>
+			<date type="published" when="2020-02">2020 Feb</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page" from="396" to="413" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wang K, Shen Z, Huang C, Wu CH, Dong Y, Kanakia A. Microsoft academic graph: When experts are not enough. Quantitative Science Studies. 2020 Feb; 1(1):396-413. https://doi.org/10.1162/qss_a_ 00021</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">CrossRef: a collaborative linking network</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Pentz</surname></persName>
+		</author>
+		<idno type="DOI">10.1162/qss%5Fa%5F00022</idno>
+		<ptr target="https://doi.org/10.1162/qss_a_00022" />
+	</analytic>
+	<monogr>
+		<title level="m">F4CR5RBK</title>
+		<imprint>
+			<date type="published" when="2001">2001</date>
+			<biblScope unit="volume">10</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Pentz E. CrossRef: a collaborative linking network. Issues in science and technology librarianship. 2001; 10:F4CR5RBK. https://doi.org/10.1162/qss_a_00022</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">an infrastructure organization for open scholarship</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Shotton</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Opencitations</surname></persName>
+		</author>
+		<idno type="DOI">10.1162/qss%5Fa%5F00023</idno>
+		<ptr target="https://doi.org/10.1162/qss_a_00023" />
+	</analytic>
+	<monogr>
+		<title level="j">Quantitative Science Studies</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="428" to="444" />
+			<date type="published" when="2020-02">2020 Feb</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Peroni S, Shotton D. OpenCitations, an infrastructure organization for open scholarship. Quantitative Science Studies. 2020 Feb; 1(1):428-44. https://doi.org/10.1162/qss_a_00023</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Software review: COCI, the OpenCitations Index of Crossref open DOI-to-DOI citations</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Heibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Shotton</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-019-03217-6</idno>
+		<ptr target="https://doi.org/10.1007/s11192-019-03217-6" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">121</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="1213" to="1228" />
+			<date type="published" when="2019-11">2019 Nov</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Heibi I, Peroni S, Shotton D. Software review: COCI, the OpenCitations Index of Crossref open DOI-to- DOI citations. Scientometrics. 2019 Nov; 121(2):1213-28. https://doi.org/10.1007/s11192-019-03217-6</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<monogr>
+		<title level="m" type="main">LCC and Scimago indexes. Zenodo [Data set]</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Heibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<idno type="DOI">10.5281/zenodo.4767023</idno>
+		<ptr target="https://doi.org/10.5281/zenodo.4767023" />
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Heibi I, Peroni S. LCC and Scimago indexes. Zenodo [Data set]. 2021. https://doi.org/10.5281/zenodo. 4767023</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">The structure of a scientific paper</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Suppe</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Philos Sci</title>
+		<imprint>
+			<biblScope unit="volume">65</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="381" to="405" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Suppe F. The structure of a scientific paper. Philos Sci. 1998; 65(3):381-405.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Ontologies for describing bibliographic resources and citations</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shotton</forename><forename type="middle">D</forename><surname>Fabio</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Cito</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.websem.2012.08.001</idno>
+		<ptr target="https://doi.org/10.1016/j.websem.2012.08.001" />
+	</analytic>
+	<monogr>
+		<title level="j">J Web Semant</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page" from="33" to="43" />
+			<date type="published" when="2012-12">2012 Dec</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Peroni S, Shotton D. FaBiO and CiTO: Ontologies for describing bibliographic resources and citations. J Web Semant. 2012 Dec; 17:33-43. https://doi.org/10.1016/j.websem.2012.08.001</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Using tf-idf to determine word relevance in document queries</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Ramos</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the first instructional conference on machine learning</title>
+		<meeting>the first instructional conference on machine learning</meeting>
+		<imprint>
+			<date type="published" when="2003-12-03">2003 Dec 3</date>
+			<biblScope unit="volume">242</biblScope>
+			<biblScope unit="page" from="29" to="48" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ramos J. Using tf-idf to determine word relevance in document queries. In Proceedings of the first instructional conference on machine learning 2003 Dec 3 (Vol. 242, No. 1, pp. 29-48).</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<monogr>
+		<title level="m" type="main">A Gentle Introduction to the Bag-of-Words Model</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Brownlee</surname></persName>
+		</author>
+		<ptr target="https://machinelearningmastery.com/gentle-introduction-bag-words-model/" />
+		<imprint>
+			<date type="published" when="2017-10-09">2017 Oct 09</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Brownlee J. A Gentle Introduction to the Bag-of-Words Model. 2017 Oct 09. Available from: https:// machinelearningmastery.com/gentle-introduction-bag-words-model/</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<monogr>
+		<title level="m" type="main">Applied text analysis with Python: enabling language-aware data products with machine learning</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Bengfort</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Bilbro</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Ojeda</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+			<publisher>O&apos;Reilly Media, Inc</publisher>
+			<biblScope unit="page">310</biblScope>
+			<pubPlace>Sebastopol, CA</pubPlace>
+		</imprint>
+	</monogr>
+	<note>First edition</note>
+	<note type="raw_reference">Bengfort B, Bilbro R, Ojeda T. Applied text analysis with Python: enabling language-aware data prod- ucts with machine learning. First edition. Sebastopol, CA: O&apos;Reilly Media, Inc; 2018. 310 p.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Comparing Different Term Weighting Schemas for Topic Modeling</title>
+		<author>
+			<persName><forename type="first">C-O</forename><surname>Truica</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Radulescu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Boicea</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">18th International Symposium on Symbolic and Numeric Algorithms for Scientific Computing (SYNASC)</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note>Internet</note>
+	<note type="raw_reference">Truica C-O, Radulescu F, Boicea A. Comparing Different Term Weighting Schemas for Topic Modeling. In: 2016 18th International Symposium on Symbolic and Numeric Algorithms for Scientific Computing (SYNASC) [Internet].</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">Romania</forename><surname>Timisoara</surname></persName>
+		</author>
+		<idno type="DOI">10.1109/SYNASC.2016.055</idno>
+		<ptr target="https://doi.org/10.1109/SYNASC.2016.055" />
+		<imprint>
+			<date type="published" when="2016">2016. 2020 Jul 21</date>
+			<publisher>IEEE</publisher>
+			<biblScope unit="page" from="307" to="310" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Timisoara, Romania: IEEE; 2016 [cited 2020 Jul 21]. p. 307-10. https://doi.org/ 10.1109/SYNASC.2016.055</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Latent Dirichlet allocation (LDA) and topic modeling: models, applications, a survey</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Jelodar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Yuan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Li</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11042-018-6894-4</idno>
+		<ptr target="https://doi.org/10.1007/s11042-018-6894-4" />
+	</analytic>
+	<monogr>
+		<title level="j">Multimed Tools Appl</title>
+		<imprint>
+			<biblScope unit="volume">78</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="15169" to="15211" />
+			<date type="published" when="2019-06">2019 Jun</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jelodar H, Wang Y, Yuan C, Feng X, Jiang X, Li Y, et al. Latent Dirichlet allocation (LDA) and topic modeling: models, applications, a survey. Multimed Tools Appl. 2019 Jun; 78(11):15169-211. https:// doi.org/10.1007/s11042-018-6894-4</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">A heuristic approach to determine an appropriate number of topics in topic modeling</title>
+		<author>
+			<persName><forename type="first">W</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">J</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Perkins</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Ge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Ding</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/1471-2105-16-S13-S8</idno>
+		<idno type="PMID">26424364</idno>
+		<ptr target="https://doi.org/10.1186/1471-2105-16-S13-S8" />
+	</analytic>
+	<monogr>
+		<title level="j">BMC Bioinformatics</title>
+		<editor>
+			<persName><surname>S8</surname></persName>
+		</editor>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">S13</biblScope>
+			<date type="published" when="2015-12">2015 Dec</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Zhao W, Chen JJ, Perkins R, Liu Z, Ge W, Ding Y, et al. A heuristic approach to determine an appropri- ate number of topics in topic modeling. BMC Bioinformatics. 2015 Dec; 16(S13):S8. https://doi.org/10. 1186/1471-2105-16-S13-S8 PMID: 26424364</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">On Finding the Natural Number of Topics with Latent Dirichlet Allocation: Some Observations</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Arun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Suresh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Veni</forename><surname>Madhavan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">E</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Narasimha</forename><surname>Murthy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mn ;</forename><surname>Zaki</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">X</forename><surname>Ravindran</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Pudi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Advances in Knowledge Discovery and Data Mining</title>
+		<imprint/>
+	</monogr>
+	<note>Internet</note>
+	<note type="raw_reference">Arun R, Suresh V, Veni Madhavan CE, Narasimha Murthy MN. On Finding the Natural Number of Top- ics with Latent Dirichlet Allocation: Some Observations. In: Zaki MJ, Yu JX, Ravindran B, Pudi V, edi- tors. Advances in Knowledge Discovery and Data Mining [Internet].</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<analytic>
+		<title/>
+		<author>
+			<persName><forename type="first">Heidelberg</forename><forename type="middle">;</forename><surname>Berlin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Hutchison</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Kanade</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Kittler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Kleinberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Mattern</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Mitchell</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-642-13657-3%5F43</idno>
+		<ptr target="https://doi.org/10.1007/978-3-642-13657-3_43" />
+	</analytic>
+	<monogr>
+		<title level="s">Lecture Notes in Computer Science</title>
+		<imprint>
+			<biblScope unit="volume">6118</biblScope>
+			<biblScope unit="page" from="391" to="402" />
+			<date type="published" when="2010">2010. 2021 Jan 12</date>
+			<publisher>Springer</publisher>
+			<pubPlace>Berlin Heidelberg</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Berlin, Heidelberg: Springer Berlin Heidelberg; 2010 [cited 2021 Jan 12]. p. 391-402. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Mat- tern F, Mitchell JC, et al., editors. Lecture Notes in Computer Science; vol. 6118). https://doi.org/10. 1007/978-3-642-13657-3_43</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Topic Modeling as a Strategy of Inquiry in Organizational Research: A Tutorial With an Application Example on Organizational Culture</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Schmiedel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">O</forename><surname>Mu ¨ller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Vom Brocke</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/1094428118773858</idno>
+		<ptr target="https://doi.org/10.1177/1094428118773858" />
+	</analytic>
+	<monogr>
+		<title level="j">Organ Res Methods</title>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="941" to="968" />
+			<date type="published" when="2019-10">2019 Oct</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Schmiedel T, Mu ¨ller O, vom Brocke J. Topic Modeling as a Strategy of Inquiry in Organizational Research: A Tutorial With an Application Example on Organizational Culture. Organ Res Methods. 2019 Oct; 22(4):941-68. https://doi.org/10.1177/1094428118773858</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">MITAO: A User Friendly and Modular Software for Topic Modelling</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Ferri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Heibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Pareschi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<idno type="DOI">10.19245/25.05.pij.5.2.3</idno>
+		<ptr target="https://doi.org/10.19245/25.05.pij.5.2.3" />
+	</analytic>
+	<monogr>
+		<title level="j">PuntOorg Int J</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="135" to="149" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ferri P, Heibi I, Pareschi L, Peroni S. MITAO: A User Friendly and Modular Software for Topic Model- ling. PuntOorg Int J. 2020; 5(2):135-49. https://doi.org/10.19245/25.05.pij.5.2.3</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<monogr>
+		<author>
+			<persName><forename type="first">C</forename><surname>Sievert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">E</forename><surname>Shirley</surname></persName>
+		</author>
+		<idno type="DOI">10.13140/2.1.1394.3043</idno>
+		<ptr target="https://doi.org/10.13140/2.1.1394.3043" />
+		<title level="m">LDAvis: A method for visualizing and interpreting topics</title>
+		<imprint>
+			<date type="published" when="2014">2014. 2020 Jul 27</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Sievert C, Shirley KE. LDAvis: A method for visualizing and interpreting topics. 2014 [cited 2020 Jul 27]; https://doi.org/10.13140/2.1.1394.3043</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Termite: visualization techniques for assessing textual topic models</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Chuang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">D</forename><surname>Manning</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Heer</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the International Working Conference on Advanced Visual Interfaces-AVI &apos;12</title>
+		<meeting>the International Working Conference on Advanced Visual Interfaces-AVI &apos;12</meeting>
+		<imprint/>
+	</monogr>
+	<note>Internet</note>
+	<note type="raw_reference">Chuang J, Manning CD, Heer J. Termite: visualization techniques for assessing textual topic models. In: Proceedings of the International Working Conference on Advanced Visual Interfaces-AVI &apos;12 [Inter- net].</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<title/>
+		<idno type="DOI">10.1145/2254556.2254572</idno>
+		<ptr target="https://doi.org/10.1145/2254556.2254572" />
+		<imprint>
+			<date type="published" when="2012">2012. 2020 May 21</date>
+			<publisher>ACM Press</publisher>
+			<biblScope unit="page">74</biblScope>
+			<pubPlace>Capri Island, Italy</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Capri Island, Italy: ACM Press; 2012 [cited 2020 May 21]. p. 74. https://doi.org/10.1145/2254556. 2254572</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">A qualitative and quantitative citation analysis toward retracted articles: a case of study</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Heibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<ptr target="http://arxiv.org/abs/2012.11475" />
+	</analytic>
+	<monogr>
+		<title level="j">ArXiv</title>
+		<imprint>
+			<date type="published" when="2020-12-21">201211475. 2020 Dec 21</date>
+		</imprint>
+	</monogr>
+	<note>Cs Internet cited 2021 Jan 24</note>
+	<note type="raw_reference">Heibi I, Peroni S. A qualitative and quantitative citation analysis toward retracted articles: a case of study. ArXiv201211475 Cs [Internet]. 2020 Dec 21 [cited 2021 Jan 24]; Available from: http://arxiv.org/ abs/2012.11475</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<monogr>
+		<title level="m" type="main">Towards the automatic identification of the nature of citations. SePublica</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">D</forename><surname>Iorio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">G</forename><surname>Nuzzolese</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<ptr target="http://ceur-ws.org/Vol-994/paper-06.pdf" />
+		<imprint>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Iorio AD, Nuzzolese AG, Peroni S. Towards the automatic identification of the nature of citations. SePu- blica. 2013. Available from: http://ceur-ws.org/Vol-994/paper-06.pdf</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Evaluating Citation Functions in CiTO: Cognitive Issues</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Ciancarini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Di</forename><surname>Iorio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Nuzzolese</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">G</forename><surname>Peroni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Vitali</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F ;</forename><surname>Presutti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Amato</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Gandon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>D'aquin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Staab</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Tordai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A ;</forename><surname>Hutchison</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Kanade</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Kittler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Kleinberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Kobsa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Mattern</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-319-07443-6%5F39</idno>
+		<ptr target="https://doi.org/10.1007/978-3-319-07443-6_39" />
+	</analytic>
+	<monogr>
+		<title level="m">The Semantic Web: Trends and Challenges</title>
+		<title level="s">Lecture Notes in Computer Science</title>
+		<meeting><address><addrLine>Cham</addrLine></address></meeting>
+		<imprint>
+			<publisher>Springer International Publishing</publisher>
+			<date type="published" when="2014">2014. 2021 May 7</date>
+			<biblScope unit="volume">8465</biblScope>
+			<biblScope unit="page" from="580" to="594" />
+		</imprint>
+	</monogr>
+	<note>Internet</note>
+	<note type="raw_reference">Ciancarini P, Di Iorio A, Nuzzolese AG, Peroni S, Vitali F. Evaluating Citation Functions in CiTO: Cogni- tive Issues. In: Presutti V, d&apos;Amato C, Gandon F, d&apos;Aquin M, Staab S, Tordai A, editors. The Semantic Web: Trends and Challenges [Internet]. Cham: Springer International Publishing; 2014 [cited 2021 May 7]. p. 580-94. (Hutchison D, Kanade T, Kittler J, Kleinberg JM, Kobsa A, Mattern F, et al., editors. Lecture Notes in Computer Science; vol. 8465). https://doi.org/10.1007/978-3-319-07443-6_39</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<monogr>
+		<title level="m" type="main">A methodology for gathering and annotating the raw-data/characteristics of the documents citing a retracted article v2 [Internet]</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Heibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Peroni</surname></persName>
+		</author>
+		<idno type="DOI">10.17504/protocols.io.bqqumvww</idno>
+		<ptr target="https://doi.org/10.17504/protocols.io.bqqumvww" />
+		<imprint>
+			<date type="published" when="2020-12">2020 Dec. 2022 Jan 24</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Heibi I, Peroni S. A methodology for gathering and annotating the raw-data/characteristics of the docu- ments citing a retracted article v2 [Internet]. 2020 Dec [cited 2022 Jan 24]. https://doi.org/10.17504/ protocols.io.bqqumvww</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">Propagation of errors in citation networks: a study involving the entire citation network of a widely cited paper published in, and later retracted from</title>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">E</forename><surname>Van Der Vet</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Nijveen</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/s41073-016-0008-5</idno>
+		<idno type="PMID">29451542</idno>
+		<ptr target="https://doi.org/10.1186/s41073-016-0008-5" />
+	</analytic>
+	<monogr>
+		<title level="j">the journal Nature. Res Integr Peer Rev</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">3</biblScope>
+			<date type="published" when="2016-12">2016 Dec</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Van der Vet PE, Nijveen H. Propagation of errors in citation networks: a study involving the entire cita- tion network of a widely cited paper published in, and later retracted from, the journal Nature. Res Integr Peer Rev. 2016 Dec; 1(1):3. https://doi.org/10.1186/s41073-016-0008-5 PMID: 29451542</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>
