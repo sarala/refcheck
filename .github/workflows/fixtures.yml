@@ -1,7 +1,7 @@
 name: parsing-fixtures
 
 # Regenerates GROBID TEI fixtures from the open access PDFs in tests/fixtures/papers.toml.
-# Output is uploaded as an artifact and committed by a maintainer after review.
+# Output is uploaded as an artifact (and printed to the log) for a maintainer to review and commit.
 on:
   workflow_dispatch:
   pull_request:
@@ -35,6 +35,12 @@ jobs:
           done
           exit 1
       - run: uv run python scripts/make_tei_fixtures.py --grobid http://localhost:8070 --out fixtures-out
+      - name: Print archive (base64) for environments without artifact access
+        run: |
+          echo "FIXTURES-BEGIN"
+          tar -czf - -C fixtures-out . | base64 -w 0
+          echo
+          echo "FIXTURES-END"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
