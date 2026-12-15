@@ -1,0 +1,30 @@
+# Open access (CC BY) papers used as parsing fixtures.
+# .github/workflows/fixtures.yml generates GROBID TEI from each PDF. PDFs are not committed.
+
+[[paper]]
+slug = "pone.0217918"
+pmcid = "PMC6563977"
+doi = "10.1371/journal.pone.0217918"
+license = "CC-BY-4.0"
+pdf_url = "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0217918&type=printable"
+
+[[paper]]
+slug = "pone.0285383"
+pmcid = "PMC10168558"
+doi = "10.1371/journal.pone.0285383"
+license = "CC-BY-4.0"
+pdf_url = "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0285383&type=printable"
+
+[[paper]]
+slug = "pbio.3002999"
+pmcid = "PMC11781634"
+doi = "10.1371/journal.pbio.3002999"
+license = "CC-BY-4.0"
+pdf_url = "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.3002999&type=printable"
+
+[[paper]]
+slug = "qss_a_00155"
+pmcid = "PMC9520488"
+doi = "10.1162/qss_a_00155"
+license = "CC-BY-4.0"
+pdf_url = "https://direct.mit.edu/qss/article-pdf/2/4/1144/2007942/qss_a_00155.pdf"

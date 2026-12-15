@@ -45,14 +45,25 @@ jobs:
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 5s --health-timeout 5s --health-retries 10
+      grobid:
+        image: grobid/grobid:0.9.1-crf
+        ports: ["8070:8070"]
     env:
       DATABASE_URL: postgresql+psycopg://postgres@localhost:5432/refcheck
       REDIS_URL: redis://localhost:6379/0
       STORAGE_DIR: /tmp/refcheck-storage
+      GROBID_URL: http://localhost:8070
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
+      - name: Wait for GROBID
+        run: |
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8070/api/isalive && exit 0
+            sleep 5
+          done
+          exit 1
       - run: make test-integration

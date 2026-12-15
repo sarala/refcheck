@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <teiHeader xml:lang="en">
+    <fileDesc>
+      <titleStmt><title level="a" type="main">Citing retracted work in biomedicine</title></titleStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author>
+              <persName><forename type="first">Ada</forename><forename type="middle">M</forename><surname>Lovelace</surname></persName>
+              <email>ada@example.org</email>
+              <idno type="ORCID">0000-0002-1825-0097</idno>
+              <affiliation key="aff0">
+                <note type="raw_affiliation">Department of Informatics, University of Example, Exampleton, UK</note>
+                <orgName type="department">Department of Informatics</orgName>
+                <orgName type="institution">University of Example</orgName>
+                <address><settlement>Exampleton</settlement><country key="GB">UK</country></address>
+              </affiliation>
+            </author>
+            <author><persName><forename type="first">Alan</forename><surname>Turing</surname></persName></author>
+            <title level="a" type="main">Citing retracted work in biomedicine</title>
+          </analytic>
+          <monogr><imprint><date type="published" when="2021-05-01"/></imprint></monogr>
+          <idno type="DOI">10.1234/EXAMPLE.5678</idno>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc><appInfo><application version="0.9.1" ident="GROBID"><label>GROBID</label></application></appInfo></encodingDesc>
+    <profileDesc><abstract><div><p>We study   citations.</p></div></abstract></profileDesc>
+  </teiHeader>
+  <text xml:lang="en">
+    <body>
+      <div><head>Introduction</head>
+        <p><s>Retracted papers keep being cited <ref type="bibr" target="#b0">[1]</ref>.</s><s>No citation here.</s>
+        <s>Two at once <ref type="bibr" target="#b0">[1]</ref>, <ref type="bibr" target="#b1">[2]</ref>, <ref type="bibr" target="#b0">[1]</ref>.</s></p>
+      </div>
+    </body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <biblStruct xml:id="b0">
+            <analytic>
+              <title level="a" type="main">Ileal-lymphoid-nodular hyperplasia</title>
+              <author><persName><forename type="first">A</forename><forename type="middle">J</forename><surname>Wakefield</surname></persName></author>
+              <author><persName><forename type="first">S</forename><forename type="middle">H</forename><surname>Murch</surname></persName></author>
+              <idno type="DOI">https://doi.org/10.1016/S0140-6736(97)11096-0.</idno>
+            </analytic>
+            <monogr>
+              <title level="j">The Lancet</title>
+              <imprint>
+                <biblScope unit="volume">351</biblScope>
+                <biblScope unit="issue">9103</biblScope>
+                <biblScope unit="page" from="637" to="641"/>
+                <date type="published" when="1998"/>
+              </imprint>
+            </monogr>
+            <note type="raw_reference">Wakefield AJ, Murch SH, et al. Ileal-lymphoid-nodular hyperplasia. Lancet. 1998;351(9103):637-41.</note>
+          </biblStruct>
+          <biblStruct xml:id="b1">
+            <monogr>
+              <title level="m">Retraction Watch Database</title>
+              <author><persName><surname>Center for Scientific Integrity</surname></persName></author>
+              <imprint><date>2023</date></imprint>
+            </monogr>
+            <idno type="PMID">12345678</idno>
+            <note type="raw_reference">Center for Scientific Integrity. Retraction Watch Database. 2023.</note>
+          </biblStruct>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>

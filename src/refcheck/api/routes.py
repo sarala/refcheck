@@ -20,6 +20,7 @@ from refcheck.cache import make_cache
 from refcheck.config import Settings, get_settings
 from refcheck.db.models import Check, Manuscript, StageResult
 from refcheck.db.session import get_session
+from refcheck.parsing.grobid import GrobidClient
 from refcheck.storage import LocalStorage
 from refcheck.worker.inline import run_inline
 
@@ -38,7 +39,7 @@ def healthz() -> dict[str, str]:
 
 @router.get("/readyz")
 def readyz(session: SessionDep, settings: SettingsDep, response: Response) -> dict[str, str]:
-    """Readiness: the database (and Redis, if configured) answer."""
+    """Readiness: the database, and Redis and GROBID if configured, answer."""
     result = {"database": "ok", "cache": "memory"}
     try:
         session.execute(text("SELECT 1"))
@@ -50,6 +51,9 @@ def readyz(session: SessionDep, settings: SettingsDep, response: Response) -> di
             result["cache"] = "ok"
         except Exception:
             result["cache"] = "error"
+    if settings.grobid_url is not None:
+        alive = GrobidClient(settings.grobid_url).is_alive()
+        result["grobid"] = "ok" if alive else "error"
     if "error" in result.values():
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return result
@@ -67,7 +71,11 @@ def _to_out(session: Session, check: Check) -> CheckOut:
         completed_at=check.completed_at,
         stages=[
             StageOut(
-                stage=s.stage, status=s.status, started_at=s.started_at, finished_at=s.finished_at
+                stage=s.stage,
+                status=s.status,
+                started_at=s.started_at,
+                finished_at=s.finished_at,
+                error=s.error,
             )
             for s in stages
         ],

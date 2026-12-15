@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr("sqlite:///./refcheck-dev.db")
     redis_url: SecretStr | None = None
     storage_dir: str = "./.storage"
+    grobid_url: str | None = None
+    grobid_timeout_seconds: float = Field(default=120, gt=0)
     dev_inline: bool = True
     max_upload_bytes: int = Field(default=20 * 1024 * 1024, gt=0)
 

@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import JSON, DateTime, ForeignKey, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -58,3 +58,14 @@ class StageResult(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     output: Mapped[dict[str, Any] | None] = mapped_column(JSON)
     error: Mapped[str | None] = mapped_column(Text)
+
+
+class GrobidCache(Base):
+    """GROBID output keyed by PDF hash, so each PDF is parsed once."""
+
+    __tablename__ = "grobid_cache"
+
+    sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tei_xml: Mapped[bytes] = mapped_column(LargeBinary)
+    grobid_version: Mapped[str] = mapped_column(String(50))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
