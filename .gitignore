@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------
+# Secrets: never commit these. Real values live in GitHub Actions
+# secrets (CI) and Google Secret Manager (production).
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*credentials*.json
+*service-account*.json
+*-sa-key*.json
+gcp-key*.json
+application_default_credentials.json
+client_secret*.json
+token.json
+.netrc
+.pypirc
+.npmrc
+.dockercfg
+.docker/config.json
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Manuscripts and papers: only open access fixtures, added deliberately
+# under tests/fixtures/ (force-add with `git add -f` after checking the licence).
+*.pdf
+!tests/fixtures/**/*.pdf
+
+# Eval runs (only baselines are committed)
+eval/runs/*
+!eval/runs/baselines/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and local data
+*.log
+*.sqlite3
+*.db
