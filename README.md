@@ -10,6 +10,8 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 
 **M1 reference resolution:** each parsed reference is linked to Crossref and OpenAlex through verified identifiers or scored candidate search, and stored with a status (`matched`, `ambiguous`, `unresolved`), a confidence and an explanation. See [ADR 3](docs/decisions/0003-reference-resolution.md).
 
+**M2 evaluation:** `refs-oa-200`, 200 open access papers with the publisher's reference list as gold, and `make eval` / `make eval-compare` for precision, recall, calibration, latency and cost before and after a change. See [ADR 4](docs/decisions/0004-eval-harness.md) and [eval/](eval/).
+
 ## API (so far)
 
 | Method | Path | What it does |
@@ -25,6 +27,10 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 uv sync
 make check              # ruff, mypy --strict, unit tests (SQLite, no Docker)
 make test-integration   # needs DATABASE_URL (Postgres) and REDIS_URL; runs in CI
+make eval SPLIT=dev     # resolution on the dev split from publisher reference lists
+make eval-compare BASE=eval/runs/<base> HEAD=eval/runs/<head>
 ```
+
+Full runs with GROBID use the `eval` workflow (Actions, manual trigger).
 
 See [SECURITY.md](SECURITY.md) for secret handling and [docs/decisions/](docs/decisions/) for design decisions.

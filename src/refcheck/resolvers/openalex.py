@@ -7,7 +7,7 @@ from urllib.parse import quote
 import httpx
 
 from refcheck.cache import Cache
-from refcheck.resolvers.http import CachedApi, RateLimiter
+from refcheck.resolvers.http import ApiUsage, CachedApi, RateLimiter
 from refcheck.resolvers.models import Candidate, Source
 from refcheck.resolvers.normalize import clean_doi, strip_openalex_id
 from refcheck.resolvers.settings import OpenAlexConfig
@@ -52,8 +52,11 @@ class OpenAlexClient:
         cache: Cache,
         config: OpenAlexConfig,
         api_key: str | None,
+        usage: ApiUsage | None = None,
     ) -> None:
-        self._api = CachedApi("openalex", http, cache, config.cache_ttl_seconds, config.max_retries)
+        self._api = CachedApi(
+            "openalex", http, cache, config.cache_ttl_seconds, config.max_retries, usage
+        )
         self._limiter = RateLimiter(config.rps, config.concurrency)
         self._auth = {"api_key": api_key} if api_key else {}
         self.searches_left = config.max_searches_per_job

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written JATS sample in standard PMC markup (element-citation, mixed-citation). -->
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="research-article">
+  <front>
+    <article-meta>
+      <article-id pub-id-type="doi">10.1234/EXAMPLE.1</article-id>
+      <title-group><article-title>Citing retracted work</article-title></title-group>
+      <contrib-group>
+        <contrib contrib-type="author">
+          <contrib-id contrib-id-type="orcid">https://orcid.org/0000-0002-1825-0097</contrib-id>
+          <name><surname>Lovelace</surname><given-names>Ada M</given-names></name>
+          <xref ref-type="aff" rid="aff1"/>
+        </contrib>
+        <contrib contrib-type="editor"><name><surname>Editor</surname><given-names>E</given-names></name></contrib>
+      </contrib-group>
+      <aff id="aff1">University of Example, UK</aff>
+      <abstract><p>We study citations.</p></abstract>
+    </article-meta>
+  </front>
+  <back>
+    <ref-list>
+      <ref id="r1">
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name><surname>Wakefield</surname><given-names>AJ</given-names></name>
+            <name><surname>Murch</surname><given-names>SH</given-names></name>
+          </person-group>
+          <article-title>Ileal-lymphoid-nodular hyperplasia</article-title>
+          <source>Lancet</source>
+          <year>1998</year><volume>351</volume><issue>9103</issue>
+          <fpage>637</fpage><lpage>641</lpage>
+          <pub-id pub-id-type="doi">10.1016/S0140-6736(97)11096-0</pub-id>
+          <pub-id pub-id-type="pmid">9500320</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="r2">
+        <mixed-citation publication-type="book"><person-group person-group-type="author"><collab>COPE Council</collab></person-group>. <source>Retraction guidelines</source>. <publisher-name>COPE</publisher-name>; <year>2019</year>.</mixed-citation>
+      </ref>
+      <ref id="r3"><note><p>Not a citation.</p></note></ref>
+      <ref id="r4">
+        <mixed-citation publication-type="journal"><string-name><surname>Fang</surname> <given-names>FC</given-names></string-name>. <article-title>Misconduct accounts for the majority of retracted scientific publications</article-title>. <source>PNAS</source>. <year>2012</year>;<volume>109</volume>:<elocation-id>17028</elocation-id>. <ext-link ext-link-type="doi" xlink:href="10.1073/pnas.1212247109">doi</ext-link></mixed-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>

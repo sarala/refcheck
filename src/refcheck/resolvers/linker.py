@@ -13,7 +13,7 @@ from functools import partial
 from typing import Protocol
 
 from refcheck.parsing.models import RawReference
-from refcheck.resolvers.http import ApiError
+from refcheck.resolvers.http import ApiError, ApiUsage
 from refcheck.resolvers.models import (
     Candidate,
     MatchStatus,
@@ -89,8 +89,13 @@ def _same_work(a: Candidate, b: Candidate) -> bool:
 
 class ReferenceLinker:
     def __init__(
-        self, crossref: CrossrefLike, openalex: OpenAlexLike, config: ResolutionConfig
+        self,
+        crossref: CrossrefLike,
+        openalex: OpenAlexLike,
+        config: ResolutionConfig,
+        usage: ApiUsage | None = None,
     ) -> None:
+        self._usage = usage or ApiUsage()
         self._crossref = crossref
         self._openalex = openalex
         self._cfg = config
@@ -107,6 +112,13 @@ class ReferenceLinker:
             unresolved=sum(r.status == MatchStatus.UNRESOLVED for r in resolved),
             openalex_searches=self._openalex.searches_used,
             openalex_budget_exhausted=self._budget_exhausted,
+            api_calls=dict(self._usage.network),
+            cache_hits=dict(self._usage.cache_hits),
+            api_errors=dict(self._usage.errors),
+            openalex_cost_usd=round(
+                self._usage.network.get("openalex.search", 0) * self._cfg.openalex.search_cost_usd,
+                4,
+            ),
         )
         return resolved, stats
 

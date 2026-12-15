@@ -54,6 +54,7 @@ class OpenAlexConfig(BaseModel):
     rps: float = Field(gt=0)
     concurrency: int = Field(gt=0)
     max_searches_per_job: int = Field(ge=0)
+    search_cost_usd: float = Field(ge=0)
 
 
 class ResolutionConfig(BaseModel):
