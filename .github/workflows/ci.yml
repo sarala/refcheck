@@ -28,7 +28,7 @@ jobs:
   integration:
     name: integration tests (Postgres + Redis)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:16
@@ -53,6 +53,9 @@ jobs:
       REDIS_URL: redis://localhost:6379/0
       STORAGE_DIR: /tmp/refcheck-storage
       GROBID_URL: http://localhost:8070
+      # Optional: without them the resolvers use the public Crossref pool and OpenAlex's keyless allowance.
+      CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
     steps:
       - uses: actions/checkout@v7
         with:

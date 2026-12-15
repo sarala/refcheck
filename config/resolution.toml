@@ -1,0 +1,60 @@
+# Reference resolution settings (SPEC section 6). Read by refcheck.resolvers.settings.
+
+[scoring]
+# Hand-set weights. Missing features are left out and the rest renormalized.
+weights = { title = 0.50, first_author = 0.20, year = 0.15, venue = 0.10, volume_pages = 0.05 }
+# A score at or above `accept` is a match; below `floor` is unresolved; between is ambiguous.
+accept = 0.82
+floor = 0.55
+# The top candidate must beat the runner-up (a different work) by this margin.
+min_margin = 0.05
+# A reference DOI is trusted when its record scores at least this (title must not contradict).
+doi_verify = 0.60
+# Score multiplier per year of difference: 0, 1, 2, 3+ years.
+year_scores = [1.0, 0.7, 0.3, 0.0]
+# Candidates whose title starts like a notice or commentary (and the reference's does not)
+# have their title score multiplied by `notice_penalty`. "Retracted:" is not listed: some
+# publishers prefix the retracted article itself.
+notice_prefixes = [
+  "correction", "erratum", "corrigendum", "retraction note", "retraction notice", "retraction:",
+  "notice of retraction", "expression of concern", "faculty opinions", "reply to", "comment on",
+]
+notice_penalty = 0.7
+
+# Final score multiplier by record type (Crossref and OpenAlex type names). Breaks ties
+# between an article and its duplicates: preprint copies, peer-review reports, whole
+# proceedings volumes and secondary database records. Unlisted types count as 1.0.
+[scoring.type_priors]
+posted-content = 0.9
+preprint = 0.9
+dataset = 0.85
+database = 0.7
+proceedings = 0.7
+journal-issue = 0.6
+component = 0.6
+peer-review = 0.6
+paratext = 0.6
+erratum = 0.6
+retraction = 0.6
+
+[candidates]
+per_source = 5
+
+[crossref]
+base_url = "https://api.crossref.org"
+timeout_seconds = 20
+max_retries = 3
+cache_ttl_seconds = 2592000  # 30 days
+# Polite pool limits apply when CROSSREF_MAILTO is set (Crossref, December 2025).
+polite = { lookup_rps = 10, query_rps = 3, concurrency = 3 }
+public = { lookup_rps = 5, query_rps = 1, concurrency = 1 }
+
+[openalex]
+base_url = "https://api.openalex.org"
+timeout_seconds = 20
+max_retries = 3
+cache_ttl_seconds = 2592000
+rps = 8
+concurrency = 4
+# Search calls cost $0.001 each against the free $1/day key budget. Lookups are free.
+max_searches_per_job = 150

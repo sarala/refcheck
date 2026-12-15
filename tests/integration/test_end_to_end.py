@@ -1,18 +1,27 @@
 """End-to-end tests against real Postgres, Redis and GROBID (GitHub Actions service containers).
 
 CI sets DATABASE_URL, REDIS_URL and GROBID_URL and runs `alembic upgrade head` first.
+Resolution tests call the live Crossref and OpenAlex APIs.
 """
 
+import asyncio
 import os
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from refcheck.api.app import create_app
 from refcheck.cache import RedisCache
+from refcheck.config import get_settings
+from refcheck.db.models import Reference
+from refcheck.db.session import get_sessionmaker
 from refcheck.parsing.grobid import GrobidClient
+from refcheck.parsing.models import RawReference
 from refcheck.parsing.tei import parse_tei
+from refcheck.pipeline.context import build_context
+from refcheck.resolvers.models import ResolvedReference
 from tests.conftest import MINIMAL_PDF
 
 pytestmark = pytest.mark.integration
@@ -24,6 +33,7 @@ def pg_client() -> TestClient:
     return TestClient(create_app())
 
 
+FIXTURE_DOI = "10.1371/journal.pone.0217918"
 FIXTURE_PDF_URL = (
     "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0217918&type=printable"
 )
@@ -48,7 +58,40 @@ def test_check_parses_real_pdf_end_to_end(pg_client: TestClient, open_access_pdf
     assert created.status_code == 202
     fetched = pg_client.get(f"/v1/checks/{created.json()['id']}").json()
     assert fetched["status"] == "completed", fetched
-    assert fetched["stages"][0]["stage"] == "parse"
+    assert [s["stage"] for s in fetched["stages"]] == ["parse", "resolve_references"]
+
+    with get_sessionmaker()() as session:
+        rows = session.scalars(
+            select(Reference).where(Reference.check_id == created.json()["id"])
+        ).all()
+    assert len(rows) > 20
+    assert sum(r.status == "matched" for r in rows) >= 0.7 * len(rows)
+    assert all(0 <= r.confidence <= 1 and r.decision_path for r in rows)
+
+
+async def _resolve(refs: list[RawReference]) -> list[ResolvedReference]:
+    resolver = build_context(get_settings()).resolver
+    assert resolver is not None
+    async with resolver.open() as linker:
+        resolved, _ = await linker.resolve_all(refs)
+    return resolved
+
+
+def test_resolution_agrees_with_publisher_deposited_dois(open_access_pdf: bytes) -> None:
+    """Compares matches with the reference DOIs the publisher deposited in Crossref."""
+    deposited = httpx.get(f"https://api.crossref.org/works/{FIXTURE_DOI}", timeout=30)
+    deposited.raise_for_status()
+    gold = {r["DOI"].lower() for r in deposited.json()["message"]["reference"] if "DOI" in r}
+
+    client = GrobidClient(os.environ["GROBID_URL"], timeout_seconds=180)
+    refs = parse_tei(client.process_fulltext(open_access_pdf)).references
+    found = {r.doi for r in asyncio.run(_resolve(refs)) if r.doi}
+
+    precision = len(found & gold) / len(found)
+    recall = len(found & gold) / len(gold)
+    print(f"resolution vs deposited DOIs: precision={precision:.2f} recall={recall:.2f}")
+    assert precision >= 0.85
+    assert recall >= 0.7
 
 
 def test_grobid_extracts_references(open_access_pdf: bytes) -> None:

@@ -1,4 +1,5 @@
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pytest
@@ -7,7 +8,9 @@ from fastapi.testclient import TestClient
 from refcheck.api.app import create_app
 from refcheck.config import Settings, get_settings
 from refcheck.db.session import get_engine
+from refcheck.parsing.models import RawReference
 from refcheck.pipeline.context import PipelineContext
+from refcheck.resolvers.models import MatchStatus, Method, ResolutionStats, ResolvedReference
 from refcheck.storage import LocalStorage
 
 MINIMAL_PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
@@ -29,6 +32,34 @@ class FakeGrobid:
         return self.tei
 
 
+class FakeLinker:
+    """Stands in for the Crossref/OpenAlex linker: every reference comes back unresolved."""
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    async def resolve_all(
+        self, refs: list[RawReference]
+    ) -> tuple[list[ResolvedReference], ResolutionStats]:
+        self.calls += 1
+        resolved = [
+            ResolvedReference(
+                idx=r.idx, status=MatchStatus.UNRESOLVED, method=Method.NONE, confidence=0.0
+            )
+            for r in refs
+        ]
+        return resolved, ResolutionStats(total=len(refs), unresolved=len(refs))
+
+
+class FakeResolverFactory:
+    def __init__(self) -> None:
+        self.linker = FakeLinker()
+
+    @asynccontextmanager
+    async def open(self) -> AsyncIterator[FakeLinker]:
+        yield self.linker
+
+
 def _reset_caches() -> None:
     get_settings.cache_clear()
     get_engine.cache_clear()
@@ -39,7 +70,11 @@ def fake_grobid(monkeypatch: pytest.MonkeyPatch) -> FakeGrobid:
     fake = FakeGrobid()
 
     def build(settings: Settings) -> PipelineContext:
-        return PipelineContext(storage=LocalStorage(settings.storage_dir), parser=fake)
+        return PipelineContext(
+            storage=LocalStorage(settings.storage_dir),
+            parser=fake,
+            resolver=FakeResolverFactory(),
+        )
 
     monkeypatch.setattr("refcheck.worker.inline.build_context", build)
     return fake

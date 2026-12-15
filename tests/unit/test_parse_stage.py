@@ -8,7 +8,7 @@ from refcheck.parsing.models import ParsedManuscript
 from refcheck.pipeline.context import PipelineContext
 from refcheck.pipeline.runner import run_check
 from refcheck.storage import LocalStorage
-from tests.conftest import MINIMAL_PDF, FakeGrobid
+from tests.conftest import MINIMAL_PDF, FakeGrobid, FakeResolverFactory
 
 
 def _setup(tmp_path: Path, parser: FakeGrobid | None) -> tuple[Session, PipelineContext, str]:
@@ -22,7 +22,8 @@ def _setup(tmp_path: Path, parser: FakeGrobid | None) -> tuple[Session, Pipeline
     uri = storage.save(f"{check.id}.pdf", MINIMAL_PDF)
     session.add(Manuscript(check_id=check.id, storage_uri=uri, sha256="a" * 64))
     session.commit()
-    return session, PipelineContext(storage=storage, parser=parser), check.id
+    ctx = PipelineContext(storage=storage, parser=parser, resolver=FakeResolverFactory())
+    return session, ctx, check.id
 
 
 def test_parse_stage_output_is_a_parsed_manuscript(tmp_path: Path) -> None:

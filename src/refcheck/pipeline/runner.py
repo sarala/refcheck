@@ -11,10 +11,14 @@ from sqlalchemy.orm import Session
 from refcheck.db.models import Check, CheckStatus, StageResult, utcnow
 from refcheck.pipeline.context import PipelineContext
 from refcheck.pipeline.parse import StageError, parse_stage
+from refcheck.pipeline.resolve import resolve_references_stage
 
 Stage = Callable[[Session, Check, PipelineContext], dict[str, Any]]
 
-STAGES: list[tuple[str, Stage]] = [("parse", parse_stage)]
+STAGES: list[tuple[str, Stage]] = [
+    ("parse", parse_stage),
+    ("resolve_references", resolve_references_stage),
+]
 
 
 def run_check(session: Session, check_id: str, ctx: PipelineContext) -> None:

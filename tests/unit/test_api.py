@@ -25,7 +25,7 @@ def test_create_check_runs_inline_to_completion(client: TestClient) -> None:
     fetched = client.get(f"/v1/checks/{check_id}").json()
     assert fetched["status"] == "completed"
     assert fetched["external_id"] == "ms-1"
-    assert [s["stage"] for s in fetched["stages"]] == ["parse"]
+    assert [s["stage"] for s in fetched["stages"]] == ["parse", "resolve_references"]
     assert fetched["stages"][0]["status"] == "completed"
 
 
