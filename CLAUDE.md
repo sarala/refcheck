@@ -4,9 +4,9 @@ RefCheck is a manuscript reference integrity checker. The full product spec is i
 
 ## Hard constraints
 
-- **Nothing runs on the owner's computer.** You are working in Claude Code on the web. Do not tell the owner to run commands locally or install anything. Anything that needs Docker (Postgres, Redis, GROBID) runs as a GitHub Actions service container or on Cloud Run. Cloud setup steps go in `deploy/gcp-setup.sh` for the owner to paste into Cloud Shell, with a plain-language explanation of each step.
+- **Nothing runs on a developer workstation.** Work happens in Claude Code on the web and GitHub Actions. Do not ask the owner to run commands locally or install anything. Anything that needs Docker (Postgres, Redis, GROBID) runs as a GitHub Actions service container or on Cloud Run. Cloud setup steps go in `deploy/gcp-setup.sh`, run once by the owner in Cloud Shell, with a short comment per step.
 - **Zero ongoing cost.** Only use free tiers: Cloud Run scaled to zero, Cloud Tasks, Cloud Storage with lifecycle delete, Neon Postgres free plan, Upstash Redis free tier, Gemini through the Google AI Studio free tier. Never add Cloud SQL, always-on instances, Cloud Build or paid API keys. If a change would add a monthly cost, stop and ask the owner first. Update `docs/costs.md` when you add or change a cloud service.
-- **Google Cloud only**, and stay on the job ad's stack (Python, FastAPI, SQL, Docker, Redis, DSPy, GROBID, Gemini).
+- **Google Cloud only**, and stay on the chosen stack (Python, FastAPI, SQL, Docker, Redis, DSPy, GROBID, Gemini).
 - **Open access papers only** in fixtures, benchmarks and the demo. Free-tier Gemini data may be used by Google, so never process unpublished manuscripts.
 
 ## Secrets (read before your first commit in a session)
@@ -29,10 +29,10 @@ RefCheck is a manuscript reference integrity checker. The full product spec is i
 - Any change to resolution, checks, prompts or models must include an eval run (the `eval.yml` workflow or `make eval` on the dev split) and a `make eval-compare` table in the PR description.
 - Never commit secrets, `.env`, non-open-access PDFs, or eval runs other than baselines.
 - Write a short ADR in `docs/decisions/` for any significant choice (new dependency, data model change, provider change).
-- The owner is learning this stack. In every PR description, add a short "What this does, in plain words" section.
+- The repo is public. Keep everything in it (README, docs, PR descriptions, commit messages, code comments) concise and professional. Explanations for the owner go in the thread, not the repo.
 - Small commits with clear messages. One milestone step per PR.
 
-## Commands (in your sandbox or CI, never on the owner's machine)
+## Commands (sandbox or CI)
 
 - `make check` runs lint, types and unit tests.
 - `make eval SET=refs-oa-200 SPLIT=dev` runs a benchmark (or trigger the `eval.yml` workflow).

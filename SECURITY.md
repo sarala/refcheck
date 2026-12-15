@@ -1,25 +1,17 @@
 # Security
 
-## Keeping secrets out of this repo
+## Secrets
 
-No API key, password or connection string is ever committed. Several layers enforce this:
+No credentials are stored in this repository.
 
-1. `.gitignore` ignores `.env` files, key files and cloud credential files.
-2. `.env.example` lists every setting with empty values. It is the only env file in the repo.
-3. A pre-commit hook runs [gitleaks](https://github.com/gitleaks/gitleaks) and blocks a commit that contains a secret.
-4. The `secret-scan` GitHub Actions workflow runs gitleaks over the full git history on every pull request, on every push to `main` and weekly.
-5. GitHub secret scanning and push protection (repo settings) block known key formats at push time.
+- `.gitignore` excludes env files, key files and cloud credential files. `.env.example` holds placeholders only.
+- A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook blocks commits containing secrets.
+- The `secret-scan` workflow runs gitleaks over the full history on every pull request, on pushes to `main`, and weekly.
+- GitHub secret scanning and push protection are enabled.
+- CI secrets live in GitHub Actions secrets; runtime secrets in Google Secret Manager. Deploys authenticate with Workload Identity Federation, so no service account keys exist.
 
-Where real secrets live:
-
-- **CI:** GitHub Actions secrets (Settings > Secrets and variables > Actions).
-- **Production:** Google Secret Manager, read by Cloud Run at runtime.
-- **Deploys:** Workload Identity Federation, so no Google service account key exists at all.
-
-## If a secret is ever committed
-
-Deleting it in a new commit is not enough, because it stays in git history. Revoke or rotate the key at the provider first (AI Studio, OpenAlex, Neon, Upstash, Google Cloud), then clean the history.
+If a secret is committed, revoke it at the provider first, then clean the history.
 
 ## Reporting a vulnerability
 
-Please open a private security advisory on this repository rather than a public issue.
+Please use GitHub's private vulnerability reporting rather than a public issue.

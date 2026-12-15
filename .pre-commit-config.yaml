@@ -1,7 +1,5 @@
-# Checks that run before every commit (in Claude Code sessions) and
-# again in CI on every pull request. Hooks are "local" so they install
-# from PyPI and the Go module proxy, which keeps them working in
-# sandboxes that cannot clone arbitrary GitHub repos.
+# Local hooks install from PyPI and the Go module proxy, so they work in
+# sandboxes without access to arbitrary GitHub repos. Also run in CI.
 repos:
   - repo: local
     hooks:

@@ -1,7 +1,4 @@
-# ---------------------------------------------------------------
-# Secrets: never commit these. Real values live in GitHub Actions
-# secrets (CI) and Google Secret Manager (production).
-# ---------------------------------------------------------------
+# Secrets (real values live in GitHub Actions secrets and Secret Manager)
 .env
 .env.*
 !.env.example
@@ -34,8 +31,7 @@ token.json
 *.tfstate.*
 .terraform/
 
-# Manuscripts and papers: only open access fixtures, added deliberately
-# under tests/fixtures/ (force-add with `git add -f` after checking the licence).
+# PDFs: only open access fixtures under tests/fixtures/
 *.pdf
 !tests/fixtures/**/*.pdf
 

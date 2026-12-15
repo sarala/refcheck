@@ -1,17 +1,15 @@
 # RefCheck: a manuscript reference integrity checker
 
-**Status:** spec v1, December 2026
-**Owner:** Sarala
-**Purpose:** a portfolio project that does, on open data, what a publisher-facing research integrity service does: take a submitted manuscript, check its references and its authors, and return an evidence-backed report that an editor can act on. It is built to show production engineering, LLM pipelines with a real evaluation harness, and entity linking across scholarly data.
+**Status:** v1, December 2026
 
-> Working name only. Rename freely.
+RefCheck takes a submitted manuscript, checks its references and its authors against open scholarly data, and returns an evidence-backed report that an editor can act on.
 
-## 0. Constraints (these override anything else in this spec)
+## 0. Constraints
 
-1. **Nothing runs on the owner's computer.** Code is written by Claude Code on the web (claude.ai/code) against a GitHub repo. Tests and integration tests run in GitHub Actions. Deployment runs from GitHub Actions. One-time cloud setup is done in the Google Cloud console and Cloud Shell, both in the browser.
-2. **Google Cloud, not AWS.** The job ad lists Cloud Run, Cloud Tasks, Vertex AI and BigQuery; AWS appears only as Lambda.
-3. **Zero ongoing cost.** Every hosted piece must sit inside a free tier and scale to zero when idle. A $5 GCP budget alert is required. If a design choice would cost money every month, pick the free option or make the feature optional and off by default.
-4. **Stay on the job ad's stack** (Python, FastAPI, REST, SQL, Docker, GCP, Redis, DSPy, GROBID, Gemini/OpenAI). Matching it is the point of the project.
+1. **CI-only development.** Builds, tests, integration tests and deploys run in GitHub Actions. One-time cloud setup is a script run in Cloud Shell. Nothing depends on a developer workstation.
+2. **Google Cloud.** Cloud Run, Cloud Tasks, Cloud Storage and Secret Manager.
+3. **Zero ongoing cost.** Every hosted piece sits inside a free tier and scales to zero when idle. A $5 GCP budget alert is required. If a design choice would cost money every month, pick the free option or make the feature optional and off by default.
+4. **Stack:** Python, FastAPI, REST, SQL, Docker, Redis, DSPy, GROBID, Gemini (OpenAI or Claude as configurable alternatives).
 
 ---
 
@@ -30,7 +28,7 @@ RefCheck does not decide whether a manuscript is fraudulent. It produces **signa
 
 - **Editor or integrity analyst** (primary): uploads a PDF or receives a report through their submission system, reads flags, follows evidence links.
 - **Submission platform** (integration client): sends manuscripts by API and receives the result by webhook.
-- **Engineer** (Sarala): runs the eval harness to measure every change.
+- **Engineer**: runs the eval harness to measure every change.
 
 Main flow:
 
@@ -160,7 +158,7 @@ Every flag has: `check_id`, `severity` (`info`, `review`, `high`), `confidence` 
 
 ## 6. Entity linking (the differentiator)
 
-Reference and author resolution is where accuracy is won or lost, and it plays to Sarala's background building ontology mapping and search tools for curators. Build it as a clear, inspectable pipeline:
+Reference and author resolution is where accuracy is won or lost. It is the same problem as ontology term mapping: messy text in, the correct record out, with a confidence score. Build it as a clear, inspectable pipeline:
 
 1. **Normalize**: clean GROBID output, split author strings, normalize journal titles and abbreviations, Unicode and diacritics.
 2. **Exact keys**: DOI, PMID, arXiv id present in the reference. Verify the metadata still agrees.
@@ -173,7 +171,7 @@ Author resolution follows the same pattern: ORCID if present, else candidates fr
 
 ## 7. Evaluation harness
 
-The job ad asks for measuring "accuracy, latency and cost against benchmark sets before and after each change". This is the core of the project; build it in the first two weeks, not at the end.
+Every change to resolution, checks, prompts or models is measured for accuracy, latency and cost against benchmark sets, before and after. Build this early, not at the end.
 
 ### Benchmark sets (stored under `eval/datasets/`, versioned, with a datasheet each)
 
@@ -282,7 +280,7 @@ refcheck/
     unit/  integration/  fixtures/  cassettes/
   deploy/
     Dockerfile            # app image (api and worker share it)
-    docker-compose.yml    # optional, for anyone who wants to run it locally; not used by the owner
+    docker-compose.yml    # optional, for running locally
     gcp-setup.sh          # one-time setup, pasted into Cloud Shell: APIs, service accounts,
                           # Workload Identity Federation, Cloud Tasks queue, budget alert
     cloudrun/             # service definitions for api, worker, grobid
@@ -291,13 +289,13 @@ refcheck/
                           # eval.yml (manual full eval), deploy.yml (on merge to main)
 ```
 
-## 13. Milestones (about 5 to 6 weeks solo)
+## 13. Milestones
 
 Each milestone ends with something that runs, a merged PR, and an updated README.
 
 **M0. Skeleton (2 to 3 days)**
 Public GitHub repo, FastAPI app, Alembic, health checks, `POST /v1/checks` storing a PDF and running a no-op job inline (`DEV_INLINE=1`). GitHub Actions CI with ruff, mypy, pytest, and an integration job using Postgres and Redis service containers.
-*Done when:* CI is green on an end-to-end test that creates a check and sees it complete. Nothing has to run on the owner's computer.
+*Done when:* CI is green on an end-to-end test that creates a check and sees it complete.
 
 **M1. Parse and resolve (week 1 to 2)**
 GROBID as a CI service container, TEI parsing into Pydantic models (unit tests use saved TEI fixtures, so they don't need GROBID), Crossref and OpenAlex clients with Redis caching and rate limiting, the entity-linking pipeline from section 6 without the LLM judge.
@@ -312,11 +310,11 @@ Retraction Watch loader, checks C1 to C5, flags in the report JSON, simple HTML 
 *Done when:* a known manuscript that cites a retracted paper produces a C1 flag with evidence links, and synthetic-injection recall is reported per check.
 
 **M4. LLM review with DSPy (week 4)**
-`CitationContextClassifier`, `ReferenceRelevanceJudge`, `ReferenceMatchJudge`, on Gemini via the AI Studio free tier. Provider switch tested with at least two models (for example Gemini Flash and Flash-Lite, both free; a paid provider only if the owner chooses to spend a few dollars). Build `retracted-cites-100` labels. Run a DSPy optimizer on the dev split and report before/after on test, including cost.
+`CitationContextClassifier`, `ReferenceRelevanceJudge`, `ReferenceMatchJudge`, on Gemini via the AI Studio free tier. Provider switch tested with at least two models (for example Gemini Flash and Flash-Lite, both free; a paid provider is optional). Build `retracted-cites-100` labels. Run a DSPy optimizer on the dev split and report before/after on test, including cost.
 *Done when:* the PR shows a compare table: baseline vs optimized, for two providers.
 
 **M5. Production on GCP (week 5)**
-`deploy/gcp-setup.sh` for the owner to paste into Cloud Shell once. Cloud Run services (api, worker, grobid) scaled to zero, Cloud Tasks queue, Neon and Upstash connection strings in Secret Manager, deploy from GitHub Actions with Workload Identity Federation (no service account keys), tracing, webhooks with HMAC, retention purge job (Cloud Scheduler, free for up to 3 jobs), every cost guardrail from section 11.
+`deploy/gcp-setup.sh` to run once in Cloud Shell. Cloud Run services (api, worker, grobid) scaled to zero, Cloud Tasks queue, Neon and Upstash connection strings in Secret Manager, deploy from GitHub Actions with Workload Identity Federation (no service account keys), tracing, webhooks with HMAC, retention purge job (Cloud Scheduler, free for up to 3 jobs), every cost guardrail from section 11.
 *Done when:* a public demo URL accepts an open access PDF and returns a report; `docs/costs.md` shows the project inside every free tier; a runbook exists. First request after idle is slow (cold start of GROBID, about 30 to 60 seconds); the demo page says so.
 
 **M6. Polish (week 6, optional)**
@@ -330,25 +328,3 @@ Author resolution improvements with ROR, calibration plots, a short write-up or 
 - Any change to resolution, checks, prompts, or models includes an eval compare table in the PR.
 - No secrets, manuscript text, or personal data in logs, fixtures, or commits. Fixtures use open access papers only.
 - Docs updated: README, ADR if a significant choice was made.
-
----
-
-## Appendix A. How this project maps to the job ad
-
-| Job ad asks for | Where RefCheck shows it |
-|---|---|
-| Checking a manuscript for inappropriate citation practices | Checks C3 and C4, plus relevance judging in C6 |
-| Authors' publication histories for retractions and integrity concerns | Check C5 and author resolution (section 6) |
-| Combining bibliographic data with AI analysis of manuscripts | Open data (Crossref, OpenAlex, Retraction Watch) in place of Dimensions, plus DSPy modules |
-| LLM pipelines measured for accuracy, latency and cost against benchmarks, before and after each change | Section 7: benchmark sets, `make eval-compare`, CI regression gate, compare tables in PRs |
-| Services and APIs, integrations with submission platforms | Section 8: async REST API, idempotency, signed webhooks |
-| Python, FastAPI, REST, SQL, Docker, public cloud | Core stack; Postgres schema; Docker images; Cloud Run on GCP |
-| Desirable: Cloud Run, Vertex AI, Cloud Tasks, BigQuery, Redis, DSPy, GROBID, OpenAI and Gemini | Cloud Run, Cloud Tasks, Redis, DSPy, GROBID and Gemini used; Vertex AI, OpenAI and BigQuery are config options |
-| Cost controls | Whole system runs inside free tiers, with budgets, caps and a cost report (section 11) |
-| CI/CD and delivery pipelines | GitHub Actions: lint, types, tests, integration with service containers, eval gate, deploy with Workload Identity Federation |
-| Taking changes through to production and owning how they behave live | Section 11: tracing, metrics, budgets, runbook, graceful degradation |
-| Secure development | Section 10: confidential data handling, prompt injection defense, SSRF guard, hashed keys, scanning |
-| Evaluation, monitoring and cost controls for AI features | Per-call token and cost logging, per-job budgets, provider fallback |
-| Understanding model limits and data/IP risks | "No external LLM" mode, signals not verdicts, rationale on every LLM output |
-| Using AI-assisted development and staying accountable | Built with Claude Code from this spec, with tests and evals as the guard rails; say so in the README |
-| Experience with scholarly publishing, citation analysis, bibliometric data | 10 years at EMBL-EBI building ontology mapping and search tools; entity linking pipeline in section 6 |

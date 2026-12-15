@@ -1,6 +1,4 @@
-# gitleaks settings: use all of gitleaks' built-in secret detectors.
-# Only add an allowlist entry for a proven false positive, with a comment
-# saying why.
+# Default rules. Allowlist only proven false positives, with a reason.
 title = "refcheck gitleaks config"
 
 [extend]
