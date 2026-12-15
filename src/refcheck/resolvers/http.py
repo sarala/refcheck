@@ -54,8 +54,8 @@ class ApiUsage:
         self.cache_hits: dict[str, int] = {}
         self.errors: dict[str, int] = {}
 
-    def record_error(self, source: str, kind: str) -> None:
-        key = f"{source}.{kind}"
+    def record_error(self, source: str, kind: str, status: str) -> None:
+        key = f"{source}.{kind}.{status}"
         self.errors[key] = self.errors.get(key, 0) + 1
 
     def record(self, source: str, kind: str, cache_hit: bool) -> None:
@@ -118,12 +118,12 @@ class CachedApi:
                     return body
                 if response.status_code not in RETRY_STATUSES:
                     self._log(kind, status, start)
-                    self._usage.record_error(self.name, kind)
+                    self._usage.record_error(self.name, kind, status)
                     raise ApiError(f"{self.name} {kind} returned {status}")
             self._log(kind, status, start)
             if attempt < self._max_retries:
                 await asyncio.sleep(_backoff(attempt, retry_after))
-        self._usage.record_error(self.name, kind)
+        self._usage.record_error(self.name, kind, status)
         raise ApiError(f"{self.name} {kind} failed after {self._max_retries + 1} attempts")
 
     def _log(self, kind: str, status: str, start: float) -> None:
