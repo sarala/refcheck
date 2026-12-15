@@ -1,6 +1,6 @@
-# Eval run 20261215T205445Z-a62d992-synthetic-injection-dev
+# Eval run 20261215T210407Z-2ba43d0-synthetic-injection-dev
 
-Set `synthetic-injection`, split `dev`, commit `a62d992`, checks config `2026-12-15`.
+Set `synthetic-injection`, split `dev`, commit `2ba43d0`, checks config `2026-12-15`.
 
 | Metric | Value |
 |---|---|
@@ -20,8 +20,8 @@ Set `synthetic-injection`, split `dev`, commit `a62d992`, checks config `2026-12
 | c2_flags_per_control | 0.5 |
 | control_self_citation_share_median | 0.025 |
 | control_journal_max_share_median | 0.1138 |
-| seconds_per_case_p50 | 0.21 |
-| seconds_per_case_p95 | 0.55 |
+| seconds_per_case_p50 | 0.19 |
+| seconds_per_case_p95 | 0.54 |
 | api_calls | 14 |
 | cache_hit_rate | 0.9988 |
 | api_errors | 14 |
