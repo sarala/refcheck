@@ -69,4 +69,7 @@ def test_raw_text_only_reference_uses_raw_string_for_author_and_year() -> None:
     )
     f = compute_features(ref, _cand(), CFG)
     assert f.title == 1.0 and f.first_author == 1.0 and f.year == 1.0
-    assert compute_features(ref, _cand(year=2015), CFG).year is None
+    assert compute_features(ref, _cand(year=2015), CFG).year == 0.0
+    assert (
+        compute_features(ref.model_copy(update={"raw_text": "no year"}), _cand(), CFG).year is None
+    )

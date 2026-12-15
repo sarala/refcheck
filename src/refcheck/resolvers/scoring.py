@@ -14,6 +14,8 @@ from refcheck.resolvers.normalize import (
 )
 from refcheck.resolvers.settings import ScoringConfig
 
+_YEAR = re.compile(r"\b((?:19|20)\d{2})\b")
+
 
 def _first_author(ref: RawReference, cand: Candidate) -> float | None:
     surname = next((a.surname for a in ref.authors if a.surname), None)
@@ -35,12 +37,14 @@ def _first_author(ref: RawReference, cand: Candidate) -> float | None:
 def _year(ref: RawReference, cand: Candidate, year_scores: list[float]) -> float | None:
     if cand.year is None:
         return None
-    if ref.year is None:
-        # Unparsed reference: credit only an exact year present in the raw string.
-        if ref.raw_text and re.search(rf"\b{cand.year}\b", ref.raw_text):
-            return year_scores[0]
-        return None
-    diff = abs(ref.year - cand.year)
+    if ref.year is not None:
+        diff = abs(ref.year - cand.year)
+    else:
+        # Unparsed reference: compare with the closest year that appears in the raw string.
+        years = [int(y) for y in _YEAR.findall(ref.raw_text or "")]
+        if not years:
+            return None
+        diff = min(abs(y - cand.year) for y in years)
     return year_scores[min(diff, len(year_scores) - 1)]
 
 

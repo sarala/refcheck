@@ -235,14 +235,17 @@ class ReferenceLinker:
         rivals = [s for s in scored[1:] if not _same_work(best.candidate, s.candidate)]
         runner_up = rivals[0].score if rivals else 0.0
         f = best.features
-        corroborated = any(v is not None for v in (f.first_author, f.year, f.venue, f.volume_pages))
+        # Year agreement alone is too common to confirm a title match.
+        corroborated = any(
+            v is not None and v >= 0.5 for v in (f.first_author, f.venue, f.volume_pages)
+        )
         status = MatchStatus.AMBIGUOUS
         if best.score < cfg.accept:
             path.append(f"decision: ambiguous, top score {best.score} below accept {cfg.accept}")
         elif best.score - runner_up < cfg.min_margin:
             path.append(f"decision: ambiguous, margin {best.score - runner_up:.4f} too small")
         elif not corroborated:
-            path.append("decision: ambiguous, title only, no author, year or venue to confirm")
+            path.append("decision: ambiguous, no author, venue or pages to confirm the title")
         else:
             status = MatchStatus.MATCHED
             path.append(f"decision: matched {best.candidate.key} (score {best.score})")
