@@ -13,6 +13,12 @@ from refcheck.resolvers.normalize import clean_doi, strip_openalex_id
 from refcheck.resolvers.settings import OpenAlexConfig
 
 _SELECT = "id,doi,title,authorships,publication_year,primary_location,biblio,type"
+# Fields the enrich stage reads: retraction flag, author ids, venue id and field.
+_WORK_SELECT = (
+    "id,doi,title,authorships,publication_year,publication_date,primary_location,"
+    "primary_topic,is_retracted"
+)
+_LIST_SELECT = "id,doi,title,authorships,publication_year,is_retracted"
 
 
 def _surname(display_name: str) -> str:
@@ -90,3 +96,36 @@ class OpenAlexClient:
             secret_params=self._auth,
         )
         return [to_candidate(w) for w in (body or {}).get("results", [])]
+
+    async def work(self, id_kind: str, value: str) -> dict[str, Any] | None:
+        """Full work record for enrichment, by `openalex`, `doi`, `pmid` or `pmcid`. Free."""
+        path = f"/works/{value}" if id_kind == "openalex" else f"/works/{id_kind}:{value}"
+        return await self._api.get_json(
+            "work",
+            quote(path, safe="/:"),
+            {"select": _WORK_SELECT},
+            cache_key=f"work:{id_kind}:{value}",
+            limiter=self._limiter,
+            secret_params=self._auth,
+        )
+
+    async def retracted_works_by_authors(self, author_ids: list[str]) -> list[dict[str, Any]]:
+        """Retracted works by any of `author_ids` (one list call, up to 100 authors)."""
+        ids = sorted(set(author_ids))[:100]
+        if not ids:
+            return []
+        params = {
+            "filter": f"authorships.author.id:{'|'.join(ids)},is_retracted:true",
+            "per_page": "200",
+            "select": _LIST_SELECT,
+        }
+        body = await self._api.get_json(
+            "list",
+            "/works",
+            params,
+            cache_key=f"retracted-by:{','.join(ids)}",
+            limiter=self._limiter,
+            secret_params=self._auth,
+        )
+        results: list[dict[str, Any]] = (body or {}).get("results", [])
+        return results

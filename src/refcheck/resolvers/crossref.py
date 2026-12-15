@@ -68,6 +68,11 @@ class CrossrefClient:
         self._polite = {"mailto": mailto} if mailto else {}
 
     async def lookup_doi(self, doi: str) -> Candidate | None:
+        record = await self.lookup_record(doi)
+        return to_candidate(record) if record else None
+
+    async def lookup_record(self, doi: str) -> dict[str, Any] | None:
+        """The full Crossref record, including `updated-by` (retractions and corrections)."""
         body = await self._api.get_json(
             "lookup",
             f"/works/{quote(doi, safe='/')}",
@@ -76,7 +81,8 @@ class CrossrefClient:
             limiter=self._lookup_limiter,
             secret_params=self._polite,
         )
-        return to_candidate(body["message"]) if body else None
+        message: dict[str, Any] | None = body["message"] if body else None
+        return message
 
     async def search(self, query: str, rows: int) -> list[Candidate]:
         params = {"query.bibliographic": query, "rows": str(rows), "select": _SELECT}

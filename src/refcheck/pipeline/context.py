@@ -5,11 +5,15 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from refcheck.cache import make_cache
+from refcheck.checks.settings import ChecksConfig, load_checks_config
 from refcheck.config import Settings
+from refcheck.enrichment.enricher import Enricher
+from refcheck.enrichment.factory import HttpEnricherFactory
 from refcheck.parsing.grobid import GrobidClient
 from refcheck.parsing.models import RawReference
 from refcheck.resolvers.factory import HttpResolverFactory
 from refcheck.resolvers.models import ResolutionStats, ResolvedReference
+from refcheck.resolvers.retraction_watch import RetractionIndex
 from refcheck.resolvers.settings import load_resolution_config
 from refcheck.storage import LocalStorage, Storage
 
@@ -29,11 +33,17 @@ class ResolverFactory(Protocol):
     def open(self) -> AbstractAsyncContextManager[Linker]: ...
 
 
+class EnricherFactory(Protocol):
+    def open(self, retractions: RetractionIndex) -> AbstractAsyncContextManager[Enricher]: ...
+
+
 @dataclass(frozen=True)
 class PipelineContext:
     storage: Storage
     parser: PdfParser | None
     resolver: ResolverFactory | None = None
+    enricher: EnricherFactory | None = None
+    checks_config: ChecksConfig | None = None
 
 
 def build_context(settings: Settings) -> PipelineContext:
@@ -44,12 +54,23 @@ def build_context(settings: Settings) -> PipelineContext:
     )
     redis_url = settings.redis_url.get_secret_value() if settings.redis_url else None
     api_key = settings.openalex_api_key.get_secret_value() if settings.openalex_api_key else None
+    resolution = load_resolution_config(settings.config_dir)
+    checks = load_checks_config(settings.config_dir)
+    cache = make_cache(redis_url)
     resolver = HttpResolverFactory(
-        load_resolution_config(settings.config_dir),
-        make_cache(redis_url),
+        resolution, cache, crossref_mailto=settings.crossref_mailto, openalex_api_key=api_key
+    )
+    enricher = HttpEnricherFactory(
+        resolution,
+        checks,
+        cache,
         crossref_mailto=settings.crossref_mailto,
         openalex_api_key=api_key,
     )
     return PipelineContext(
-        storage=LocalStorage(settings.storage_dir), parser=parser, resolver=resolver
+        storage=LocalStorage(settings.storage_dir),
+        parser=parser,
+        resolver=resolver,
+        enricher=enricher,
+        checks_config=checks,
     )

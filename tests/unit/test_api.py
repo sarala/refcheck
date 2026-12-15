@@ -2,6 +2,8 @@ from fastapi.testclient import TestClient
 
 from tests.conftest import MINIMAL_PDF, FakeGrobid
 
+STAGES = ["parse", "resolve_references", "enrich", "checks", "report"]
+
 
 def test_healthz(client: TestClient) -> None:
     assert client.get("/healthz").json() == {"status": "ok"}
@@ -25,8 +27,24 @@ def test_create_check_runs_inline_to_completion(client: TestClient) -> None:
     fetched = client.get(f"/v1/checks/{check_id}").json()
     assert fetched["status"] == "completed"
     assert fetched["external_id"] == "ms-1"
-    assert [s["stage"] for s in fetched["stages"]] == ["parse", "resolve_references"]
-    assert fetched["stages"][0]["status"] == "completed"
+    assert [s["stage"] for s in fetched["stages"]] == STAGES
+    assert all(s["status"] == "completed" for s in fetched["stages"])
+
+    report = client.get(f"/v1/checks/{check_id}/report").json()
+    assert report["check_id"] == check_id
+    assert report["summary"]["references"] == len(report["references"])
+    html = client.get(f"/v1/checks/{check_id}/report?format=html")
+    assert html.headers["content-type"].startswith("text/html")
+    assert "<h2>Flags</h2>" in html.text
+    refs = client.get(f"/v1/checks/{check_id}/references").json()
+    assert all("decision_path" in r for r in refs)
+
+
+def test_report_of_unknown_or_failed_check(client: TestClient, fake_grobid: FakeGrobid) -> None:
+    assert client.get("/v1/checks/nope/report").status_code == 404
+    fake_grobid.tei = b"<not-xml"
+    response = client.post("/v1/checks", files={"file": ("p.pdf", MINIMAL_PDF, "application/pdf")})
+    assert client.get(f"/v1/checks/{response.json()['id']}/report").status_code == 409
 
 
 def test_same_pdf_is_parsed_once(client: TestClient, fake_grobid: FakeGrobid) -> None:

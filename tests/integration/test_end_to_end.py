@@ -58,7 +58,13 @@ def test_check_parses_real_pdf_end_to_end(pg_client: TestClient, open_access_pdf
     assert created.status_code == 202
     fetched = pg_client.get(f"/v1/checks/{created.json()['id']}").json()
     assert fetched["status"] == "completed", fetched
-    assert [s["stage"] for s in fetched["stages"]] == ["parse", "resolve_references"]
+    assert [s["stage"] for s in fetched["stages"]] == [
+        "parse",
+        "resolve_references",
+        "enrich",
+        "checks",
+        "report",
+    ]
 
     with get_sessionmaker()() as session:
         rows = session.scalars(

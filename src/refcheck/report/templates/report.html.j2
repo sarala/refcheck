@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefCheck report{% if report.manuscript.title %}: {{ report.manuscript.title }}{% endif %}</title>
+<style>
+  :root { --high: #b42318; --review: #b54708; --info: #475467; --line: #e4e7ec; }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #101828; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+  .meta { color: #475467; font-size: .9rem; }
+  .counts span { display: inline-block; margin-right: 1rem; }
+  .flag { border: 1px solid var(--line); border-left: 4px solid var(--info); border-radius: 4px; padding: .6rem .8rem; margin: .6rem 0; }
+  .flag.high { border-left-color: var(--high); }
+  .flag.review { border-left-color: var(--review); }
+  .badge { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .high .badge { color: var(--high); } .review .badge { color: var(--review); } .info .badge { color: var(--info); }
+  .flag p { margin: .3rem 0; }
+  .flag ul { margin: .3rem 0; padding-left: 1.2rem; font-size: .9rem; }
+  .explain { color: #475467; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .35rem .4rem; }
+  td.num { white-space: nowrap; }
+  .notice { background: #f9fafb; border: 1px solid var(--line); padding: .5rem .8rem; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h1>{{ report.manuscript.title or "Untitled manuscript" }}</h1>
+<div class="meta">
+  {% if report.manuscript.doi %}DOI <a href="https://doi.org/{{ report.manuscript.doi }}">{{ report.manuscript.doi }}</a> · {% endif %}
+  {% if report.manuscript.publication_date %}Published {{ report.manuscript.publication_date }} · {% endif %}
+  {% if report.manuscript.field %}{{ report.manuscript.field }} · {% endif %}
+  Config {{ report.config_version }} · Generated {{ report.generated_at.strftime("%Y-%m-%d %H:%M UTC") }}
+</div>
+{% if report.manuscript.authors %}
+<p class="meta">Authors: {% for a in report.manuscript.authors %}{% if a.openalex_id %}<a href="https://openalex.org/{{ a.openalex_id }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+
+<h2>Summary</h2>
+<p class="counts">
+  <span>{{ report.summary.references }} references</span>
+  <span>{{ report.summary.matched }} matched</span>
+  <span>{{ report.summary.ambiguous }} ambiguous</span>
+  <span>{{ report.summary.unresolved }} unresolved</span>
+</p>
+<p class="counts">
+  <span class="badge" style="color: var(--high)">{{ report.summary.flags_by_severity.high }} high</span>
+  <span class="badge" style="color: var(--review)">{{ report.summary.flags_by_severity.review }} review</span>
+  <span class="badge" style="color: var(--info)">{{ report.summary.flags_by_severity.info }} info</span>
+</p>
+<p class="notice">Flags are prompts for an editor's judgement, not findings of misconduct. Citing a retracted paper is often legitimate, for example to discuss the retraction.</p>
+
+<h2>Flags</h2>
+{% for f in report.flags %}
+<div class="flag {{ f.severity.value }}">
+  <span class="badge">{{ f.severity.value }}</span> · {{ f.check_id }} {{ f.code.replace("_", " ") }} · confidence {{ "%.2f"|format(f.confidence) }}
+  <p>{{ f.summary }}</p>
+  <p class="explain">{{ f.explanation }}</p>
+  {% if f.evidence %}
+  <ul>
+    {% for e in f.evidence %}
+    <li>{% if e.url %}<a href="{{ e.url }}" rel="noopener noreferrer">{{ e.label }}</a>{% else %}{{ e.label }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% else %}
+<p>No flags.</p>
+{% endfor %}
+
+<h2>References</h2>
+<table>
+  <thead><tr><th>#</th><th>Reference</th><th>Status</th><th>Match</th><th>Flags</th></tr></thead>
+  <tbody>
+  {% for r in report.references %}
+  <tr>
+    <td class="num">{{ r.number }}</td>
+    <td>{{ r.text or "" }}</td>
+    <td>{{ r.status }}{% if r.status == "matched" %} ({{ "%.2f"|format(r.confidence) }}){% endif %}</td>
+    <td>{% if r.doi %}<a href="https://doi.org/{{ r.doi }}">{{ r.doi }}</a>{% elif r.openalex_id %}<a href="https://openalex.org/{{ r.openalex_id }}">{{ r.openalex_id }}</a>{% endif %}</td>
+    <td>{{ r.flags|join(", ") }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p class="meta">API calls: {% for k, v in report.api_calls.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}.
+{% if report.api_errors %}Errors: {% for k, v in report.api_errors.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}
+OpenAlex cost at the paid price: ${{ "%.4f"|format(report.openalex_cost_usd) }}.</p>
+</body>
+</html>

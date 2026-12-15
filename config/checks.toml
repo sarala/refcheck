@@ -1,0 +1,45 @@
+# Integrity check thresholds (SPEC section 5). Read by refcheck.checks.settings.
+# Bump `version` whenever a threshold changes; it is stored with each report.
+version = "2026-12-15"
+
+[enrichment]
+# OpenAlex list (filter) calls cost $0.0001 each against the daily key budget.
+openalex_list_cost_usd = 0.0001
+# A manuscript without a DOI is looked up by title; the match must be this close.
+manuscript_title_match = 0.95
+
+[c1]
+# Confidence multiplier when only OpenAlex's is_retracted marks the work (no notice found).
+openalex_only_factor = 0.7
+# Confidence multiplier when exactly one source reports the notice.
+single_source_factor = 0.9
+
+[c2]
+# Unresolved references that look like journal articles (title, venue and year) are `review`;
+# others (reports, web pages, books) are `info`.
+flag_ambiguous = true
+
+[c3]
+min_references = 10
+# Share of references with an author in common with the manuscript.
+review_share = 0.25
+high_share = 0.50
+# Confidence of a self-citation found by OpenAlex author id vs by name only.
+id_match_confidence = 0.9
+name_match_confidence = 0.6
+
+[c4]
+min_references = 10
+# Concentration on one journal, one non-manuscript author, or one connected author group.
+journal_share = 0.25
+journal_min_count = 5
+author_share = 0.25
+author_min_count = 5
+group_share = 0.40
+group_min_count = 8
+# A concentrated set is "off-topic" when fewer than this share of it shares the manuscript's field.
+min_topic_overlap = 0.2
+
+[c5]
+id_match_confidence = 0.8
+name_match_confidence = 0.3

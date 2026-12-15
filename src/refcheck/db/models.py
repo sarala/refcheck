@@ -1,12 +1,13 @@
 """Database tables (SPEC section 9)."""
 
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from enum import StrEnum
 from typing import Any
 
 from sqlalchemy import (
     JSON,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -97,3 +98,48 @@ class Reference(Base):
     method: Mapped[str] = mapped_column(String(20))
     candidates: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
     decision_path: Mapped[list[str]] = mapped_column(JSON)
+
+
+class Flag(Base):
+    """One integrity flag raised by a check (SPEC section 5)."""
+
+    __tablename__ = "flags"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    check_id: Mapped[str] = mapped_column(ForeignKey("checks.id"), index=True)
+    check_code: Mapped[str] = mapped_column(String(8))
+    code: Mapped[str] = mapped_column(String(50))
+    severity: Mapped[str] = mapped_column(String(10))
+    confidence: Mapped[float] = mapped_column(Float)
+    summary: Mapped[str] = mapped_column(Text)
+    reference_idx: Mapped[int | None] = mapped_column(Integer)
+    author_idx: Mapped[int | None] = mapped_column(Integer)
+    evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+
+
+class RetractionWatchRecord(Base):
+    """One row of the Retraction Watch dataset (retractions, concerns and corrections)."""
+
+    __tablename__ = "retraction_watch"
+
+    record_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    original_doi: Mapped[str | None] = mapped_column(String(255), index=True)
+    title: Mapped[str | None] = mapped_column(Text)
+    journal: Mapped[str | None] = mapped_column(Text)
+    authors: Mapped[list[str]] = mapped_column(JSON)
+    nature: Mapped[str] = mapped_column(String(40))
+    retraction_date: Mapped[date | None] = mapped_column(Date)
+    retraction_doi: Mapped[str | None] = mapped_column(String(255))
+    original_date: Mapped[date | None] = mapped_column(Date)
+    reasons: Mapped[list[str]] = mapped_column(JSON)
+
+
+class RetractionWatchAuthor(Base):
+    """Folded `forename surname` keys of Retraction Watch author names, for name lookups."""
+
+    __tablename__ = "retraction_watch_authors"
+
+    record_id: Mapped[str] = mapped_column(
+        ForeignKey("retraction_watch.record_id", ondelete="CASCADE"), primary_key=True
+    )
+    name_key: Mapped[str] = mapped_column(String(200), primary_key=True, index=True)
