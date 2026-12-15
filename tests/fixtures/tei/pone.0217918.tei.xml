@@ -1,0 +1,1359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Post retraction citations among manuscripts reporting a radiology-imaging diagnostic method</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2019-06-13">June 13, 2019</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author role="corresp">
+							<persName><forename type="first">Sorana</forename><forename type="middle">D</forename><surname>Bolboacă</surname></persName>
+							<email>redacted@example.org</email>
+							<idno type="ORCID">0000-0002-2342-4311</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation"><label>1</label> Department of Medical Informatics and Biostatistics , Iuliu Haţieganu University of Medicine and Pharmacy, Cluj-Napoca , Romania,</note>
+								<orgName type="department">Department of Medical Informatics and Biostatistics</orgName>
+								<orgName type="institution">Iuliu Haţieganu University of Medicine and Pharmacy, Cluj-Napoca</orgName>
+								<address>
+									<country key="RO">Romania</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff4">
+								<note type="raw_affiliation">KU Leuven , BELGIUM</note>
+								<orgName type="institution">KU Leuven</orgName>
+								<address>
+									<country key="BE">BELGIUM</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Diana-Victoria</forename><surname>Buhai</surname></persName>
+							<affiliation key="aff1">
+								<note type="raw_affiliation"><label>2</label> Faculty of Medicine , Iuliu Haţieganu University of Medicine and Pharmacy , Cluj- Napoca , Romania,</note>
+								<orgName type="department">Faculty of Medicine</orgName>
+								<orgName type="institution">Iuliu Haţieganu University of Medicine and Pharmacy</orgName>
+								<address>
+									<settlement>Cluj- Napoca</settlement>
+									<country key="RO">Romania</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Maria</forename><forename type="middle">Aluaş</forename><surname>3☯</surname></persName>
+							<affiliation key="aff2">
+								<note type="raw_affiliation"><label>3</label> Department of Abilities and Human Sciences , Iuliu Haţieganu University of Medicine and Pharmacy , Cluj-Napoca , Romania,</note>
+								<orgName type="department">Department of Abilities and Human Sciences</orgName>
+								<orgName type="institution">Iuliu Haţieganu University of Medicine and Pharmacy</orgName>
+								<address>
+									<settlement>Cluj-Napoca</settlement>
+									<country key="RO">Romania</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Adriana</forename><forename type="middle">E</forename><surname>Bulboacă</surname></persName>
+							<affiliation key="aff3">
+								<note type="raw_affiliation"><label>4</label> Department of Pathophysiology , Iuliu Haţieganu University of Medicine and Pharmacy , Cluj-Napoca , Romania</note>
+								<orgName type="department">Department of Pathophysiology</orgName>
+								<orgName type="institution">Iuliu Haţieganu University of Medicine and Pharmacy</orgName>
+								<address>
+									<settlement>Cluj-Napoca</settlement>
+									<country key="RO">Romania</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Post retraction citations among manuscripts reporting a radiology-imaging diagnostic method</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2019-06-13">June 13, 2019</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">F8AB4367290147C1BB7A44329C1583E3</idno>
+					<idno type="DOI">10.1371/journal.pone.0217918</idno>
+					<note type="submission">Received: February 3, 2019 Accepted: May 21, 2019</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-12-15T03:45+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.1</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=true, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>Our study aimed to evaluate the trends of post retraction citations of articles reporting a radiology-imaging diagnostic method and to find if a different pattern exists between manuscripts reporting an ultrasound method and those reporting other radiology diagnostic methods.</s><s>This study reviewed retractions stored in PubMed on the subject of radiologyimaging diagnosis to identify the motivation, time from publication to retraction, and citations before and after retraction.</s><s>The PubMed database was searched on June 2017 to retrieve the retracted articles, and the Scopus database was screened to identify the post-retraction citations.</s><s>The full text was screened to see the type of post-retraction citation (positive/negative) and whether the cited article appears or not as retracted.</s><s>One hundred and two retractions were identified, representing 3.5% of the retracted articles indexed by PubMed, out of which 54 were included in the analysis.</s><s>Half of the articles were retracted in the first 24 months after publication, and the number of post retraction citations was higher than the number of citations before retraction in 30 out of 54 cases (US methods: 9/20, other diagnostic methods 21/34, P-value = 0.2312).</s><s>The plagiarism was the most common reason for retraction (31%), followed by repetitive publication (26%), and errors in data/manuscript (24%).</s><s>In less than 2% of cases, the retracted articles appear as retracted in the text or reference list, while the negative citation is observed in 4.84% among manuscripts reporting an US diagnostic method and 0.32% among manuscripts reporting a diagnostic method other than US (P-value = 0.0004).</s><s>No significant differences were observed when post retraction weighted citation index (WCI, no. of citations weighted by citation window) was compared to WCI prior retraction (P-value = 0.5972).</s><s>In light of the reported results, we enumerated some recommendations that could potentially minimize the referral to retracted studies as valid.</s></p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p><s>Research is the primary source of knowledge in medicine and publication is the principal instrument for dissemination of research results.</s><s>Furthermore, scientific productivity in academia is traditionally assessed based on the number of publications.</s><s>Consequently, new scientific journals appear even if some of them are classified as 'predatory' (lacking integrity in the publishing process usually without an accurate peer review process, fake impact factor or editorial team, issues that could be difficult to detect) and the number of published scientific articles increases annually <ref type="bibr" target="#b0">[1]</ref><ref type="bibr" target="#b1">[2]</ref><ref type="bibr" target="#b2">[3]</ref>.</s><s>The retraction of an article is used to alert scientists to serious problems identified with a published article and follows the Committee on Publication Ethics retraction guideline <ref type="bibr" target="#b3">[4]</ref>.</s><s>According to this guideline <ref type="bibr" target="#b3">[4]</ref>, a retraction should be considered if clear evidence exists that ① the findings are unreliable because of misconduct (such as data fabrication, data falsification, etc.) or ② honest errors (such as experimental error, or miscalculations), ③ the findings have previously been published (redundant publication), ④ the text constitutes plagiarism or ⑤ the article reports unethical research.</s><s>The retraction notice should be linked to the retracted article and clearly labeled by including the title and the authors in the retraction heading, designating the retraction, and specifying a clear reason for retraction <ref type="bibr" target="#b3">[4,</ref><ref type="bibr" target="#b4">5]</ref>.</s></p><p><s>Honest error or mistakes, non-replicable findings, research misconduct, and redundant or duplicate publication are the main reasons for retraction <ref type="bibr" target="#b5">[6]</ref><ref type="bibr" target="#b6">[7]</ref><ref type="bibr" target="#b7">[8]</ref>.</s><s>The term "honest error/mistake" is frequently used, but it is not clear how journals or publishers establish if an error was honest or purposeful <ref type="bibr" target="#b8">[9]</ref>.</s><s>The reported reasons for retraction are slightly different among medical specialties but misconduct, plagiarism, duplicate publication, or authorship issues are most frequently reported (orthopedics <ref type="bibr" target="#b9">[10]</ref>, dentistry <ref type="bibr" target="#b10">[11,</ref><ref type="bibr" target="#b11">12]</ref>, neurosurgery <ref type="bibr" target="#b12">[13]</ref>, cancer research <ref type="bibr" target="#b13">[14]</ref>, emergency medicine <ref type="bibr" target="#b14">[15]</ref>, radiology <ref type="bibr" target="#b15">[16]</ref>, nursing and midwifery research <ref type="bibr" target="#b16">[17]</ref>).</s><s>Systematic manipulation of the peer review processes by ensuring that a specific article passes the peer review in return for a fee paid by the authors, or for boosting their own publications, and inappropriate authorship, including offering authorship of the article in return for a fee are lately reported <ref type="bibr" target="#b17">[18]</ref><ref type="bibr" target="#b18">[19]</ref><ref type="bibr" target="#b19">[20]</ref>.</s></p><p><s>The term "retraction" is redefined and new words are introduced to reflect the reason and/ or the person who retracted the paper(s) <ref type="bibr" target="#b20">[21]</ref>.</s><s>Retraction is used for misconduct, withdrawn for paper(s) retracted by author(s) due to new evidence, data, methodologies, results, etc. that abolish the stated claims, retired to identify outdated guidelines, canceled for retraction due to an editorial, production or publishing mistake, self-retraction for retractions signed by all coauthors, and removal to identify the papers with content presenting a risk to society, individuals, or to the environment.</s></p><p><s>Rosenkrantz conducted an analysis of the retracted articles published in radiology journals <ref type="bibr" target="#b15">[16]</ref> and identified the retraction as uncommon (1.1% of all PubMed "retracted publication").</s><s>The retraction notification was available in most of the cases (39/48) and the retracted articles received post-retraction citation (mean±standard deviation = 5.2±12.0,</s><s>median = 3, range from 0 to 70) <ref type="bibr" target="#b15">[16]</ref>.</s><s>Hong et al. reported an overall rate of duplicated publication in radiology journals of 1.92/1,000 citations (ranging from 0 to 10/1000) and a sensitivity of iThenticate equal with 61.9% for "possible duplicates" (defined as a matching of more than 30%) <ref type="bibr" target="#b21">[22]</ref>.</s><s>Plagiarism in manuscripts sent for publication to the American Journal of Roentgenology was reported in 12/110 articles scanned, most frequently identified in the Abstract, Materials and Methods, and Discussion sections <ref type="bibr" target="#b22">[23]</ref>.</s><s>Honorary authorship in radiologic research articles (overall, 26.0%) is reported by low academic rank researchers (OR = 2.89, 95%CI [1.66 to 5.06]), working in settings where the head of the department must be listed as an author (OR = 3.80 [2.13 to 6.79] <ref type="bibr" target="#b23">[24]</ref>.</s><s>The suggestion of adding an author / co-authors who performed non-authorship tasks determined the honorary authorship in most cases <ref type="bibr" target="#b24">[25]</ref>.</s><s>The honorary authorship is more frequently seen in Asia and Europe as compared to North America and in research environments where the head of the department is automatically listed as co-author <ref type="bibr" target="#b25">[26]</ref>.</s></p><p><s>Previous research was conducted on radiology journals, but articles reporting a radiologyimaging diagnostics method are published in any medical journals.</s><s>Retracted articles are not expected to be cited, or the citation must include both the original manuscript and the retraction notice, with clear notice of retraction at least in the reference list.</s><s>To the best of our knowledge, the trend of citation after retraction among articles reporting on radiology diagnostic methods has not been systematically evaluated.</s><s>For that reason, we aimed to identify and quantify the citation before and after retraction of articles reporting a radiological diagnostic.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Materials and methods</head><p><s>PubMed database, involving PubMed Clinical Queries was searched to identify retracted articles using the following keywords: (Diagnosis/Broad[filter]) AND ((diagnostic or diagnosis) and (imaging or radiology)) AND ((Retracted Publication[sb] OR Retraction of Publication [sb]) AND Humans[Mesh] AND English[lang]))).</s><s>No limit of years was imposed, and we only looked after publications in English that reported research on humans.</s><s>The PubMed Clinical Queries was searched on June 15, 2017.</s><s>The retrieved documents were first screened by reading the title and the abstract.</s><s>The abstract was read from PubMed and, whenever available, the journal web page was screened to retrieve the abstract.</s><s>Articles presenting a diagnostic-related technique such as radiography, radioscopy, ultrasonography (US, all types), computer tomography (CT), magnetic resonance imaging (MRI), positron emission tomography (PET), single photon emission computed tomography (SPECT), or scintigraphy were included in the analysis.</s><s>The following data were collected for each publication included in the analysis: year and month of publication, the reported diagnostic imaging method, the journal, no. of authors, the authors' affiliation country, month and year of retraction, the reason for retraction, number of citations until and after retraction.</s><s>The Journal Citation Reports was used to retrieve the domain and the rank of the journal whenever applicable.</s><s>The time expressed in months from publication to retraction and from investigation to retraction was calculated based on the collected data.</s><s>The citation pattern is influenced by many factors, the age of the paper and the citation time windows being the deciding factors <ref type="bibr" target="#b26">[27]</ref><ref type="bibr" target="#b27">[28]</ref><ref type="bibr" target="#b28">[29]</ref>.</s><s>The weighted citation index (WCI) was defined as the ratio between the number of citations and the citation time window (no. of months/12).</s><s>The WCI was calculated both prior to (WCI prior ) and post (WCI post ) retraction to analyze the dynamic of citations.</s></p><p><s>The title of each retracted manuscript was searched in the list of references using the Scopus database to identify the citations.</s><s>The search was conducted in September 8 th , 2017 and the number of citations prior to and post retraction (according to month and year) was recorded.</s><s>The link to the paper citing a retracted manuscript was also stored for further processing, gathering all post retraction citations on articles indexed by Scopus until September 8 th , 2017.</s><s>To analyze the type of post retraction citation (positive/negative) and to identify whether an explicit notice concerning the retraction status of the cited article (yes/no) exists in the body of the article or in the reference section, the full text of the papers citing a retracted manuscript were screened.</s><s>The full-text screening of papers citing a retracted manuscript was done from 9 th September to 22 nd December 2017, on all titles identified on September 8 th , 2017.</s></p><p><s>The collected data were used to characterize the retracted publication (such as type of the manuscript, journal rank from the Journal Citation Reports (JCR) for Web of Science (WoS) indexed journals, number of authors, time between publication and retraction, the reason for retraction, citation prior to and post retraction, etc.), summarizing the characteristics for the whole sample or for those articles that reported an ultrasound related diagnostic (US).</s><s>Frequencies as absolute (number) and relative (percentage) with an associated exact 95% confidence intervals <ref type="bibr" target="#b29">[30]</ref> were used to summarize the data.</s><s>Median and interquartile range were used to report the number of authors (of the retracted article itself and of the article that cited a retracted manuscript), number of months between publication and retraction, citations (prior to and post retraction), and WCIs (since data proved to be significantly different by the theoretical normal distribution: Kolmogorov-Smirnov test, p&lt;0.05).</s><s>Graphical representations were drawn with Microsoft Excel.</s><s>Mann Whitney test was used to compare the time from publication to retraction between articles that reported ultrasound diagnostic techniques compared to those reporting other radiology diagnostic methods.</s><s>The difference between WCI prior to and post retraction were tested using the Wilcoxon Pairs Test.</s><s>The association between the type of citation (positive/negative), higher WCI post as compared to WCI prior and reported diagnostic technique (a US method/other than US method, where US = ultrasound) was tested with Chi-square test.</s><s>The significance level was set at 0.05, thus all P-values less than 0.05 were considered statistically significant.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results</head><p><s>A total of 2,897 articles indexed as a publication type of "retracted of publication" or "retraction of publication" published until June 15, 2017, on human species and in the English language were identified under the Diagnosis Clinical Study Categories, PubMed Clinical Queries.</s><s>One hundred and two articles (3.5%) were retrieved for the searched keywords, and 54 were finally included in the analysis.</s><s>Forty-eight articles were excluded and the reasons for elimination are given in Fig <ref type="figure" target="#fig_0">1</ref>.</s></p><p><s>The earliest retracted manuscript was published in 1983 (retracted in 1986) and the latest in 2015 (retracted in 2017) (Fig <ref type="figure" target="#fig_1">2A</ref>, S1 File).</s><s>The highest number of retractions was observed in 2012 for the whole sample (10/54, 19%), as well as for those that reported US techniques (4/20, 20%).</s><s>In most cases, the retraction took place in the first 12 months after publication (Fig <ref type="figure" target="#fig_1">2B</ref>).</s><s>The time (in months) between publication and retraction is significantly higher for articles reporting an US diagnostic method (Mann-Whitney test: statistic = -2.95,</s><s>p = 0.0031).</s><s>The characteristics of the retracted manuscripts are presented in Table <ref type="table">1</ref>.</s></p><p><s>The number of authors varied from 1 to 12, without significant differences when US manuscripts are compared to the manuscripts reporting other radiological diagnostic methods (Mann-Whitney Z statistic = 0.60, p = 0.5485).</s><s>All retracted manuscripts had authors from one country.</s><s>The highest number of authors have the affiliation in Germany (12 authors), followed by USA and Romania (each with 11 authors), Italy, France, and Netherlands (each with 10 authors).</s><s>Most of the retracted articles had authors from the USA (7/54, 13%), followed by Japan and India (6/54, 11%), and China (4/54, 9%).</s></p><p><s>Considering the manuscripts reporting an US diagnostic method, the highest number of retracted articles are from Italy (3/20, 15%), and respectively India, Germany, and Croatia (each with 2 retracted articles, 10%).</s></p><p><s>Acta Radiologica and Croatian Medical Journal were the journals with two retracted manuscripts.</s><s>The journal with the smallest frequency of retraction was American Journal of Roentgenology (0.0038%, WoS domain as Radiology, Nuclear Medicine &amp; Medical Imaging).</s><s>In contrast, the journal with the highest frequency of retraction was Diagnostic Pathology (4%, WoS domain as Pathology).</s></p><p><s>Thirty-seven out of fifty-four investigated papers had at least one citation prior to retraction and the highest number of citations (473) is of a duplicate publication issued in another journal in the same year, but retracted almost 10 years after publication (Fig <ref type="figure" target="#fig_2">3</ref>).</s><s>The number of citations post retraction varied from none to 144 (the highest number was registered for a paper published in 1998 and retracted in 2002 due to the unmistakable similarity of one figure).</s><s>The number of citations post retraction was higher compared to the number of citations prior to retraction in 30/54 cases (US methods: 9/20, other diagnostic methods 21/34) but with no significant association with the reported diagnostic radiology method (Chi-square test: 1.43, P-value = 0.2312).</s><s>The WCI prior index varied from zero to 48.10 (a duplicate paper with 473 citations prior to retraction in 118 months) with no significant differences when the papers reporting US diagnostic methods were compared to those that reported other radiology diagnostic methods (US: 0.81 (0.16 to 3.52), other methods than US: 0.87 (0.00 to 2.30), Mann-Whitney Test: Pvalue = 0.5972).</s><s>The same pattern is observed on the WCI post without significant differences between papers reporting US diagnostic methods (0.53 (0.10 to 1.35)) as compared with the Table 1.</s><s>Characteristics of the retracted manuscripts.</s><s>Whole sample (n = 54) Ultrasound manuscripts (n = 20) Type-of-manuscript, no (%) case report 10 (19) 3 (15) case series 6 (11) 2 (10) research article 34 (63) 15 (75) review 4 (7) 0 (0) JCR journal rank, no (%) Q1 12 (22) 4 (20) Q2 8 (15) 4 (20) Q3 9 (17) 2 (10) Q4 9 (17) 3 (15) Non indexed in WoS 16 (30) 7 (35) No. of authors, median (Q1 to Q3) 6 (3 to 8) 6 (4 to 9) Months from publication to retraction Median (Q1 to Q3) 16 (9 to 37) 32 (15 to 82) Reason for retraction, no (%) duplicate/repetitive publication 14 (26) 5 (25) errors in data/manuscript 13 (24) 3 (15) plagiarism 17 (31) 7 (35) publisher error 4 (7) 1 (5) inappropriate peer-review 1 (2) 1 (5) no consent of the co-authors 2 (4) 0 (0) no motivation 3 (6) 3 (15) Numbers are absolute frequency with column percentages in parentheses.</s><s>JCR = Journal Citation Reports-Clarivate; WOS = Web of Science <ref type="url" target="https://doi.org/10.1371/journal.pone.0217918.t001">https://doi.org/10.1371/journal.pone.0217918.t001</ref></s><s>papers covering other diagnostic methods (0.50 (0.21 to 2.05); Mann-Whitney Test: Pvalue = 0.9857).</s><s>No significant differences were observed when WCI prior and WCI post were compared, neither for papers dealing with an US diagnostic method (Wilcoxon Pairs Test: Pvalue = 0.0778), nor for papers reporting on other diagnostic methods (Wilcoxon Pairs Test: P-value = 0.7375).</s><s>Table 2. Post retraction citations: Characteristics.</s><s>Whole sample (n = 559) Manuscripts reporting an ultrasound diagnostic method (n = 248) Affiliation in the articles that cited a retracted paper One country no.</s><s>(%) 502 (90) 221 (89) More than one country no.</s><s>(%) 57 (10) 27 (11) No. of authors, median (Q1 to Q3) 5 (3 to 8) 5 (3 to 8) Labelled as retracted manuscript (text/ references), no.</s><s>(%) 6 (1.07) 3 (1.21)</s><s>Negative citation, no.</s><s>(%) 13 (2.33) 12 (4.84)</s><s>WCI post 0.51 (0.14 to 1.70) 0.53 (0.10 to 1.35) The WCIpost (weighted citation index post retraction) and No. of authors are expressed as median and (Q1 to Q3), where Q1 is the first quartile and Q3 is the third quartile; All other variables are expressed as absolute frequency with column percentages in parentheses.</s><s><ref type="url" target="https://doi.org/10.1371/journal.pone.0217918.t002">https://doi.org/10.1371/journal.pone.0217918.t002</ref></s></p><p><s>The main characteristics of the papers citing a retracted article are shown in Table <ref type="table">2</ref> (raw data available in S1 File).</s></p><p><s>Most frequently, the WCI post is higher than the WCI prior with regard to retracted papers that reported other diagnostic methods than US (44% vs. 35%, P-value = 0.5184).</s></p><p><s>A retracted article is cited up to 21 years, with 58% of citations post retraction in the first four years after retraction, with similar pattern among papers that reported an US diagnostic method as compared to those that reported other radiology diagnostic methods (Fig <ref type="figure" target="#fig_3">4</ref>).</s></p><p><s>The retracted papers reporting an US diagnostic method received a significantly higher number of citations (35%) as compared to the retracted papers reporting diagnostic methods other than US methods (24%; Chi-square test: P-value = 0.0044).</s></p><p><s>The negative citation is more frequent among retracted manuscripts reporting an US diagnostic method (4.84%) as compared to manuscripts reporting other diagnostic methods (0.32%, P-value = 0.0004).</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p><s>Post retraction citations proved to be a current practice among articles reporting radiology diagnostic techniques, and in some cases with more post retraction citations compared to citations prior to the retraction.</s><s>Furthermore, in most cases, the notice of retraction did not appear either in the text or in the reference list, with a low percentage of negative citations.</s></p><p><s>The retraction of articles reporting results related to a radiology diagnostic method remains low (3.5%), but compared to the previously reported results, the values increased almost threefold (1.1% <ref type="bibr" target="#b14">[15]</ref>).</s><s>This result is to be expected, since the number of published articles increases, and it is similar with the pattern observed among other medical disciplines (neurosurgery <ref type="bibr" target="#b30">[31]</ref>, orthopedic research <ref type="bibr" target="#b31">[32]</ref>, cancer research <ref type="bibr" target="#b13">[14]</ref>, biomedical Open Access literature <ref type="bibr" target="#b32">[33]</ref>).</s></p><p><s>The original articles were the most frequent type of retracted manuscripts, followed by case reports (Table <ref type="table">1</ref>), reflecting the trend in radiology scientific publications.</s><s>The majority of evaluated articles were published in a journal with an impact factor (Table <ref type="table">1</ref>), i.e. journals with a rigorous editorial process.</s><s>However, the rigor of the editorial process could explain the high number of retracted articles.</s><s>Half of the retracted articles were retracted in one year, the period of time being double when only articles reporting an US technique were considered (Table <ref type="table">1</ref>).</s><s>The time interval between publication and retraction is shorter as compared to the median of 2 years reported by Rosenkrantz <ref type="bibr" target="#b15">[16]</ref>, and longer for the retracted papers that reported an US diagnostic method (Table <ref type="table">1</ref>).</s><s>Most of the articles (20) are retracted within the first 12 months (20 articles) after publication, with most of them being retracted in the first two years (Fig <ref type="figure" target="#fig_1">2B</ref>).</s></p><p><s>The top three retraction reasons (Table <ref type="table">1</ref>) in our study were similar to those already reported in the scientific literature.</s><s>Grieneisen and Zhang reported that the main reason for a retraction is the publishing misconduct, primarily plagiarism and author-initiated duplicate publication (47%), closely followed by research misconduct motivated by questionable data or interpretations, legitimate artifacts, or re-interpretation of conclusions in the light of new facts (42%) <ref type="bibr" target="#b6">[7]</ref>.</s><s>Different reasons for retraction are observed in a retracted paper that reports an US diagnostic method as compared to non-US retracted articles, with a smaller number of retractions for error in data/manuscript, publisher error, or the absence of co-authors consent (Table <ref type="table">1</ref>).</s></p><p><s>Based on this result, a different pattern explained by both researchers and/or editorial policies regarding different radiology diagnostic methods is expected and needs further investigation.</s></p><p><s>The majority of the authors of the retracted manuscripts were from Germany, closely followed by USA, Romania, France, Italy, and Netherlands.</s><s>The highest number of retracted articles reporting an US method occurs mainly in Italy, India, Germany, and Croatia, shaping a slightly different pattern.</s><s>These distributions could be a reflection of the main radiology research centers, of the constraints for publication in academia, or of the dynamic of diagnostic imaging fields.</s></p><p><s>The WoS domains of the investigated retracted articles are more than Radiology, which is probably because the results regarding the radiology-imaging diagnostic methods could be part of a therapeutic or prognostic study and the interdisciplinarity of research is frequently observed in biomedical studies.</s><s>The American Journal of Roentgenology has with the lowest retraction rate while, the Diagnostic Pathology has the highest retraction rate among the journals indexed in WoS.</s><s>This result could be explained by the thoroughness of pre-or post-publication processes of those journals.</s></p><p><s>Throughout the sample, the retracted articles received more citations post retraction compared to the number of citations prior to the retraction, with few exceptions (Fig <ref type="figure" target="#fig_2">3A</ref>).</s><s>Furthermore, the pattern of prior and post retractions among papers that reported an US method is slightly different (Fig <ref type="figure" target="#fig_2">3C</ref>).</s><s>Different patterns are observed also when the weighted citation index is analyzed, with smallest values in most of the cases for the retracted manuscript that reported an US method (Fig <ref type="figure" target="#fig_2">3D</ref>).</s><s>The post retraction citation appears mostly in papers with a single country affiliation of the authors, with a median of five authors, and is clearly noticed in the text of the manuscript or in the reference section only in a very small number of cases (6 cases, Table <ref type="table">2</ref>).</s><s>A negative citation of a retracted manuscript is observed in 13 cases, 12 of them belonging to a retracted article that reported an US method (Table <ref type="table">2</ref>).</s></p><p><s>The weighted citation index (WCI), considering a ponderation with the citation window, showed no significant pattern among articles reporting an US diagnostic method compared to other diagnostic methods, neither prior to nor post retraction (P-values&gt;0.5).</s><s>However, the WCI prior showed a slightly higher value for the manuscripts reporting other radiology diagnostic methods than US (median = 0.87) as compared to the manuscripts reporting an US diagnostic method (median = 0.81) and a slightly higher WCI prior /WCI post score <ref type="bibr">(1.7</ref> for the manuscript reporting other radiology diagnostic methods than US vs. 1.5 manuscript reporting an US diagnostic method).</s><s>A tendency to a significant WCI post retraction compared to WCI prior to the retraction is observed just for the papers dealing with an US diagnostic method (P-value = 0.08, the value of the WCI post third quartile decrease almost three times as compared to WCI prior ).</s><s>The absence of significant differences between WCI prior and WCI post showed that the post retraction citations continue to exist even if it is expected either to significantly decrease, to be negative or to clearly state that the article was retracted.</s></p><p><s>A retracted article received citations up to 21 years with more than 10 citations in the first six years after retraction (Fig <ref type="figure" target="#fig_3">4</ref>).</s><s>The high number of citations received in the same year as retraction could be explained by the absence of retraction prior to the acceptance of the citing manuscript.</s><s>The same explanation could also be appropriate for the citation received in the first two years after retraction as the time period from submission to retraction could be long and varies from one journal to another.</s></p><p><s>More retracted papers reporting an US diagnostic method received negative citations (4.84%, P-value&lt;0.05),</s><s>but the number remains very small.</s></p><p><s>The continued use of retracted articles as a reliable source of information has previously been reported and this behavior could be explained by the low visibility of the retraction notices <ref type="bibr" target="#b33">[34]</ref>.</s><s>Even when a manuscript appears as retracted, the retraction notice is not easily accessible and sometimes requires proficient search skills.</s><s>The researcher might need to read the retraction notice from the journal page.</s><s>Therefore, it is essential to make the retracted articles transparent, visible and clear to readers in order to avoid post retraction citations.</s><s>A standardized policy for reporting article retractions should be generally accepted as a valuable tool for a consistent and transparent informing method.</s><s>The standardized policy regarding the citation of a retracted article could avoid the large discrepancy that exists between journals concerning the announcement of retraction (some journals offer details about the reasons for retraction, whilst others provide only a retraction statement without any justification for retraction).</s><s>Furthermore, the research team should carefully check the references prior to publication using the bibliographic database resources, avoiding the second-hand citation (citation of an article cited by another article).</s><s>In this way, the previous articles cited in more recent articles are checked to establish if they are still accurate, not retracted and if the provided information is still valid.</s><s>Misconduct, error, or unethical research are serious sources of errors in a retracted article and could interfere with the validity of findings, especially when such articles are used to substantiate a new study or in systematic reviews and meta-analyses.</s><s>How retractions are handled by journals and how to improve the rules of conduct regarding article retractions still remains an ethical problem, which could exert a positive or negative influence on the researchers and their results.</s><s>Elia at al. showed that guidelines for retracting articles are incompletely followed, and the retraction process needs to be clarified (only 6% of the retracted article were found to be adequately retracted) <ref type="bibr" target="#b34">[35]</ref>.</s></p><p><s>To add a retracted article on the reference list can lead to a potential chain reaction of repeating the same error as in the retracted article.</s><s>Therefore, the responsibility for citing a retracted article belongs first to the authors, but the identification of the reason for retraction could be problematic and, in most cases, time-consuming.</s><s>Although the authors are responsible for the validity of information in their scientific manuscripts, biomedical librarians are in an unique position to notify the retracted papers <ref type="bibr" target="#b35">[36]</ref>.</s><s>Several studies showed that articles having a high number of citations prior retraction are more likely to receive additional citations post retraction <ref type="bibr" target="#b36">[37,</ref><ref type="bibr" target="#b37">38]</ref> and this can be explained by a second-hand citation behavior (citing an article previously cited by another article) in the absence of reading the primary source of the cited manuscript.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Ethical considerations and call for solutions</head><p><s>In academia, retracting a published paper is perceived as a sanction for the author(s).</s><s>However, in most cases, the retraction per se does not produce any consequence.</s><s>Due to the many and different reasons for retractions, the ethical ramifications are complex.</s><s>Institutional administrative measures should be undertaken in case of misconduct or fraud (intentionally), and the sanction could be a restitution of funds, removal from the project, additional training, probation, suspension, salary reduction, or initiation of steps leading to possible university rank reduction or ending employment <ref type="bibr" target="#b38">[39]</ref>.</s><s>The reputation of authors and the cause of the retraction (fraud vs. mistake, honest error) "shape the magnitude of the penalty", and the wellknown scientists are "more harshly penalized" than others, while known or less known authors are treated in the same way when the retraction reason is "honest mistake(s)" <ref type="bibr" target="#b39">[40]</ref>.</s><s>Education and training of researchers in the spirit of integrity and honesty should be applied in case of honest error(s) and is mandatory to assure accuracy in science.</s><s>Institutions should be open to these issues, to improve educational programs for all researchers and mentors and to develop fair and appropriate procedures for handling such trends and facts.</s><s>Institutions should have an important role in avoiding and correcting the deviations from research integrity; however, in most cases, the institutions remain uninvolved, without any involvement in the retraction process <ref type="bibr" target="#b40">[41,</ref><ref type="bibr" target="#b41">42]</ref>.</s><s>The absence of implication of the host institution in the retraction process could be explained by the lack of experience of ad hoc committees members (which generates confusion in understandings and interpretations), discrepancy between procedures and consequences of their implementation, and by "the process of sense hiding" of integrity issues that determines researchers "to stick to current practices" <ref type="bibr" target="#b42">[43]</ref>.</s></p><p><s>Post retraction citation is a matter of ignorance or lack of research integrity.</s><s>Citing an article solely on the basis that it has been previously cited is unethical because research integrity mandates referring to those manuscripts read in full text by the authors.</s><s>Citation of a retracted article as a negative citation is ethical and is encouraged.</s><s>PubMed introduced the possibility to search for retracted articles but unfortunately did not cover all fields of research and is limited to the indexed journals.</s><s>The Retraction Watch Database (<ref type="url" target="http://retractiondatabase.org/">http://  retractiondatabase.org/</ref>,</s><s>Version: 1.0.5.5, accessed January 8, 2019) is a valid solution for checking whether an article is retracted or not, providing the reason for retraction along with the information related to the retracted manuscript and retraction note.</s><s>To keep the database up-to-date, a worldwide effort is needed, and in this regard, an identified retracted manuscript could be submitted to the retraction watch by following the instructions in the user guide.</s><s>With the scientific community's effort and proper scientific integrity training sessions, the post retraction citations should display both the original retracted article as well as the retraction notice, with clear notification in the reference list that the article was retracted.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Study limitations</head><p><s>The search for the retracted articles was conducted with PubMed Clinical Queries that offer the possibility to search for the retracted articles in a standardized way.</s><s>Searching using only one database is one of the primary limitations and, thus some of the retracted articles reporting a radiology diagnostic method may have been neglected.</s><s>The use of other databases such as Web of Science, Science Direct, EM-BASE, EBSCO, JSTOR, etc. may produce a more comprehensive view related to the retraction of radiology diagnostic method papers.</s></p><p><s>The number of articles included in our analysis remained low compared to other similar studies of retracted publications on biomedical sciences, and thus, the conclusions drawn from the results are limited.</s></p><p><s>The evaluation of articles published in English is another important limitation of our study.</s><s>A more exhaustive search that also includes articles published in Chinese (Chinese Social Sciences Citation Index database), Spanish (SCIELO database), or Russian (Russian Science Citation Index database) may produce different and more comprehensive results.</s></p><p><s>In addition, the main reason for retraction was collected, but an article could be retracted for more than one reason.</s><s>The evaluation of all reasons for retraction may provide a more realistic view.</s><s>Furthermore, the evaluation of the citation excluded 22% of the identified manuscript due to the unavailability of the full text.</s><s>The evaluation of all papers citing a retracted manuscript may lead to a more accurate picture regarding positive/negative citation of the retracted manuscript involving radiology diagnostic techniques.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Conclusions</head><p><s>Our study provides the first insights regarding the post retraction citations in radiology-imaging diagnostic methods scientific literature available in PubMed.</s><s>The retractions are mainly due to plagiarism, repetitive publication and error in data.</s><s>The post retraction citations are twice as frequent for the whole sample of analyzed manuscripts but are halved for those manuscripts that report an ultrasound diagnostic method.</s><s>Concerning the citation window (WCI), there was no significant difference between the number of citations before (WCI prior ) and after (WCI post ) retraction.</s><s>In less than 2% of cases, the retracted manuscript appears as retracted in the reference list or in the text of the manuscript and in less than 5% the citation of a retracted manuscript is negative.</s></p><p><s>Obligatory training of the medical researchers with regards to academic integrity is now required within academic programs, and the involvement of institutions in this process is mandatory.</s><s>The editors of medical journals must also educate the authors not to refer a retracted article in their papers or when they choose to do so, to clearly indicate the retraction status of the paper and to cite both the original paper and the retracted notice.</s></p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Fig 1 .</head><label>1</label><figDesc><div><p><s>Fig 1. Flowchart of screened manuscripts and reason for exclusion.</s><s>The search included only studies with an available abstract on PubMed or on the web page of the journal.</s><s>� The retracted articles indexed by WoS were published in journals classified into the following domains: Radiology, Nuclear Medicine &amp; Medical Imaging (11 articles), Peripheral Vascular Disease, Clinical Neurology, Cardiac &amp; Cardivascular Systems (each with 4 articles), Medicine, General &amp; Internal (3 articles), and Urology &amp; Nephrology (2 articles).</s><s>All other WoS domains had one retraction (Anesthesiology, Dentistry, Oral Surgery &amp; Medicine, Emergency Medicine, Endocrinology &amp; Metabolism, Mathematical &amp; Computational Biology, Ophthalmology, Orthopedics, Pathology, Pediatrics, Surgery).</s><s>https://doi.org/10.1371/journal.pone.0217918.g001</s></p></div></figDesc><graphic coords="5,177.85,78.01,398.15,409.66" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Fig 2 .</head><label>2</label><figDesc><div><p><s>Fig 2. Retractions trends.</s><s>a) Year of publication and year of retraction; b) The number of years from publication to retraction.</s><s>Zero in graph b) means that the article was retracted in the first 12 months after publication.</s><s>https://doi.org/10.1371/journal.pone.0217918.g002</s></p></div></figDesc><graphic coords="6,108.23,78.01,467.72,139.92" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Fig 3 .</head><label>3</label><figDesc><div><p><s>Fig 3. Retracted articles that reported a diagnostic method.</s><s>Other diagnostic methods than US: a) Absolute number of citations, b) Number of citations weighted by citation window.</s><s>US diagnostic method: c) Absolute number of citations, d) Number of citations weighted by citation window.</s><s>https://doi.org/10.1371/journal.pone.0217918.g003</s></p></div></figDesc><graphic coords="7,108.00,78.01,468.00,285.34" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Fig 4 .</head><label>4</label><figDesc><div><p><s>Fig 4. Flow of post retraction citations according to the number of years of the retracted paper.</s><s>Zero corresponds to the number of citations in the same year when the paper was retracted.</s><s>https://doi.org/10.1371/journal.pone.0217918.g004</s></p></div></figDesc><graphic coords="8,200.01,78.01,288.00,172.80" type="bitmap" /></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p><s>PLOS ONE | https://doi.org/10.1371/journal.pone.0217918</s><s>June 13, 2019</s></p></note>
+		</body>
+		<back>
+
+
+			<div type="funding">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>The authors received no specific funding for this work.</s></p></div>
+			</div>
+
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>All relevant data are in the paper and its Supporting Information files.</s></p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>The authors have declared that no competing interests exist.</s></p></div>
+			</div>
+
+
+			<div type="contribution">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Author Contributions</head><p><s>Conceptualization: Sorana D. Bolboacă, Adriana E. Bulboacă.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data curation: Sorana D. Bolboacă.</head><p><s>Formal analysis: Sorana D. Bolboacă.</s><s>Investigation: Diana-Victoria Buhai, Maria Aluaş.</s><s>Methodology: Sorana D. Bolboacă.</s><s>Project administration: Adriana E. Bulboacă.</s><s>Resources: Maria Aluaş.</s><s>Supervision: Maria Aluaş.</s><s>Validation: Sorana D. Bolboacă.</s><s>Visualization: Diana-Victoria Buhai.</s><s>Writing -original draft: Sorana D. Bolboacă, Maria Aluaş, Adriana E. Bulboacă.</s><s>Writing -review &amp; editing: Sorana D. Bolboacă, Diana-Victoria Buhai, Maria Aluaş, Adriana E. Bulboacă.</s></p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Supporting information</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>S1 File. Raw data of articles included in the analysis and characteristics of the post retraction citations.</head><p><s>(XLSX)</s></p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Review and Analysis of Publication Trends over Three Decades in Three High Impact Medicine Journals</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Ivanov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">A</forename><surname>Kaczkowska</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">A</forename><surname>Khan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Ho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Tavakol</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Prasad</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0170056</idno>
+		<idno type="PMID">28107475</idno>
+		<ptr target="https://doi.org/10.1371/journal.pone.0170056" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">170056</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ivanov A, Kaczkowska BA, Khan SA, Ho J, Tavakol M, Prasad A, et al. Review and Analysis of Publica- tion Trends over Three Decades in Three High Impact Medicine Journals. PLoS One. 2017; 12(1): e0170056. https://doi.org/10.1371/journal.pone.0170056 PMID: 28107475</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">The false academy: predatory publishing in science and bioethics</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Eriksson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Helgesson</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11019-016-9740-3</idno>
+		<idno type="PMID">27718131</idno>
+		<ptr target="https://doi.org/10.1007/s11019-016-9740-3" />
+	</analytic>
+	<monogr>
+		<title level="j">Med Health Care Philos</title>
+		<imprint>
+			<biblScope unit="volume">20</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="163" to="170" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Eriksson S, Helgesson G. The false academy: predatory publishing in science and bioethics. Med Health Care Philos. 2017; 20(2):163-170. https://doi.org/10.1007/s11019-016-9740-3 PMID: 27718131</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">Scholarly publishing threatened?</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Andersson</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Bo ¨rjesson</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Jl</surname></persName>
+		</author>
+		<idno type="DOI">10.1080/03009734.2016.1238426</idno>
+		<idno type="PMID">27754727</idno>
+		<ptr target="https://doi.org/10.1080/03009734.2016.1238426" />
+	</analytic>
+	<monogr>
+		<title level="j">Ups J Med Sci</title>
+		<imprint>
+			<biblScope unit="volume">121</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="205" to="206" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Andersson A, Bo ¨rjesson JL. Scholarly publishing threatened? Ups J Med Sci. 2016; 121(4):205-206. https://doi.org/10.1080/03009734.2016.1238426 PMID: 27754727</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wager</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Barbour</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Yentis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Kleinert</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Council</surname></persName>
+		</author>
+		<idno type="DOI">10.3325/cmj.2009.50.532</idno>
+		<ptr target="https://doi.org/10.3325/cmj.2009.50.532" />
+		<imprint>
+			<date type="published" when="2018-01-25">January 25, 2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wager E, Barbour V, Yentis S, Kleinert S, on behalf of COPE Council. Retraction Guidelines. Available from: https://publicationethics.org/files/retraction%20guidelines_0.pdf (accessed January 25, 2018). https://doi.org/10.3325/cmj.2009.50.532</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Correcting the literature: Improvement trends seen in contents of retraction notices</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Deculllier</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Maisonneuve</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/s13104-018-3576-2</idno>
+		<idno type="PMID">30016985</idno>
+		<ptr target="https://doi.org/10.1186/s13104-018-3576-2" />
+	</analytic>
+	<monogr>
+		<title level="j">BMC Res Notes</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">490</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Deculllier E, Maisonneuve H. Correcting the literature: Improvement trends seen in contents of retrac- tion notices. BMC Res Notes. 2018; 11(1):490. https://doi.org/10.1186/s13104-018-3576-2 PMID: 30016985</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Why and how do journals retract articles? An analysis of Medline retractions 1988-2008</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wager</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Williams</surname></persName>
+		</author>
+		<idno type="DOI">10.1136/jme.2010.040964</idno>
+		<idno type="PMID">21486985</idno>
+		<ptr target="https://doi.org/10.1136/jme.2010.040964" />
+	</analytic>
+	<monogr>
+		<title level="j">J Med Ethics</title>
+		<imprint>
+			<biblScope unit="volume">37</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="567" to="570" />
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wager E, Williams P. Why and how do journals retract articles? An analysis of Medline retractions 1988-2008. J Med Ethics. 2011; 37(9):567-570. https://doi.org/10.1136/jme.2010.040964 PMID: 21486985</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">A comprehensive survey of retracted articles from the scholarly literature</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">L</forename><surname>Grieneisen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0044118</idno>
+		<idno type="PMID">23115617</idno>
+		<ptr target="https://doi.org/10.1371/journal.pone.0044118" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Grieneisen ML, Zhang M. A comprehensive survey of retracted articles from the scholarly literature. PLoS One 2012; 7:e44118. Available from: https://doi.org/10.1371/journal.pone.0044118 PMID: 23115617</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Misconduct accounts for the majority of retracted scientific publications</title>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">C</forename><surname>Fang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">G</forename><surname>Steen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Casadevall</surname></persName>
+		</author>
+		<idno type="DOI">10.1073/pnas.1212247109</idno>
+		<idno type="PMID">23027971</idno>
+		<ptr target="https://doi.org/10.1073/pnas.1212247109" />
+	</analytic>
+	<monogr>
+		<title level="j">Proc Natl Acad Sci</title>
+		<imprint>
+			<biblScope unit="volume">109</biblScope>
+			<biblScope unit="page" from="17028" to="17033" />
+			<date type="published" when="2012">2012</date>
+			<pubPlace>USA</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fang FC, Steen RG, Casadevall A. Misconduct accounts for the majority of retracted scientific publica- tions. Proc Natl Acad Sci USA 2012; 109:17028-17033. https://doi.org/10.1073/pnas.1212247109 PMID: 23027971</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Notices and Policies for Retractions, Expressions of Concern</title>
+		<author>
+			<persName><forename type="first">Teixeira</forename><surname>Da Silva</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dobra</forename></persName>
+		</author>
+		<idno type="DOI">10.1007/s11948-016-9769-y</idno>
+		<idno type="PMID">27192992</idno>
+		<ptr target="https://doi.org/10.1007/s11948-016-9769-y" />
+	</analytic>
+	<monogr>
+		<title level="j">Errata and Corrigenda: Their Importance, Content, and Context.Sci Eng Ethics</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="521" to="554" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Teixeira da Silva JA, Dobra ´nszki J. Notices and Policies for Retractions, Expressions of Concern, Errata and Corrigenda: Their Importance, Content, and Context.Sci Eng Ethics. 2017; 23(2):521-554. https:// doi.org/10.1007/s11948-016-9769-y PMID: 27192992</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Retractions in orthopaedic research: A systematic review</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Macdonald</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">P</forename><surname>Baisi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Evaniew</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Bhandari</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Ghert</surname></persName>
+		</author>
+		<idno type="DOI">10.1302/2046-3758.56.BJR-2016-0047</idno>
+		<idno type="PMID">27354716</idno>
+		<ptr target="https://doi.org/10.1302/2046-3758.56" />
+	</analytic>
+	<monogr>
+		<title level="j">Bone Joint Res</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="263" to="268" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Yan J, MacDonald A, Baisi LP, Evaniew N, Bhandari M, Ghert M.Retractions in orthopaedic research: A systematic review.Bone Joint Res. 2016; 5(6):263-268. https://doi.org/10.1302/2046-3758.56.BJR- 2016-0047 PMID: 27354716</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">An analysis of retractions of dental publications</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">M</forename><surname>Faggion</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Jr</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">S</forename><surname>Ware</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Bakas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Wasiak</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.jdent.2018.09.002</idno>
+		<idno type="PMID">30205129</idno>
+		<ptr target="https://doi.org/10.1016/j.jdent.2018.09.002" />
+	</analytic>
+	<monogr>
+		<title level="j">J Dent</title>
+		<imprint>
+			<biblScope unit="volume">79</biblScope>
+			<biblScope unit="page" from="19" to="23" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Faggion CM Jr, Ware RS, Bakas N, Wasiak J. An analysis of retractions of dental publications. J Dent. 2018; 79:19-23. https://doi.org/10.1016/j.jdent.2018.09.002 PMID: 30205129</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">A survey of retracted articles in dentistry</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">E</forename><surname>Nogueira</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Gonc ¸alves As</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">R</forename><surname>Leles</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">C</forename><surname>Batista</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">R</forename><surname>Costa</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/s13104-017-2576-y</idno>
+		<idno type="PMID">28683764</idno>
+		<ptr target="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5500970/https://doi.org/10.1186/s13104-017-2576-y" />
+	</analytic>
+	<monogr>
+		<title level="j">BMC Res Notes</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">253</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Nogueira TE, Gonc ¸alves AS, Leles CR, Batista AC, Costa LR. A survey of retracted articles in dentistry. BMC Res Notes. 2017; 10(1):253. Available from: https://www.ncbi.nlm.nih.gov/pmc/articles/ PMC5500970/ https://doi.org/10.1186/s13104-017-2576-y PMID: 28683764</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Retraction of Neurosurgical Publications: A Systematic Review</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Ku</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">M</forename><surname>Alotaibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">T</forename><surname>Rutka</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.wneu.2017.04.014</idno>
+		<idno type="PMID">28412480</idno>
+		<ptr target="https://doi.org/10.1016/j.wneu.2017.04.014" />
+	</analytic>
+	<monogr>
+		<title level="j">World Neurosurg</title>
+		<imprint>
+			<biblScope unit="volume">103</biblScope>
+			<biblScope unit="page" from="809" to="814" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wang J, Ku JC, Alotaibi NM, Rutka JT.Retraction of Neurosurgical Publications: A Systematic Review. World Neurosurg. 2017; 103:809-814.e1. https://doi.org/10.1016/j.wneu.2017.04.014 PMID: 28412480</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Retractions in cancer research: a systematic survey</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Bozzo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Bali</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Evaniew</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Ghert</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/s41073-017-0031-1</idno>
+		<idno type="PMID">29451549</idno>
+		<ptr target="https://researchintegrityjournal.biomedcentral.com/articles/10.1186/s" />
+	</analytic>
+	<monogr>
+		<title level="j">Res Integr Peer Rev</title>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Bozzo A, Bali K, Evaniew N, Ghert M. Retractions in cancer research: a systematic survey. Res Integr Peer Rev. 2017; 2:5. Available from: https://researchintegrityjournal.biomedcentral.com/articles/10. 1186/s41073-017-0031-1 PMID: 29451549</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">A systematic review of retracted publications in emergency medicine</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Chauvin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">De</forename><surname>Villelongue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Pateron</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Yordanov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename></persName>
+		</author>
+		<idno type="DOI">10.1097/MEJ.0000000000000491</idno>
+		<idno type="PMID">28825929</idno>
+		<ptr target="https://doi.org/10.1097/MEJ.0000000000000491" />
+	</analytic>
+	<monogr>
+		<title level="j">Eur J Emerg Med</title>
+		<imprint>
+			<biblScope unit="volume">26</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="19" to="23" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Chauvin A, De Villelongue C, Pateron D, Yordanov Y. A systematic review of retracted publications in emergency medicine. Eur J Emerg Med. 2019; 26(1):19-23. https://doi.org/10.1097/MEJ. 0000000000000491 PMID: 28825929</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Retracted Publications Within Radiology Journals</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">B</forename><surname>Rosenkrantz</surname></persName>
+		</author>
+		<idno type="DOI">10.2214/AJR.15.15163</idno>
+		<idno type="PMID">26797347</idno>
+		<ptr target="https://doi.org/10.2214/AJR.15.15163" />
+	</analytic>
+	<monogr>
+		<title level="j">AJR Am J Roentgenol</title>
+		<imprint>
+			<biblScope unit="volume">206</biblScope>
+			<biblScope unit="page" from="231" to="235" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rosenkrantz AB. Retracted Publications Within Radiology Journals. AJR Am J Roentgenol. 2016; 206:231-235. https://doi.org/10.2214/AJR.15.15163 PMID: 26797347</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Retraction of publications in nursing and midwifery research: A systematic review</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Al-Ghareeb</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Hillel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Mckenna</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Cleary</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Visentin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Bressington</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Gray</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.ijnurstu.2018.01.013</idno>
+		<idno type="PMID">29425913</idno>
+		<ptr target="https://doi.org/10.1016/j.ijnurstu.2018.01.013" />
+	</analytic>
+	<monogr>
+		<title level="j">Int J Nurs Stud</title>
+		<imprint>
+			<biblScope unit="volume">81</biblScope>
+			<biblScope unit="page" from="8" to="13" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Al-Ghareeb A, Hillel S, McKenna L, Cleary M, Visentin D, Jones M, Bressington D, Gray R. Retraction of publications in nursing and midwifery research: A systematic review. Int J Nurs Stud. 2018; 81:8-13. https://doi.org/10.1016/j.ijnurstu.2018.01.013 PMID: 29425913</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Fake Peer Review and Inappropriate Authorship Are Real Evils</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Rivera</surname></persName>
+		</author>
+		<idno type="DOI">10.3346/jkms.2019.34.e6</idno>
+		<idno type="PMID">30636943</idno>
+		<ptr target="https://doi.org/10.3346/jkms.2019.34.e6" />
+	</analytic>
+	<monogr>
+		<title level="j">J Korean Med Sci</title>
+		<imprint>
+			<biblScope unit="volume">34</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page">6</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rivera H. Fake Peer Review and Inappropriate Authorship Are Real Evils. J Korean Med Sci. 2018; 34 (2):e6. https://doi.org/10.3346/jkms.2019.34.e6 PMID: 30636943</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">Peer-Review Fraud-Hacking the Scientific Publication Process</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">J</forename><surname>Haug</surname></persName>
+		</author>
+		<idno type="DOI">10.1056/NEJMp1512330</idno>
+		<idno type="PMID">26488392</idno>
+		<ptr target="https://doi.org/10.1056/NEJMp1512330" />
+	</analytic>
+	<monogr>
+		<title level="j">N Engl J Med</title>
+		<imprint>
+			<biblScope unit="volume">373</biblScope>
+			<biblScope unit="issue">25</biblScope>
+			<biblScope unit="page" from="2393" to="2395" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Haug CJ. Peer-Review Fraud-Hacking the Scientific Publication Process. N Engl J Med. 2015; 373 (25):2393-2395. https://doi.org/10.1056/NEJMp1512330 PMID: 26488392</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">New COPE guidelines on publication process manipulation: why they matter</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Patel</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/s41073-018-0059-x</idno>
+		<idno type="PMID">30505466</idno>
+		<ptr target="https://researchintegrityjournal.biomedcentral.com/articles/10.1186/s" />
+	</analytic>
+	<monogr>
+		<title level="j">Res Integr Peer Rev</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">13</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Patel J. New COPE guidelines on publication process manipulation: why they matter. Res Integr Peer Rev. 2018; 3:13. Available from: https://researchintegrityjournal.biomedcentral.com/articles/10.1186/ s41073-018-0059-x PMID: 30505466</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">How to avoid the stigma of a retracted paper? Don&apos;t call it a retraction</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Enserink</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.aan6937</idno>
+		<ptr target="http://www.sciencemag.org/news/2017/06/how-avoid-stigma-retracted-paper-dont-call-it-retraction" />
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Enserink M. How to avoid the stigma of a retracted paper? Don&apos;t call it a retraction. Science 2017. https://doi.org/10.1126/science.aan6937 Available from: http://www.sciencemag.org/news/2017/06/ how-avoid-stigma-retracted-paper-dont-call-it-retraction</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Duplicate Publication in Radiology Journals</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">J</forename><surname>Hong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">D</forename><surname>Mcinnes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">M</forename><surname>Hibbert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Dang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><forename type="middle">M</forename><surname>Mir</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Davis</surname></persName>
+		</author>
+		<idno type="DOI">10.2214/AJR.14.13461</idno>
+		<idno type="PMID">25905964</idno>
+		<ptr target="https://doi.org/10.2214/AJR.14.13461" />
+	</analytic>
+	<monogr>
+		<title level="j">AJR Am J Roentgenol</title>
+		<imprint>
+			<biblScope unit="volume">204</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="573" to="W578" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hong CJ, McInnes MD, Hibbert RM, Dang W, Mir ZM, Li D, Davis A. Duplicate Publication in Radiology Journals. AJR Am J Roentgenol. 2015; 204(5):W573-W578. https://doi.org/10.2214/AJR.14.13461 PMID: 25905964</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">JOURNAL CLUB: Plagiarism in Manuscripts Submitted to the AJR: Development of an Optimal Screening Algorithm and Management Pathways</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">B</forename><surname>Taylor</surname></persName>
+		</author>
+		<idno type="DOI">10.2214/AJR.16.17208</idno>
+		<idno type="PMID">28125269</idno>
+		<ptr target="https://doi.org/10.2214/AJR.16.17208" />
+	</analytic>
+	<monogr>
+		<title level="j">AJR Am J Roentgenol</title>
+		<imprint>
+			<biblScope unit="volume">208</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="712" to="720" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Taylor DB. JOURNAL CLUB: Plagiarism in Manuscripts Submitted to the AJR: Development of an Opti- mal Screening Algorithm and Management Pathways. AJR Am J Roentgenol. 2017; 208(4):712-720. https://doi.org/10.2214/AJR.16.17208 PMID: 28125269</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">L</forename><surname>Eisenberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Ngo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">M</forename><surname>Boiselle</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">A</forename><surname>Bankier</surname></persName>
+		</author>
+		<idno type="DOI">10.1148/radiol.11101500</idno>
+		<idno type="PMID">21386051</idno>
+		<ptr target="https://doi.org/10.1148/radiol.11101500" />
+	</analytic>
+	<monogr>
+		<title level="m">Honorary authorship in radiologic research articles: assessment of frequency and associated factors</title>
+		<imprint>
+			<date type="published" when="2011">2011</date>
+			<biblScope unit="volume">259</biblScope>
+			<biblScope unit="page" from="479" to="486" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Eisenberg RL, Ngo L, Boiselle PM, Bankier AA. Honorary authorship in radiologic research articles: assessment of frequency and associated factors. Radiology 2011; 259(2):479-486. https://doi.org/10. 1148/radiol.11101500 PMID: 21386051</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">H orary Authorship in Radiologic Research Articles: Assessment of Pattern and Longitudinal Evolution</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">L</forename><surname>Eisenberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">H</forename><surname>Ngo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">H</forename><surname>Heidinger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">A</forename><surname>Bankier</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.acra.2018.02.023</idno>
+		<idno type="PMID">29555566</idno>
+		<ptr target="https://doi.org/10.1016/j.acra.2018.02.023" />
+	</analytic>
+	<monogr>
+		<title level="j">Acad Radiol</title>
+		<imprint>
+			<biblScope unit="volume">25</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="1451" to="1456" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Eisenberg RL, Ngo LH, Heidinger BH, Bankier AA. H orary Authorship in Radiologic Research Articles: Assessment of Pattern and Longitudinal Evolution. Acad Radiol. 2018; 25(11):1451-1456. https://doi. org/10.1016/j.acra.2018.02.023 PMID: 29555566</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Honorary authorship in radiologic research articles: do geographic factors influence the frequency?</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">L</forename><surname>Eisenberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">H</forename><surname>Ngo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">A</forename><surname>Bankier</surname></persName>
+		</author>
+		<idno type="DOI">10.1148/radiol.13131710</idno>
+		<idno type="PMID">24475845</idno>
+		<ptr target="https://doi.org/10.1148/radiol" />
+	</analytic>
+	<monogr>
+		<title level="j">Radiology</title>
+		<imprint>
+			<biblScope unit="volume">271</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="472" to="478" />
+			<date type="published" when="2014">2014. 13131710</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Eisenberg RL, Ngo LH, Bankier AA. Honorary authorship in radiologic research articles: do geographic factors influence the frequency? Radiology 2014; 271(2):472-478. https://doi.org/10.1148/radiol. 13131710 PMID: 24475845</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">The Effects of Aging on Researchers&apos; Publication and Citation Patterns</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Gingras</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Larivière</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Macaluso</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J-P</forename><surname>Robitaille</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0004048</idno>
+		<idno type="PMID">19112502</idno>
+		<ptr target="https://doi.org/10.1371/journal.pone.0004048" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">12</biblScope>
+			<biblScope unit="page">4048</biblScope>
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Gingras Y, Larivière V, Macaluso B, Robitaille J-P. The Effects of Aging on Researchers&apos; Publication and Citation Patterns. PLoS One. 2008; 3(12):e4048. https://doi.org/10.1371/journal.pone.0004048 PMID: 19112502</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Factors affecting number of citations: a comprehensivereview of the literature</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Tahamtan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">S</forename><surname>Afshar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Ahamdzadeh</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-016-1889-2</idno>
+		<ptr target="https://doi.org/10.1007/s11192-016-1889-2" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">107</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1195" to="1225" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Tahamtan I, Afshar AS, Ahamdzadeh K. Factors affecting number of citations: a comprehensivereview of the literature. Scientometrics 2016; 107(3):1195-1225. https://doi.org/10.1007/s11192-016-1889-2</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">The correlation between paper length and citations: a meta-analysis</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Gong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Ke</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11192-019-03015-0</idno>
+		<ptr target="https://doi.org/10.1007/s11192-019-03015-0" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">118</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="763" to="786" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Xie J, Gong K, Cheng Y, Ke Q. The correlation between paper length and citations: a meta-analysis. Scientometrics 2019; 118(3):763-786. https://doi.org/10.1007/s11192-019-03015-0</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Exact Probabilities and Confidence Limits for Binomial Samples: Applied to the Difference between Two Proportions</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Ja ¨ntschi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">D</forename><surname>Bolboacă</surname></persName>
+		</author>
+		<idno type="DOI">10.1100/tsw.2010.75</idno>
+		<idno type="PMID">20495766</idno>
+		<ptr target="https://doi.org/10.1100/tsw.2010.75" />
+	</analytic>
+	<monogr>
+		<title level="j">TheScientificWorldJOURNAL</title>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="page" from="865" to="878" />
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ja ¨ntschi L, Bolboacă SD. Exact Probabilities and Confidence Limits for Binomial Samples: Applied to the Difference between Two Proportions. TheScientificWorldJOURNAL 2010; 10:865-878. https://doi. org/10.1100/tsw.2010.75 PMID: 20495766</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Retraction of Neurosurgical Publications: A Systematic Review</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Ku</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">M</forename><surname>Alotaibi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">T</forename><surname>Rutka</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.wneu.2017.04.014</idno>
+		<idno type="PMID">28412480</idno>
+		<ptr target="https://doi.org/10.1016/j.wneu.2017.04.014" />
+	</analytic>
+	<monogr>
+		<title level="j">World Neurosurg</title>
+		<imprint>
+			<biblScope unit="volume">103</biblScope>
+			<biblScope unit="page" from="809" to="814" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wang J, Ku JC, Alotaibi NM, Rutka JT. Retraction of Neurosurgical Publications: A Systematic Review. World Neurosurg. 2017; 103:809-814.e1. https://doi.org/10.1016/j.wneu.2017.04.014 PMID: 28412480</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Retractions in orthopaedic research: A systematic review</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Macdonald</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">P</forename><surname>Baisi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Evaniew</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Bhandari</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Ghert</surname></persName>
+		</author>
+		<idno type="DOI">10.1302/2046-3758.56.BJR-2016-0047</idno>
+		<idno type="PMID">27354716</idno>
+		<ptr target="https://doi.org/10.1302/2046-3758.56" />
+	</analytic>
+	<monogr>
+		<title level="j">Bone Joint Res</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="263" to="268" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Yan J, MacDonald A, Baisi LP, Evaniew N, Bhandari M, Ghert M. Retractions in orthopaedic research: A systematic review. Bone Joint Res. 2016; 5(6):263-268. https://doi.org/10.1302/2046-3758.56.BJR- 2016-0047 PMID: 27354716</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<analytic>
+		<title level="a" type="main">Retracted Publications in the Biomedical Literature from Open Access Journals</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Q</forename><forename type="middle">R</forename><surname>Xing</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chen</forename><forename type="middle">W</forename></persName>
+		</author>
+		<idno type="DOI">10.1007/s11948-018-0040-6</idno>
+		<ptr target="https://doi.org/10.1007/s11948-018-0040-6" />
+	</analytic>
+	<monogr>
+		<title level="j">Sci Eng Ethics</title>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note>Forthcoming</note>
+	<note type="raw_reference">Wang T, Xing QR, Wang H, Chen W. Retracted Publications in the Biomedical Literature from Open Access Journals. Sci Eng Ethics. 2018; Forthcoming. https://doi.org/10.1007/s11948-018-0040-6</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Exploring the characteristics, global distribution and reasons for retraction of published articles involving human research participants: a literature survey</title>
+		<author>
+			<persName><forename type="first">G</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kamel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jin</forename><forename type="middle">Y</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">K</forename><surname>Mbuagbaw</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Samaan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Levine</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">A</forename><surname>Thabane</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename></persName>
+		</author>
+		<idno type="DOI">10.2147/JMDH.S151745</idno>
+		<idno type="PMID">29403283</idno>
+		<ptr target="https://doi.org/10.2147/JMDH.S151745" />
+	</analytic>
+	<monogr>
+		<title level="j">J Multidiscip Healthc</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page" from="39" to="47" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Li G, Kamel M, Jin Y, Xu MK, Mbuagbaw L, Samaan Z, Levine MA, Thabane L. Exploring the character- istics, global distribution and reasons for retraction of published articles involving human research par- ticipants: a literature survey. J Multidiscip Healthc. 2018; 11:39-47. https://doi.org/10.2147/JMDH. S151745 PMID: 29403283</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<analytic>
+		<title level="a" type="main">Fate of Articles That Warranted Retraction Due to Ethical Concerns: A Descriptive Cross-Sectional Study</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Elia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wager</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">R</forename><surname>Tramèr</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0085846</idno>
+		<idno type="PMID">24465744</idno>
+		<ptr target="https://doi.org/10.1371/journal.pone.0085846" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS One</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">85846</biblScope>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Elia N, Wager E, Tramèr MR. Fate of Articles That Warranted Retraction Due to Ethical Concerns: A Descriptive Cross-Sectional Study. PLoS One. 2014; 9(1):e85846. https://doi.org/10.1371/journal. pone.0085846 PMID: 24465744</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">The characteristics of medical retraction notices</title>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">L</forename><surname>Snodgrass</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">P</forename><surname>Pfeifer</surname></persName>
+		</author>
+		<idno type="PMID">1422502</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bull Med Libr Assoc</title>
+		<imprint>
+			<biblScope unit="volume">80</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="328" to="334" />
+			<date type="published" when="1992">1992</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Snodgrass GL, Pfeifer MP. The characteristics of medical retraction notices. Bull Med Libr Assoc. 1992; 80(4):328-334. PMID: 1422502</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<analytic>
+		<title level="a" type="main">Empirical developments in retraction</title>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">K</forename><surname>Redman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">N</forename><surname>Yarandi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">F</forename><surname>Merz</surname></persName>
+		</author>
+		<idno type="DOI">10.1136/jme.2007.023069</idno>
+		<idno type="PMID">18974415</idno>
+		<ptr target="https://doi.org/10.1136/jme.2007.023069" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Medical Ethics</title>
+		<imprint>
+			<biblScope unit="volume">34</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="807" to="809" />
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Redman BK, Yarandi HN, Merz JF. Empirical developments in retraction. Journal of Medical Ethics. 2008; 34(11):807-809. https://doi.org/10.1136/jme.2007.023069 PMID: 18974415</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Fraud: retracted articles are still being cited</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Campanario</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/35042753</idno>
+		<ptr target="https://doi.org/10.1038/35042753" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">408</biblScope>
+			<biblScope unit="issue">6810</biblScope>
+			<biblScope unit="page">288</biblScope>
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Campanario JM. Fraud: retracted articles are still being cited. Nature. 2000; 408(6810):288. https://doi. org/10.1038/35042753</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<monogr>
+		<title level="m" type="main">Sample Policy &amp; Procedures for Responding to Research Misconduct Allegations</title>
+		<author>
+			<persName><surname>Ori</surname></persName>
+		</author>
+		<ptr target="https://ori.hhs.gov/sample-policy-procedures-responding-research-misconduct-allegations" />
+		<imprint>
+			<date type="published" when="2018-12-10">December 10, 2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">ORI. Sample Policy &amp; Procedures for Responding to Research Misconduct Allegations. Available from: https://ori.hhs.gov/sample-policy-procedures-responding-research-misconduct-allegations (accessed December 10, 2018)</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">The career effects of scandal: Evidence from scientific retractions</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Azoulay</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Bonatti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">L</forename><surname>Krieger</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.respol.2017.07.003</idno>
+		<ptr target="https://doi.org/10.1016/j.respol.2017.07.003" />
+	</analytic>
+	<monogr>
+		<title level="j">Res Policy</title>
+		<imprint>
+			<biblScope unit="volume">46</biblScope>
+			<biblScope unit="page" from="1552" to="1569" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Azoulay P, Bonatti A, Krieger JL. The career effects of scandal: Evidence from scientific retractions. Res Policy. 2017; 46:1552-1569. https://doi.org/10.1016/j.respol.2017.07.003</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Repairing research integrity</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">L</forename><surname>Titus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename><surname>Wells</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">J</forename><surname>Rhoades</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/453980a</idno>
+		<idno type="PMID">18563131</idno>
+		<ptr target="https://doi.org/10.1038/453980" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">453</biblScope>
+			<biblScope unit="page" from="980" to="982" />
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Titus SL, Wells JA, Rhoades LJ. Repairing research integrity. Nature 2008; 453:980-982. https://doi. org/10.1038/453980a PMID: 18563131</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<analytic>
+		<title level="a" type="main">Nutrition: ethical issues and challenges</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">B</forename><surname>Rucker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">R</forename><surname>Rucker</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.nutres.2016.10.006</idno>
+		<idno type="PMID">27955723</idno>
+		<ptr target="https://doi.org/10.1016/j.nutres.2016.10.006" />
+	</analytic>
+	<monogr>
+		<title level="j">Nutr Res</title>
+		<imprint>
+			<biblScope unit="volume">36</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="1183" to="1192" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rucker RB, Rucker MR. Nutrition: ethical issues and challenges. Nutr Res. 2016; 36(11):1183-1192. https://doi.org/10.1016/j.nutres.2016.10.006 PMID: 27955723</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<analytic>
+		<title level="a" type="main">Organisational responses to alleged scientificmisconduct: Sensemaking, sensegiving, and sensehiding</title>
+		<author>
+			<persName><forename type="first">Spjm</forename><surname>Horbach</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Breit</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S-E</forename><surname>Mamelund</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/scipol/scx075</idno>
+		<ptr target="https://doi.org/10.1093/scipol/scx075" />
+	</analytic>
+	<monogr>
+		<title level="j">Science and Public Policy</title>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note>Forthcoming</note>
+	<note type="raw_reference">Horbach SPJM, Breit E, Mamelund S-E. Organisational responses to alleged scientificmisconduct: Sensemaking, sensegiving, and sensehiding. Science and Public Policy 2018; Forthcoming. https://doi. org/10.1093/scipol/scx075</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

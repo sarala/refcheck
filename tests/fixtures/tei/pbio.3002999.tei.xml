@@ -1,0 +1,960 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Linking citation and retraction data reveals the demographics of scientific retractions among highly cited authors</title>
+				<funder ref="#_vjBFQtD">
+					<orgName type="full">European Network Staff Exchange for Integrating Precision Health</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2025-01-30">January 30, 2025</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author role="corresp">
+							<persName><forename type="first">John</forename><forename type="middle">P A</forename><surname>Ioannidis</surname></persName>
+							<email>redacted@example.org</email>
+							<idno type="ORCID">0000-0003-3118-6859</idno>
+							<affiliation key="aff0">
+								<note type="raw_affiliation"><label>1</label> Department of Medicine , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Department of Medicine</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff1">
+								<note type="raw_affiliation"><label>2</label> Department of Epidemiology and Population Health , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Department of Epidemiology and Population Health</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff2">
+								<note type="raw_affiliation"><label>3</label> Department of Biomedical Data Science , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Department of Biomedical Data Science</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff3">
+								<note type="raw_affiliation"><label>4</label> Stanford Center for Innovation in Global Health , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Stanford Center for Innovation in Global Health</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff4">
+								<note type="raw_affiliation"><label>5</label> Meta-Research Innovation Center at Stanford (METRICS) , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Meta-Research Innovation Center at Stanford (METRICS)</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Angelo</forename><forename type="middle">Maria</forename><surname>Pezzullo</surname></persName>
+							<affiliation key="aff4">
+								<note type="raw_affiliation"><label>5</label> Meta-Research Innovation Center at Stanford (METRICS) , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Meta-Research Innovation Center at Stanford (METRICS)</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff5">
+								<note type="raw_affiliation"><label>6</label> Section of Hygiene , Department of Life Sciences and Public Health , Università Cattolica del Sacro Cuore , Rome , Italy , 7 Research Intelligence , Elsevier B.V. , Amsterdam , the Netherlands</note>
+								<orgName type="department" key="dep1">Section of Hygiene</orgName>
+								<orgName type="department" key="dep2">Department of Life Sciences and Public Health</orgName>
+								<orgName type="institution">Università Cattolica del Sacro Cuore</orgName>
+								<address>
+									<addrLine>7 Research Intelligence Elsevier B.V.</addrLine>
+									<settlement>Rome Amsterdam</settlement>
+									<country>Italy the Netherlands</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Antonio</forename><surname>Cristiano</surname></persName>
+							<affiliation key="aff4">
+								<note type="raw_affiliation"><label>5</label> Meta-Research Innovation Center at Stanford (METRICS) , Stanford University , Stanford , California , United States of America,</note>
+								<orgName type="department">Meta-Research Innovation Center at Stanford (METRICS)</orgName>
+								<orgName type="institution">Stanford University</orgName>
+								<address>
+									<settlement>Stanford</settlement>
+									<region>California</region>
+									<country key="US">United States of America</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff5">
+								<note type="raw_affiliation"><label>6</label> Section of Hygiene , Department of Life Sciences and Public Health , Università Cattolica del Sacro Cuore , Rome , Italy , 7 Research Intelligence , Elsevier B.V. , Amsterdam , the Netherlands</note>
+								<orgName type="department" key="dep1">Section of Hygiene</orgName>
+								<orgName type="department" key="dep2">Department of Life Sciences and Public Health</orgName>
+								<orgName type="institution">Università Cattolica del Sacro Cuore</orgName>
+								<address>
+									<addrLine>7 Research Intelligence Elsevier B.V.</addrLine>
+									<settlement>Rome Amsterdam</settlement>
+									<country>Italy the Netherlands</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Stefania</forename><surname>Boccia</surname></persName>
+							<affiliation key="aff5">
+								<note type="raw_affiliation"><label>6</label> Section of Hygiene , Department of Life Sciences and Public Health , Università Cattolica del Sacro Cuore , Rome , Italy , 7 Research Intelligence , Elsevier B.V. , Amsterdam , the Netherlands</note>
+								<orgName type="department" key="dep1">Section of Hygiene</orgName>
+								<orgName type="department" key="dep2">Department of Life Sciences and Public Health</orgName>
+								<orgName type="institution">Università Cattolica del Sacro Cuore</orgName>
+								<address>
+									<addrLine>7 Research Intelligence Elsevier B.V.</addrLine>
+									<settlement>Rome Amsterdam</settlement>
+									<country>Italy the Netherlands</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Jeroen</forename><surname>Baas</surname></persName>
+							<affiliation key="aff6">
+								<note type="raw_affiliation">University of California San Diego , UNITED STATES OF AMERICA</note>
+								<orgName type="institution">University of California San Diego</orgName>
+								<address>
+									<country key="US">UNITED STATES OF AMERICA</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Linking citation and retraction data reveals the demographics of scientific retractions among highly cited authors</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2025-01-30">January 30, 2025</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">115F827A4D68CBDD645CCCF3D012D76A</idno>
+					<idno type="DOI">10.1371/journal.pbio.3002999</idno>
+					<note type="submission">Received: September 16, 2024 Accepted: January 2, 2025</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-12-15T03:45+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.1</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=true, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>Retractions are becoming increasingly common but still account for a small minority of published papers.</s><s>It would be useful to generate databases where the presence of retractions can be linked to impact metrics of each scientist.</s><s>We have thus incorporated retraction data in an updated Scopus-based database of highly cited scientists (top 2% in each scientific subfield according to a composite citation indicator).</s><s>Using data from the Retraction Watch database (RWDB), retraction records were linked to Scopus citation data.</s><s>Of 55,237 items in RWDB as of August 15, 2024, we excluded non-retractions, retractions clearly not due to any author error, retractions where the paper had been republished, and items not linkable to Scopus records.</s><s>Eventually, 39,468 eligible retractions were linked to Scopus.</s><s>Among 217,097 top-cited scientists in career-long impact and 223,152 in single recent year (2023) impact, 7,083 (3.3%) and 8,747 (4.0%), respectively, had at least 1 retraction.</s><s>Scientists with retracted publications had younger publication age, higher self-citation rates, and larger publication volume than those without any retracted publications.</s><s>Retractions were more common in the life sciences and rare or nonexistent in several other disciplines.</s><s>In several developing countries, very high proportions of top-cited scientists had retractions (highest in Senegal (66.7%),</s><s>Ecuador (28.6%), and Pakistan (27.8%) in career-long citation impact lists).</s><s>Variability in retraction rates across fields and countries suggests differences in research practices, scrutiny, and ease of retraction.</s><s>Addition of retraction data enhances the granularity of top-cited scientists' profiles, aiding in responsible research evaluation.</s><s>However, caution is needed when interpreting retractions, as they do not always signify misconduct; further analysis on a case-by-case basis is essential.</s><s>The database should hopefully provide a resource for meta-research and deeper insights into scientific practices.</s></p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p><s>Retractions of publications are a central challenge for science and their features require careful study <ref type="bibr" target="#b0">[1]</ref><ref type="bibr" target="#b1">[2]</ref><ref type="bibr" target="#b2">[3]</ref>.</s><s>In empirical surveys, various types of misconduct are typically responsible for most retractions <ref type="bibr" target="#b3">[4]</ref>.</s><s>The landscape of retractions is becoming more complex with the advent of papermills, massive production of papers that are typically fake/fabricated and where people may buy authorship in their masthead <ref type="bibr" target="#b4">[5]</ref>.</s><s>However, the reasons for retractions are not fully standardized, and many retractions are unclear about why a paper had to be withdrawn.</s><s>Moreover, some retractions are clearly not due to ethical violations or author errors (e.g., they are due to publisher errors).</s><s>Finally, in many cases, one may view a retraction as a sign of a responsible author who should be congratulated, rather than chastised, for taking proactive steps to correct the literature.</s><s>Prompt correction of honest errors, major or minor, is a sign of responsible research practices.</s></p><p><s>The number of retracted papers per year is increasing, with more than 10,000 papers retracted in 2023 <ref type="bibr" target="#b5">[6]</ref>.</s><s>The countries with the highest retraction rates (per 10,000 papers) are Saudi Arabia (30.6), Pakistan (28.1),</s><s>Russia (24.9),</s><s>China (23.5),</s><s>Egypt (18.8),</s><s>Malaysia (17.2),</s><s>Iran (16.7), and India (15.2) <ref type="bibr" target="#b5">[6]</ref>.</s><s>However, retractions abound also in highly developed countries <ref type="bibr" target="#b6">[7]</ref>.</s><s>There has also been a gradual change in the reasons for retractions over time <ref type="bibr" target="#b7">[8]</ref>: the classic, traditional types of research misconduct (falsification, fabrication, plagiarism, and duplication) that involved usually one or a few papers at a time have been replaced in the top reasons by large-scale, orchestrated fraudulent practices (papermills, fake peer-review, artificial intelligence generated content).</s><s>Clinical and life sciences account for about half of the retractions that are apparently due to misconduct <ref type="bibr" target="#b8">[9]</ref>, but electrical engineering/electronics/computer science (EEECS) have an even higher proportion of retractions per 10,000 published papers <ref type="bibr" target="#b8">[9]</ref>.</s><s>Clinical and life sciences disciplines have the highest rates of retractions due to traditional reasons of misconduct, while EEECS disciplines have a preponderance of large-scale orchestrated fraudulent practices.</s></p><p><s>Here, we aimed to analyze the presence of any retracted papers for all the top-cited scientists across all 174 subfields of science.</s><s>Typical impact metrics for scientists revolve around publications and their citations.</s><s>However, citation metrics need to be used with caution <ref type="bibr" target="#b9">[10]</ref> to avoid obtaining over-simplified and even grossly misleading views of scientific excellence and impact.</s><s>We therefore updated and extended databases of standardized citation metrics across all scientists and scientific disciplines <ref type="bibr" target="#b10">[11]</ref><ref type="bibr" target="#b11">[12]</ref><ref type="bibr" target="#b12">[13]</ref><ref type="bibr" target="#b13">[14]</ref> to include information on retractions for each scientist.</s><s>Systematic indicators of research quality and integrity are important to examine side-by-side with traditional citation impact data <ref type="bibr" target="#b14">[15,</ref><ref type="bibr" target="#b15">16]</ref>.</s><s>A widely visible list of highly cited scientists issued annually by Clarivate based on Web of Science no longer includes any scientists with retracted publications <ref type="bibr" target="#b16">[17]</ref>.</s><s>In our databases, which cover a much larger number of scientists with more detailed data on each, we have added information on the number of retracted publications, if any, for all listed scientists.</s><s>Given the variability of the reasons behind retraction, this information can then be interpreted by any assessors on a case-by-case basis with in-depth assessment of reasons, and circumstances of each retraction.</s></p><p><s>Using our expanded databases, we aimed to answer the following questions: How commonly have top-cited scientists retracted papers?</s><s>Are there any features that differentiate topcited scientists with versus without retracted papers?</s><s>Are specific scientific fields and subfields more likely to have top-cited scientists with retracted papers?</s><s>Do some countries have higher rates of retractions among their top-cited scientists?</s><s>Finally, how much do citations to and from retracted papers contribute to the overall citation profile of top-cited scientists?</s><s>As we present these analyses, we also hope that this new resource will be useful for further metaresearch studies that may be conducted by investigators on diverse samples of scientists and scientific fields.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Methods and results</head><p><s>To add the new information on retractions, we depended on the most reliable database of retractions available to date, the Retraction Watch database (RWDB, RRID:SCR_000654) which is also publicly freely available through CrossRef (RRID:SCR_003217).</s><s>Among the 55,237 RWDB entries obtained from CrossRef (<ref type="url" target="https://api.labs.crossref.org/data/retractionwatch">https://api.labs.crossref.org/data/  retractionwatch</ref>) on August 15, 2024, we focused on the 50,457 entries where the nature of the notice is classified as "Retraction", excluding other types (corrections, expressions of concern) that may also be covered in RWDB.</s><s>From this set, we excluded entries where the paper had been retracted but then replaced by a new version (which can suggest that the errors were manageable to address and there is a new version representing the work in the published literature), and those entries where the retraction was clearly solely not due to any error or wrongdoing by the authors (e.g., publisher error).</s><s>Therefore, we excluded entries where the reason for retraction was listed as "Retract and Replace," "Error by Journal/Publisher," "Duplicate Publication through Error by Journal/Publisher," or "Withdrawn (out of date)"; however, for the latter 3 categories, these exclusions were only applied if there were no additional reasons listed that could be attributed potentially to the authors exclusively or in part, as detailed in <ref type="table">S1</ref> Table.</s><s>This first filtering was automated and resulted in a set of 47,964 entries.</s></p><p><s>We tagged articles as retracted by linking retraction records to their corresponding entries in Scopus (RRID:SCR_022559).</s><s>Initially, this linking is achieved by matching the OriginalPa-perDOI with a DOI in Scopus.</s><s>For retracted articles that do not have a direct DOI match, we employ an alternative strategy using the title and publication year, allowing for a 1-year discrepancy due to variations in the recorded publication year.</s><s>To enhance the accuracy of our linking process, we perform data sanitization on both databases.</s><s>DOIs are standardized by removing redundant prefixes and extraneous characters.</s><s>Titles are normalized by stripping all non-alphanumeric characters and converting them to lowercase.</s><s>Additionally, to avoid erroneous matches, especially with shorter titles, we impose a minimum length requirement of 32 characters for title matching.</s><s>The code that demonstrates the linking strategy is published along the data set at <ref type="url" target="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/7">https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/7</ref>.</s></p><p><s>Linking the retraction using the digital object identifier (DOI) of the original paper resulted in 38,364 matches.</s><s>For entries where a DOI match was not possible, and where we attempted to link records using a combination of the title and year derived from the date of the original article, allowing for a +/-1-year variation, resulted in 1,104 additional matches.</s><s>This linkage process eventually resulted in a total of 39,468 matched records (Fig <ref type="figure" target="#fig_0">1</ref>).</s></p><p><s>Calculation of the composite citation indicator and ranking of the scientists accordingly within their primary subfield (using the Science-Metrix classification of 20 fields and 174 subfields) were performed in the current iteration with the exact same methods as in previous iterations (described in detail in references <ref type="bibr" target="#b10">[11]</ref><ref type="bibr" target="#b11">[12]</ref><ref type="bibr" target="#b12">[13]</ref>).</s><s>Career-long impact counts citations received cumulatively across all years to papers published at any time, while single most recent year impact counts only citations received in 2023 to papers published at any time.</s></p><p><s>The new updated release of the databases includes 217,097 scientists who are among the top 2% of their primary scientific subfield in the career-long citation impact and 223,152 scientists who are among the top 2% in their single most recent year (2023) citation impact.</s><s>These numbers also include some scientists (2,789 and 6,325 scientists in the 2 data sets, respectively) who may not be in the top 2% of their primary scientific subfield but are among the 100,000 topcited across all scientific subfields combined.</s><s>Among the top-cited scientists, 7,083 (3.3%) and 8,747 (4.0%), respectively, in the 2 datasets have at least 1 retracted publication, and 1,710 (0.8%) and 2,150 (1.0%), respectively, have 2 or more retracted publications.</s><s>As shown in Fig <ref type="figure" target="#fig_1">2</ref>, the distribution of the number of linked eligible retractions per author follows a power law.</s><s>Table <ref type="table">1</ref> shows the characteristics of those top-cited scientists who have any retracted publications versus those who have not had any retractions.</s><s>As shown, top-cited scientists with retracted publications tend to have younger publication ages, higher proportion of self-citations, higher ratio of h/hm index (indicating higher co-authorship levels), slightly better ranking, and higher total number of publications (p &lt; 0.001 by Mann-Whitney U test (in R version 4.4.0 (RRID: SCR_001905)) for all indicators in the career-long impact data set and the single recent year data set, except for the publication age and the absolute ranking in the subfield in the single recent year data set.</s><s>However, except for the number of papers published, the differences are small or modest in absolute magnitude.</s><s>The proportion of scientists with retractions is highest though at the extreme top of ranking.</s><s>Among the top 1,000 scientists Table 1.</s><s>Top-cited scientists with and without retracted publications characteristics and Mann-Whitney U test.</s><s>Career-long impact Single recent year (2023) impact Retracted Others Retracted Others N = 7,083 N = 210,014 p-value N = 8,747 N = 214,405 p-value Publication start, median (IQR) 1989 (1981-1997) 1987 (1977-1996) &lt;0.00001 1997 (1987-2005) 1997 (1987-2006) 0.2 Self-citations (%), median (IQR) 12.9 (9.6-17.6)</s><s>11.7 (7.5-16.9)</s><s>&lt;0.00001 9.1 (5.6-14) 8.8 (4.8-14.2) &lt;0.00001 h-index/hm-index ratio*, median (IQR) 2.4 (2-2.8)</s><s>2.1 (1.7-2.6)</s><s>&lt;0.00001 2.1 (1.8-2.6) 2 (1.7-2.5)</s><s>&lt;0.00001 Ranking in subfield, median (IQR) 973 (342-2,128.5)</s><s>1,011 (381-2,150) 0.0007 1,029 (367-2,274) 1,025 (388-2,170) 0.69 Percentile ranking in subfield, median (IQR) 0.008 (0.003-0.014) 0.011 (0.005-0.016) &lt;0.00001 0.009 (0.003-0.015) 0.011 (0.006-0.016) &lt;0.00001 Number of total published items, median (IQR) 270 (170-426) 160 (100-253) &lt;0.00001 228 (135-377) 139 (79-234) &lt;0.00001 * Data on h-index/hm-index are including self-citations.</s><s>The Schreiber hm index is constructed in the same way as the Hirsch h-index but considers also co-authorship.</s></p><p><s>The more extensive the co-authorship, the more the hm index will deviate from (and become smaller than) the h-index.</s></p><p><s><ref type="url" target="https://doi.org/10.1371/journal.pbio.3002999.t001">https://doi.org/10.1371/journal.pbio.3002999.t001</ref></s></p><p><s>with the highest composite indicator values, the proportion of those with at least 1 retraction are 13.8% and 11.1%, in the career-long and single recent year impact, respectively.</s><s>Table <ref type="table">2</ref> shows the proportion of top-cited scientists with retracted publications across the 20 major fields that science is divided according to the Science-Metrix classification; information on the more detailed 174 subfields appears in S2 Table .</s><s>The proportion of retractions varies widely across major fields, ranging from 0% to 5.5%.</s><s>Clinical Medicine and Biomedical Research have the highest rates (4.8% to 5.5%).</s><s>Enabling &amp; Strategic Technologies, Chemistry and Biology have rates close to the average of all sciences combined.</s><s>All other fields have from low to very low (or even zero) rates of scientists with retractions.</s><s>When the 174 Science-Metrix subfields of science were considered, the highest proportions of top-cited scientists with at least 1 retracted paper were seen in the subfields of Complementary &amp; Alternative Medicine, Oncology &amp; Carcinogenesis, and Pharmacology &amp; Pharmacy (with 10.5%, 9.9%, and 9.4%, respectively of top-cited scientists based on single recent year impact).</s><s>See details on all 174 subfields in <ref type="table">S2</ref> Table.</s></p><p><s>Retraction rates among top-cited scientists also vary in the 20 countries that host most of the top-cited authors (Table <ref type="table">3</ref>), with higher rates observed in India (9.2% career-long to 8.6% single recent year impact), China (8.2% to 6.7%), and Taiwan (5.2% to 5.7%), and lower rates observed in Israel (1.7% to 2.0%), Belgium (2.1% to 2.1%), and Finland (2.2% to 2.2%).</s><s>Some countries with few top-cited authors (not among the 20 shown in Table <ref type="table">2</ref>) have impressive rates of scientists with retractions: Countries that exceed 10% either in career-long or in single recent year top-cited scientists are listed in <ref type="table">S3</ref> Table.</s><s>The highest proportions of top-cited scientists with retractions were seen in Senegal (66.7%),</s><s>Ecuador (28.6%), and Pakistan (27.8%) based on the career-long impact list and in Kyrgyzstan (50%), Senegal (41.7%),</s><s>Ecuador</s></p><p><s>Table 2. Top-cited scientists with and without/ retracted publications according to their main field.</s><s>Main field Career-long impact Single recent year impact Retracted Others Retracted Others N = 7,083 N = 210,014 N = 8,747 N = 214,405 Agriculture, Fisheries &amp; Forestry 99 (1.4%) 7,166 (98.6%) 172 (2.3%) 7,203 (97.7%)</s><s>Biology 222 (2.6%) 8,434 (97.4%) 300 (3.5%) 8,363 (96.5%)</s><s>Biomedical Research 846 (5.0%) 16,052 (95.0%) 847 (5.1%) 15,843 (94.9%)</s><s>Built Environment &amp; Design 34 (2.7%) 1,209 (97.3%) 40 (3.1%) 1,263 (96.9%)</s><s>Chemistry 462 (3.1%) 14,449 (96.9%) 624 (4.1%) 14,565 (95.9%)</s><s>Clinical Medicine 3,249 (4.8%) 64,590 (95.2%) 3,769 (5.5%) 64,574 (94.5%)</s><s>Communication &amp; Textual Studies 2 (0.2%) 1,072 (99.8%) 4 (0.3%) 1,193 (99.7%)</s><s>Earth &amp; Environmental Sciences 157 (2.1%) 7,231 (97.9%) 216 (2.8%) 7,526 (97.2%)</s><s>Economics &amp; Business 59 (1.4%) 4,078 (98.6%) 111 (1.8%) 6,171 (98.2%)</s><s>Enabling &amp; Strategic Technologies 654 (3.6%) 17,663 (96.4%) 906 (4.4%) 19,790 (95.6%)</s><s>Engineering 432 (2.5%) 16,686 (97.5%) 565 (3.3%) 16,631 (96.7%)</s><s>Historical Studies 0 (0.0%) 1,081 (100.0%) 1 (0.1%) 1,073 (99.9%)</s><s>Information &amp; Communication Technologies 275 (1.8%) 14,812 (98.2%) 475 (3.1%) 14,700 (96.9%)</s><s>Mathematics &amp; Statistics 48 (1.8%) 2,645 (98.2%) 80 (2.9%) 2,639 (97.1%)</s><s>Philosophy &amp; Theology 0 (0.0%) 523 (100.0%) 2 (0.4%) 524 (99.6%)</s><s>Physics &amp; Astronomy 361 (1.8%) 19,619 (98.2%) 431 (2.3%) 18,576 (97.7%)</s><s>Psychology &amp; Cognitive Sciences 98 (2.5%) 3,773 (97.5%) 108 (2.6%) 4,036 (97.4%)</s><s>Public Health &amp; Health Services 65 (1.7%) 3,776 (98.3%) 66 (1.7%) 3,803 (98.3%)</s><s>Social Sciences 20 (0.4%) 5,043 (99.6%) 30 (0.5%) 5,818 (99.5%)</s><s>Visual &amp; Performing Arts 0 (0.0%) 112 (100.0%)</s><s>0 (0.0%) 114 (100.0%)</s><s><ref type="url" target="https://doi.org/10.1371/journal.pbio.3002999.t002">https://doi.org/10.1371/journal.pbio.3002999.t002</ref></s></p><p><s>(28%), and Belarus (26.7%) in the single recent year impact list.</s><s>Nevertheless, the total number of top-cited authors for Senegal, Ecuador, Kyrgyzstan, and Belarus is very small, so percentages should be seen with caution.</s></p><p><s>The new iteration of the 2 top-cited scientists' data sets also includes information on the number of citations received (overall and in the single recent year, respectively) by the retracted papers of each scientist.</s><s>If we consider scientists with at least 1 retraction, the range is 0 to 7,491, with median (IQR) of 25 (6 to 80) in the career-long data set.</s><s>The range is 0 to 832 with median (IQR) of 1 (0 to 4) in the single recent year data set.</s><s>A total of 114 scientists in the career-long data set have received more than 1,000 citations to their retracted papers and for 230 (0.1%) and 260 (0.1%) scientists in the 2 data sets the citations to the retracted papers account for more than 5% of their citations.</s><s>Furthermore, information is provided for each scientist on the number of citations that they received from any of the retracted papers.</s><s>In the career-long data set, the range is 0 to 1,974, with median (IQR) of 0 (2 to 5) and in the single recent year data set, the range is 0 to 180 with median (IQR) of 0 (0 to 0).</s><s>A total of 5 scientists in the career-long data set have received more than 1,000 citations from papers that have been retracted and for 14 and 7 scientists in the 2 data sets, the citations they have received from retracted papers account for more than 5% of their citations (overall and in the single recent year, respectively).</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p><s>We hope that the addition of the retraction data will improve the granularity of the information provided on each scientist in the new, expanded database of top-cited scientists.</s><s>A more informative profile may be obtained by examining not only the citation indicators but retracted papers, proportion of self-citations, evidence of extremely prolific behavior <ref type="bibr" target="#b17">[18]</ref> (see</s></p><p><s>Table 3. Top-cited scientists with and without retracted publications according to country.</s><s>Country Career-long impact Single recent year impact Retracted Others Retracted Others United States 2,332 (2.8%) 81,870 (97.2%) 2,186 (3.1%) 69,206 (96.9%)</s><s>United Kingdom 430 (2.2%) 19,218 (97.8%) 428 (2.4%) 17,127 (97.6%) Germany 336 (2.9%) 11,236 (97.1%) 309 (3.0%) 10,111 (97.0%)</s><s>China 877 (8.2%) 9,810 (91.8%) 1,813 (6.7%) 25,352 (93.3%)</s><s>Canada 241 (2.6%) 9,024 (97.4%) 223 (2.7%) 7,962 (97.3%)</s><s>Japan 362 (4.4%) 7,899 (95.6%) 254 (4.5%) 5,354 (95.5%)</s><s>Australia 178 (2.4%) 7,270 (97.6%) 201 (2.5%) 7,833 (97.5%)</s><s>France 151 (2.2%) 6,770 (97.8%) 152 (2.6%) 5,630 (97.4%)</s><s>Italy 254 (4.1%) 6,017 (95.9%) 300 (3.9%) 7,318 (96.1%)</s><s>Netherlands 123 (2.7%) 4,392 (97.3%) 116 (2.6%) 4,419 (97.4%)</s><s>Spain 103 (2.9%) 3,405 (97.1%) 127 (3.2%) 3,880 (96.8%)</s><s>Switzerland 84 (2.4%) 3,347 (97.6%) 82 (2.4%) 3,323 (97.6%)</s><s>Sweden 84 (2.5%) 3,269 (97.5%) 78 (3.0%) 2,566 (97.0%)</s><s>India 270 (9.2%) 2,669 (90.8%) 462 (8.6%) 4,889 (91.4%)</s><s>South Korea 120 (5.1%) 2,246 (94.9%) 186 (5.3%) 3,313 (94.7%)</s><s>Denmark 46 (2.2%) 2,068 (97.8%) 53 (2.6%) 1,960 (97.4%)</s><s>Israel 36 (1.7%) 2,057 (98.3%) 32 (2.0%) 1,590 (98.0%)</s><s>Belgium 41 (2.1%) 1,956 (97.9%) 42 (2.1%)</s><s>1,965 (97.9%)</s><s>Taiwan 91 (5.2%) 1,668 (94.8%) 80 (5.7%) 1,327 (94.3%)</s><s>Finland 32 (2.2%) 1,413 (97.8%) 26 (2.2%) 1,153 (97.8%) <ref type="url" target="https://doi.org/10.1371/journal.pbio.3002999.t003">https://doi.org/10.1371/journal.pbio.3002999.t003</ref></s></p><p><s>detailed data that can be linked to the top-cited scientists' database, published in <ref type="url" target="https://elsevier.digitalcommonsdata.com/datasets/kmyvjk3xmd/2">https://  elsevier.digitalcommonsdata.com/datasets/kmyvjk3xmd/2</ref>), as well as responsible indicators such as data and code sharing and protocol registration information that is becoming increasingly available <ref type="bibr" target="#b14">[15,</ref><ref type="bibr" target="#b15">16]</ref>.</s><s>The data suggest that approximately 4% of the top-cited scientists have at least 1 retraction.</s><s>This is a conservative estimate, and the true rate may be higher since some retractions are in titles that are not covered by Scopus or could not be linked in our data set linkage.</s><s>Proportions of scientists with retractions are substantially higher in the extremes of the most-cited scientists.</s><s>Top-cited scientists with retracted publications exhibit higher levels of collaborative coauthorship and have a higher total number of papers published.</s><s>High productivity and more extensive co-authorship may be associated with less control over what gets published or may show proficiency in gaming the system (e.g., have honorary authorship as department chair).</s><s>Nevertheless, the higher publication output of scientists with retractions might simply reflect that the more you publish, the greater the chance of encountering eventually a retraction.</s></p><p><s>More than half of the top-cited scientists with retractions were in medicine and life sciences.</s><s>However, high rates were seen also in several other fields.</s><s>A previous mapping of retractions due to misconduct <ref type="bibr" target="#b8">[9]</ref> had found the highest rates of retracted papers in EEECS at 18 per 10,000, double the rate for life sciences.</s><s>The EEECS scientific area corresponds in our mapping to scientific domains where we also found high concentrations of top-cited scientists with retracted papers, although the rates were lower than the rate in Clinical Medicine and in Biomedical Research.</s><s>It is possible that medical and life science retractions are more likely to involve top-cited authors, while EEECS retracted papers have mostly authors who do not manage to reach top-cited status.</s><s>EEECS retractions have a large share of artificial intelligence generated content and fake review <ref type="bibr" target="#b8">[9]</ref>.</s><s>Therefore, it is likely that such fraudsters aim for more modest citation records, or they are revealed before they reach highly cited status, although exceptions do exist <ref type="bibr" target="#b8">[9]</ref>.</s><s>Many scientific fields have minimal or no track records of retractions and some subfields such as alternative medicine, cancer research, and pharmacology exhibit rates of retractions double the rates exhibited by the life sciences overall.</s><s>These differences might reflect the increased scrutiny and better detection of misconduct and major errors in fields that have consequences for health; differences in the intensity and types of post-publication review practices <ref type="bibr" target="#b18">[19]</ref>; and the fact that quantifiable data and images in the life sciences are easier to assess for errors and fraud than many constructs in social sciences.</s></p><p><s>Many developing countries have extremely high rates of top-cited authors with retracted papers.</s><s>This may reflect problematic research environments and incentives in these countries, several of which are also rapidly growing their overall productivity <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b19">[20]</ref><ref type="bibr" target="#b20">[21]</ref><ref type="bibr" target="#b21">[22]</ref><ref type="bibr" target="#b22">[23]</ref>.</s><s>The countries where we detected the highest rates of top-cited authors with retractions largely overlap with the countries that have also the highest number of retracted papers per 10,000 publications according to a previous mapping of retractions due to misconduct <ref type="bibr" target="#b8">[9]</ref>.</s><s>In fact, some of these countries such as India, China, Pakistan, and Iran also have a large share of implausibly hyperprolific authors <ref type="bibr" target="#b17">[18]</ref>.</s><s>It would be interesting to see if removing some of the productivity incentives may reduce the magnitude of the problem in these countries.</s></p><p><s>As previously documented, several retracted papers have been cited considerably and, unfortunately, some continue to be cited even after their retraction <ref type="bibr" target="#b23">[24,</ref><ref type="bibr" target="#b24">25]</ref>-these citations are typically such that they suggest that the citing authors are unaware of the retraction rather than citing the paper to comment on its retraction.</s><s>This is a problem that should and can be hopefully fixed.</s></p><p><s>Among top-cited authors, a small number have received a very large number of citations to their retracted papers.</s><s>However, these citations have a relatively small proportional contribution to the overall very high total citation counts of these scientists.</s><s>The same applies to the proportion of citations that are received by retracted papers.</s><s>Some highly cited authors may have received a substantial number of citations from retracted papers, but this is a very small proportion against their total citations.</s><s>Nevertheless, within paper mills, fake papers may be using repeatedly the same citations from known, influential authors and papers that are already cited heavily in the literature.</s><s>It is possible that most paper mill products remain undetected and have not yet been retracted from the literature.</s></p><p><s>We expect that the new, expanded database may enhance the progression of further research on citation and retraction indicators, with expanded linkage to yet more research indicators.</s><s>We caution that even though we excluded retractions that attributed no fault to the authors, we cannot be confident that all the included retractions included some error, let alone misconduct, by the authors.</s><s>Some retraction notes are vague and the separation of author-related versus author-unrelated reasons may not be perfect.</s><s>Even for types of reasons that seem to be authorrelated, exceptions may exist, e.g., in partial fake review, it could be that the editors unexpectedly invite a fake referee or encounter review mills <ref type="bibr" target="#b25">[26]</ref>.</s><s>Moreover, sometimes not all authors may have been responsible for what led to the retraction.</s><s>Therefore, any further analyses that focus on individual author profiles rather than aggregate, group-level analyses should pay due caution in dissecting the features and circumstances surrounding each retraction.</s><s>Unfortunately, these are often not presented in sufficient detail to allow safe judgments <ref type="bibr" target="#b3">[4,</ref><ref type="bibr" target="#b26">27]</ref>.</s></p><p><s>Moreover, inaccuracies are possible in the merged data set.</s><s>As discussed previously, Scopus has high precision and recall <ref type="bibr" target="#b27">[28]</ref>, but some errors do exist in author ID files.</s><s>In the past, some Asian author IDs had very high numbers of papers because more than one author were merged in the same ID file.</s><s>However, this is no longer the case and Asian name disambiguation in Scopus is currently as good or even better than European/American names <ref type="bibr" target="#b27">[28]</ref>.</s><s>Errors may also happen in the attribution of affiliation for each scientist.</s><s>Finally, considering the vast size of these data sets with potential duplicity and similarity of names, ensuring that no scientist is incorrectly associated with a retracted paper is virtually impossible.</s><s>Users of these data sets and/or Scopus can improve author profile accuracy by offering corrections directly to Scopus through the use of the Scopus to ORCID feedback wizard (<ref type="url" target="https://orcid.scopusfeedback.com/">https://orcid.scopusfeedback.  com/</ref>).</s><s>Most importantly, we make no judgment calls in our databases on the ethical nature of the retractions, e.g., whether they represent misconduct or honest error by the authors; similarly we do not comment on whether the retractions may be fair or not.</s><s>Some retractions may still be contested between authors and editors and/or may even have ongoing legal proceedings.</s><s>We urge users of these data to very carefully examine the evidence and data surrounding each retraction and its nature.</s></p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Fig 1 .</head><label>1</label><figDesc><div><p><s>Fig 1. Flow diagram for linkage of retractions.</s><s>https://doi.org/10.1371/journal.pbio.3002999.g001</s></p></div></figDesc><graphic coords="4,72.00,78.01,504.00,563.02" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Fig 2 .</head><label>2</label><figDesc><div><p><s>Fig 2. Distribution of the number of retractions in top-cited scientists with at least 1 retraction.</s><s>(A) Database of top-cited authors based on career-long impact.</s><s>(B) Database of top-cited authors based on single recent year (2023) impact.</s><s>The data underlying this figure can be found in S1 Data.</s><s>https://doi.org/10.1371/journal.pbio.3002999.g002</s></p></div></figDesc><graphic coords="5,82.54,78.01,493.40,239.47" type="bitmap" /></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p><s>PLOS Biology | https://doi.org/10.1371/journal.pbio.3002999</s><s>January 30, 2025</s></p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgments</head><p><s>This work uses Scopus data provided by <rs type="institution">Elsevier</rs>.</s><s>We are thankful to <rs type="person">Alison Abritis</rs> and <rs type="person">Ivan Oransky</rs> for constructive comments.</s></p></div>
+			</div>
+			<div type="funding">
+<div><p><s>The work of AC has been supported by the <rs type="funder">European Network Staff Exchange for Integrating Precision Health</rs> in the <rs type="projectName">Healthcare Systems project (Marie Skłodowska-Curie Research and Innovation Staff Exchange</rs> no.</s><s><rs type="grantNumber">823995</rs>).</s><s>The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.</s></p></div>
+			</div>
+			<listOrg type="funding">
+				<org type="funded-project" xml:id="_vjBFQtD">
+					<idno type="grant-number">823995</idno>
+					<orgName type="project" subtype="full">Healthcare Systems project (Marie Skłodowska-Curie Research and Innovation Staff Exchange</orgName>
+				</org>
+			</listOrg>
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p><s>The full datasets are available at <ref type="url" target="https://doi.org/10.17632/btchxktzyw.7">https://doi.org/10.17632/btchxktzyw.7</ref>.</s></p></div>
+			</div>
+
+
+			<div type="contribution">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Author Contributions</head><p><s>Conceptualization: John P. A. Ioannidis, Angelo Maria Pezzullo, Stefania Boccia, Jeroen Baas.</s></p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data curation:</head><p><s>John P. A. Ioannidis, Angelo Maria Pezzullo, Antonio Cristiano, Jeroen Baas.</s><s>Formal analysis: Angelo Maria Pezzullo, Antonio Cristiano, Jeroen Baas.</s><s>Investigation: John P. A. Ioannidis, Jeroen Baas.</s><s>Methodology: John P. A. Ioannidis, Jeroen Baas.</s><s>Resources: Stefania Boccia.</s><s>Supervision: John P. A. Ioannidis, Stefania Boccia.</s><s>Validation: John P. A. Ioannidis, Angelo Maria Pezzullo, Antonio Cristiano, Jeroen Baas.</s><s>Visualization: Angelo Maria Pezzullo.</s><s>Writing -original draft: John P. A. Ioannidis.</s><s>Writing -review &amp; editing: John P. A. Ioannidis, Angelo Maria Pezzullo, Antonio Cristiano, Stefania Boccia, Jeroen Baas.</s></p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Supporting information</head><note type="other">S1</note><p><s><ref type="url" target="http://journals.plos.org/plosbiology/article/asset?unique&amp;id=info:doi/10.1371/journal.pbio.3002999.s001">Data</ref>.</s><s>Data underlying Fig 2. (DOCX) <ref type="url" target="http://journals.plos.org/plosbiology/article/asset?unique&amp;id=info:doi/10.1371/journal.pbio.3002999.s002">S1 Table</ref>.</s><s>List of author-attributable reasons used to filter journal error and withdrawn (out of date) exceptions.</s><s>(DOCX) <ref type="url" target="http://journals.plos.org/plosbiology/article/asset?unique&amp;id=info:doi/10.1371/journal.pbio.3002999.s003">S2 Table</ref>.</s><s>Top-cited scientists with and without retracted publications according to their primary subfield.</s><s>(DOCX) <ref type="url" target="http://journals.plos.org/plosbiology/article/asset?unique&amp;id=info:doi/10.1371/journal.pbio.3002999.s004">S3 Table</ref>.</s><s>Top-cited scientists with and without retracted publications in countries with high (&gt;10%) retraction prevalence.</s><s>(DOCX)</s></p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Is there a retraction problem? And, if so, what can we do about it?</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Marcus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Oransky</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">The Oxford Handbook of the Science of Science Communication</title>
+		<editor>
+			<persName><forename type="first">Kathleen</forename><surname>Hall</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">Jamieson</forename><surname>Dan</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">M</forename><surname>Kahan</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">Das</forename></persName>
+		</editor>
+		<imprint>
+			<publisher>Oxford University Press</publisher>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Marcus A, Oransky I. Is there a retraction problem? And, if so, what can we do about it? In: Kathleen Hall Jamieson Dan M Kahan DAS, editor. The Oxford Handbook of the Science of Science Communica- tion. Oxford University Press; 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Retractions are increasing, but not enough</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Oransky</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/d41586-022-02071-6</idno>
+		<idno type="PMID">35918520</idno>
+		<ptr target="https://doi.org/10.1038/d" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">608</biblScope>
+			<biblScope unit="issue">7921</biblScope>
+			<biblScope unit="page">9</biblScope>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Oransky I. Retractions are increasing, but not enough. Nature. 2022; 608(7921):9. https://doi.org/10. 1038/d41586-022-02071-6 PMID: 35918520</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">Volunteer watchdogs pushed a small country up the rankings</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Oransky</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.362.6413.395</idno>
+		<idno type="PMID">30361356</idno>
+		<ptr target="https://doi.org/10.1126/science.362.6413.395" />
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<biblScope unit="volume">362</biblScope>
+			<biblScope unit="issue">6413</biblScope>
+			<biblScope unit="page">395</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Oransky I. Volunteer watchdogs pushed a small country up the rankings. Science. 2018; 362 (6413):395. https://doi.org/10.1126/science.362.6413.395 PMID: 30361356</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Causes for Retraction in the Biomedical Literature: A Systematic Review of Studies of Retraction Notices</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">Y</forename><surname>Hwang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yon</forename><forename type="middle">Dk</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">W</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">Y</forename><surname>Smith</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename></persName>
+		</author>
+		<idno type="DOI">10.3346/jkms.2023.38.e333</idno>
+		<idno type="PMID">37873630</idno>
+		<ptr target="https://doi.org/10.3346/jkms.2023.38.e333" />
+	</analytic>
+	<monogr>
+		<title level="j">J Korean Med Sci</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="issue">41</biblScope>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hwang SY, Yon DK, Lee SW, Kim MS, Kim JY, Smith L, et al. Causes for Retraction in the Biomedical Literature: A Systematic Review of Studies of Retraction Notices. J Korean Med Sci. 2023; 38(41). https://doi.org/10.3346/jkms.2023.38.e333 PMID: 37873630</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Ferna ´ndez E, Pe ´rez-Rı ´os M. Retracted papers originating from paper mills: cross sectional study</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Candal-Pedreira</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">S</forename><surname>Ross</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Ruano-Ravina</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">S</forename><surname>Egilman</surname></persName>
+		</author>
+		<idno type="DOI">10.1136/bmj-2022-071517</idno>
+		<idno type="PMID">36442874</idno>
+		<ptr target="https://doi.org/10.1136/bmj-2022-071517" />
+	</analytic>
+	<monogr>
+		<title level="j">BMJ</title>
+		<imprint>
+			<biblScope unit="page">71517</biblScope>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Candal-Pedreira C, Ross JS, Ruano-Ravina A, Egilman DS, Ferna ´ndez E, Pe ´rez-Rı ´os M. Retracted papers originating from paper mills: cross sectional study. BMJ. 2022:e071517. https://doi.org/10.1136/ bmj-2022-071517 PMID: 36442874</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">More than 10,000 research papers were retracted in 2023-a new record</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Van Noorden</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/d41586-023-03974-8</idno>
+		<idno type="PMID">38087103</idno>
+		<ptr target="https://doi.org/10.1038/d41586-023-03974-8" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">624</biblScope>
+			<biblScope unit="issue">7992</biblScope>
+			<biblScope unit="page" from="479" to="481" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Van Noorden R. More than 10,000 research papers were retracted in 2023-a new record. Nature. 2023; 624(7992):479-481. https://doi.org/10.1038/d41586-023-03974-8 PMID: 38087103.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Candal-Pedreira C. Biomedical retractions due to misconduct in Europe: characterization and trends in the last 20 years</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Freijedo-Farinas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Ruano-Ravina</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pe</forename><surname>´rez-Rı ´os</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Ross</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">129</biblScope>
+			<biblScope unit="page" from="2867" to="2882" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Freijedo-Farinas F, Ruano-Ravina A, Pe ´rez-Rı ´os M, Ross J, Candal-Pedreira C. Biomedical retractions due to misconduct in Europe: characterization and trends in the last 20 years. Scientometrics. 2024; 129:2867-2882.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Amend: an integrated platform of retracted papers and concerned papers</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Tong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Shen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J Data Inf Sci</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="41" to="55" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Li M, Chen F, Tong S, Yang L, Shen Z. Amend: an integrated platform of retracted papers and con- cerned papers. J Data Inf Sci. 2024; 9(2):41-55.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<title level="m" type="main">Science map of academic misconduct. Innovation (Camb)</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Shen</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.xinn.2024.100593</idno>
+		<idno type="PMID">38445017</idno>
+		<ptr target="https://doi.org/10.1016/j.xinn.2024.100593" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page">100593</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Li M, Shen Z. Science map of academic misconduct. Innovation (Camb). 2024; 5(2):100593. https://doi. org/10.1016/j.xinn.2024.100593 PMID: 38445017</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<monogr>
+		<title level="m" type="main">Why misconduct could keep scientists from earning Highly Cited Researcher designations, and how our database plays a part</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Oransky</surname></persName>
+		</author>
+		<ptr target="https://retractionwatch.com/2022/11/15/why-misconduct-could-keep-scientists-from-earning-highly-cited-researcher-designations-and-how-our-database-plays-a-part/" />
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Oransky I. Why misconduct could keep scientists from earning Highly Cited Researcher designations, and how our database plays a part. 2022. Available from: https://retractionwatch.com/2022/11/15/why- misconduct-could-keep-scientists-from-earning-highly-cited-researcher-designations-and-how-our- database-plays-a-part/.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">The Leiden Manifesto for research metrics</title>
+		<author>
+			<persName><forename type="first">D</forename><surname>Hicks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Wouters</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Waltman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>De Rijcke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rafols</forename><forename type="middle">I</forename><surname>Bibliometrics</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/520429a</idno>
+		<idno type="PMID">25903611</idno>
+		<ptr target="https://doi.org/10.1038/520429" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">520</biblScope>
+			<biblScope unit="issue">7548</biblScope>
+			<biblScope unit="page" from="429" to="431" />
+			<date type="published" when="2015-04">2015 Apr</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hicks D, Wouters P, Waltman L, de Rijcke S, Rafols I. Bibliometrics: The Leiden Manifesto for research metrics. Nature. 2015 Apr; 520(7548):429-31. https://doi.org/10.1038/520429a PMID: 25903611</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">A standardized citation metrics author database annotated for scientific field</title>
+		<author>
+			<persName><forename type="first">Jpa</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Baas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Klavans</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">W</forename><surname>Boyack</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pbio.3000384</idno>
+		<idno type="PMID">31404057</idno>
+		<ptr target="https://doi.org/10.1371/journal.pbio.3000384" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS Biol</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page">3000384</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPA, Baas J, Klavans R, Boyack KW. A standardized citation metrics author database anno- tated for scientific field. PLoS Biol. 2019; 17(8):e3000384. https://doi.org/10.1371/journal.pbio.3000384 PMID: 31404057</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Multiple citation indicators and their composite across scientific disciplines</title>
+		<author>
+			<persName><forename type="first">Jpa</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Klavans</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">W</forename><surname>Boyack</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pbio.1002501</idno>
+		<idno type="PMID">27367269</idno>
+		<ptr target="https://doi.org/10.1371/journal.pbio.1002501" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS Biol</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page">1002501</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPA, Klavans R, Boyack KW. Multiple citation indicators and their composite across scientific disciplines. PLoS Biol. 2016; 14(7):e1002501. https://doi.org/10.1371/journal.pbio.1002501 PMID: 27367269</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Updated science-wide author databases of standardized citation indicators</title>
+		<author>
+			<persName><forename type="first">Jpa</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">W</forename><surname>Boyack</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Baas</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pbio.3000918</idno>
+		<idno type="PMID">33064726</idno>
+		<ptr target="https://doi.org/10.1371/journal.pbio.3000918" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS Biol</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page">3000918</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPA, Boyack KW, Baas J. Updated science-wide author databases of standardized citation indicators. PLoS Biol. 2020; 18(10):e3000918. https://doi.org/10.1371/journal.pbio.3000918 PMID: 33064726</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<monogr>
+		<title level="m" type="main">Ioannidis JPAElsevier Data Repository, V6. 2023. October 2023 data-update for &quot;Updated sciencewide author databases of standardized citation indicators</title>
+		<ptr target="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/7" />
+		<imprint>
+			<date type="published" when="2024-12-13">December 13, 2024</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPAElsevier Data Repository, V6. 2023. October 2023 data-update for &quot;Updated science- wide author databases of standardized citation indicators.&quot; Available from: https://elsevier. digitalcommonsdata.com/datasets/btchxktzyw/7. Last accessed December 13, 2024.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">In defense of quantitative metrics in researcher assessments</title>
+		<author>
+			<persName><forename type="first">Jpa</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Maniadis</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pbio.3002408</idno>
+		<idno type="PMID">38048328</idno>
+		<ptr target="https://doi.org/10.1371/journal.pbio.3002408" />
+	</analytic>
+	<monogr>
+		<title level="j">PLoS Biol</title>
+		<imprint>
+			<biblScope unit="volume">21</biblScope>
+			<biblScope unit="issue">12</biblScope>
+			<biblScope unit="page">3002408</biblScope>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPA, Maniadis Z. In defense of quantitative metrics in researcher assessments. PLoS Biol. 2023; 21(12):e3002408. https://doi.org/10.1371/journal.pbio.3002408 PMID: 38048328</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Quantitative research assessment: using metrics against gamed metrics</title>
+		<author>
+			<persName><forename type="first">Jpa</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Maniadis</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s11739-023-03447-w</idno>
+		<idno type="PMID">37921985</idno>
+		<ptr target="https://doi.org/10.1007/s11739-023-03447-w" />
+	</analytic>
+	<monogr>
+		<title level="j">Intern Emerg Med</title>
+		<imprint>
+			<biblScope unit="volume">19</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="39" to="47" />
+			<date type="published" when="2024-01">2024 Jan</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPA, Maniadis Z. Quantitative research assessment: using metrics against gamed metrics. Intern Emerg Med. 2024 Jan; 19(1):39-47. https://doi.org/10.1007/s11739-023-03447-w PMID: 37921985</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Evolving patterns of extreme publishing behavior across science</title>
+		<author>
+			<persName><forename type="first">Jpa</forename><surname>Ioannidis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">A</forename><surname>Collins</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Baas</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="page" from="1" to="4" />
+			<date type="published" when="2024-07">2024 Jul</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ioannidis JPA, Collins TA, Baas J. Evolving patterns of extreme publishing behavior across science. Scientometrics. 2024 Jul;1-4.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">Post-publication critique at top-ranked journals across scientific disciplines: A cross-sectional assessment of policies and practice</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">E</forename><surname>Hardwicke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">T</forename><surname>Thibault</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">E</forename><surname>Kosie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Tzavella</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Bendixen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">A</forename><surname>Handcock</surname></persName>
+		</author>
+		<idno type="DOI">10.1098/rsos.220139</idno>
+		<idno type="PMID">36039285</idno>
+		<ptr target="https://doi.org/10.1098/rsos.220139" />
+	</analytic>
+	<monogr>
+		<title level="j">R Soc Open Sci</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page">220139</biblScope>
+			<date type="published" when="2022-08-24">2022 Aug 24</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hardwicke TE, Thibault RT, Kosie JE, Tzavella L, Bendixen T, Handcock SA, et al. Post-publication cri- tique at top-ranked journals across scientific disciplines: A cross-sectional assessment of policies and practice. R Soc Open Sci. 2022 Aug 24; 9(8):220139. https://doi.org/10.1098/rsos.220139 PMID: 36039285</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Saudi universities entice top scientists to switch affiliations-sometimes with cash</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Catanzaro</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/d41586-023-01523-x</idno>
+		<idno type="PMID">37147367</idno>
+		<ptr target="https://doi.org/10.1038/d41586-023-01523-x" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">617</biblScope>
+			<biblScope unit="issue">7961</biblScope>
+			<biblScope unit="page" from="446" to="447" />
+			<date type="published" when="2023-05">2023 May</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Catanzaro M. Saudi universities entice top scientists to switch affiliations-sometimes with cash. Nature. 2023 May; 617(7961):446-7. https://doi.org/10.1038/d41586-023-01523-x PMID: 37147367</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<monogr>
+		<title level="m" type="main">Saudi universities offer cash in exchange for academic prestige. Science</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Bhattacharjee</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.334.6061.1344</idno>
+		<idno type="PMID">22158799</idno>
+		<ptr target="https://doi.org/10.1126/science.334.6061.1344" />
+		<imprint>
+			<date type="published" when="2011-12">2011 Dec</date>
+			<biblScope unit="volume">334</biblScope>
+			<biblScope unit="page" from="1344" to="1345" />
+		</imprint>
+	</monogr>
+	<note>Citation impact</note>
+	<note type="raw_reference">Bhattacharjee Y. Citation impact. Saudi universities offer cash in exchange for academic prestige. Sci- ence. 2011 Dec; 334(6061):1344-5. https://doi.org/10.1126/science.334.6061.1344 PMID: 22158799</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">The cultural context of plagiarism and research misconduct in the Asian Region</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Rodrigues</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Gupta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">P</forename><surname>Khan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Chatterjee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">K</forename><surname>Sandhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Gupta</surname></persName>
+		</author>
+		<idno type="DOI">10.3346/jkms.2023.38.e88</idno>
+		<idno type="PMID">36974397</idno>
+		<ptr target="https://doi.org/10.3346/jkms.2023.38.e88" />
+	</analytic>
+	<monogr>
+		<title level="j">J Korean Med Sci</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="issue">12</biblScope>
+			<biblScope unit="page">88</biblScope>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rodrigues F, Gupta P, Khan AP, Chatterjee T, Sandhu NK, Gupta L. The cultural context of plagiarism and research misconduct in the Asian Region. J Korean Med Sci. 2023; 38(12):e88. https://doi.org/10. 3346/jkms.2023.38.e88 PMID: 36974397</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Exploring the attitudes of medical faculty members and students in Pakistan towards plagiarism: a cross sectional survey</title>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">A</forename><surname>Rathore</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Waqas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">M</forename><surname>Zia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Mavrinac</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Farooq</surname></persName>
+		</author>
+		<idno type="DOI">10.7717/peerj.1031</idno>
+		<idno type="PMID">26157615</idno>
+		<ptr target="https://doi.org/10.7717/peerj.1031" />
+	</analytic>
+	<monogr>
+		<title level="j">PeerJ</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="page">1031</biblScope>
+			<date type="published" when="2015-06">2015 Jun</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rathore FA, Waqas A, Zia AM, Mavrinac M, Farooq F. Exploring the attitudes of medical faculty mem- bers and students in Pakistan towards plagiarism: a cross sectional survey. PeerJ. 2015 Jun; 3:e1031. https://doi.org/10.7717/peerj.1031 PMID: 26157615</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Continued use of retracted papers: Temporal trends in citations and (lack of) awareness of retractions shown in citation contexts in biomedicine</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">K</forename><surname>Hsiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Schneider</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Quant Sci Stud</title>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="1144" to="1169" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hsiao TK, Schneider J. Continued use of retracted papers: Temporal trends in citations and (lack of) awareness of retractions shown in citation contexts in biomedicine. Quant Sci Stud. 2021; 2(4):1144- 1169.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">How to stop the unknowing citation of retracted papers</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Marcus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">J</forename><surname>Abritis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Oransky</surname></persName>
+		</author>
+		<idno type="DOI">10.1097/ALN.0000000000004333</idno>
+		<idno type="PMID">35984926</idno>
+		<ptr target="https://doi.org/10.1097/ALN.0000000000004333" />
+	</analytic>
+	<monogr>
+		<title level="j">Anesthesiology</title>
+		<imprint>
+			<biblScope unit="volume">137</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="280" to="282" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Marcus A, Abritis AJ, Oransky I. How to stop the unknowing citation of retracted papers. Anesthesiol- ogy. 2022; 137(3):280-282. https://doi.org/10.1097/ALN.0000000000004333 PMID: 35984926</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">The review mills, not just (self-) plagiarism in review reports, but a step further</title>
+		<author>
+			<persName><forename type="first">Ma</forename><forename type="middle">´</forename><surname>Oviedo-Garcı ´a</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Scientometrics</title>
+		<imprint>
+			<biblScope unit="volume">129</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="5805" to="5813" />
+			<date type="published" when="2024-09">2024 Sep</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Oviedo-Garcı ´a MA ´. The review mills, not just (self-) plagiarism in review reports, but a step further. Scientometrics. 2024 Sep; 129(9):5805-13.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Why and how do journals retract articles? An analysis of Medline retractions 1988-2008</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wager</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Williams</surname></persName>
+		</author>
+		<idno type="DOI">10.1136/jme.2010.040964</idno>
+		<idno type="PMID">21486985</idno>
+		<ptr target="https://doi.org/10.1136/jme.2010.040964" />
+	</analytic>
+	<monogr>
+		<title level="j">J Med Ethics</title>
+		<imprint>
+			<biblScope unit="volume">37</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="567" to="570" />
+			<date type="published" when="2011-09">2011 Sep</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wager E, Williams P. Why and how do journals retract articles? An analysis of Medline retractions 1988-2008. J Med Ethics. 2011 Sep; 37(9):567-70. https://doi.org/10.1136/jme.2010.040964 PMID: 21486985</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Scopus as a curated, high-quality bibliometric data source for academic research in quantitative science studies</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Baas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Schotten</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Plume</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Co ˆte ´g</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Karimi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Quant Sci Stud</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="377" to="386" />
+			<date type="published" when="2020-02">2020 Feb</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Baas J, Schotten M, Plume A, Co ˆte ´G, Karimi R. Scopus as a curated, high-quality bibliometric data source for academic research in quantitative science studies. Quant Sci Stud. 2020 Feb; 1(1):377-86.</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>
