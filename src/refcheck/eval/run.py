@@ -230,6 +230,7 @@ def main() -> None:
             {**meta, "metrics": metrics, "papers": [p.model_dump(mode="json") for p in results]},
             indent=1,
         )
+        + "\n"
     )
     write_summary(out / "summary.md", meta, metrics, results)
     print(out)
