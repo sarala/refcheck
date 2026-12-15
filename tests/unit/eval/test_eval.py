@@ -167,4 +167,4 @@ def test_refs_oa_200_is_complete() -> None:
 def test_gold_doi_dashes_match_hyphens() -> None:
     from refcheck.eval.metrics import _doi
 
-    assert _doi("10.1556/SOCEC.26.2004.2–3.2") == "10.1556/socec.26.2004.2-3.2"
+    assert _doi("10.1556/SOCEC.26.2004.2\u20133.2") == "10.1556/socec.26.2004.2-3.2"
