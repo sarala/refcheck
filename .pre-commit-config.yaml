@@ -20,7 +20,7 @@ repos:
         language: python
         additional_dependencies: [pre-commit-hooks==6.0.0]
         entry: check-added-large-files --maxkb=500
-        exclude: ^eval/datasets/  # versioned benchmark data (CC BY metadata, gzipped)
+        exclude: ^eval/(datasets|runs/baselines)/  # benchmark data and committed baseline runs
       - id: no-env-files
         name: block .env files
         language: fail
