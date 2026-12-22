@@ -82,7 +82,12 @@ def check_concentration(inp: CheckInput, cfg: C4Config) -> CheckResult:
             summary=f"{len(idxs)} of {considered} references ({share:.0%}) {what}.",
             explanation=f"{extra}{topic}".strip(),
             evidence=evidence,
-            details={"share": round(share, 4), "topic_overlap": overlap, "off_topic": off_topic},
+            details={
+                "share": round(share, 4),
+                "topic_overlap": overlap,
+                "off_topic": off_topic,
+                "reference_idxs": idxs,
+            },
         )
 
     # Journal.

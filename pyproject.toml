@@ -18,6 +18,7 @@ dependencies = [
     "httpx>=0.29,<0.30",
     "rapidfuzz>=3.14,<4",
     "jinja2>=3.1,<4",
+    "dspy>=3.5.1,<4",
 ]
 
 [dependency-groups]
@@ -56,6 +57,14 @@ plugins = ["pydantic.mypy"]
 [[tool.mypy.overrides]]
 module = ["alembic.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["dspy.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["refcheck.llm.*"]
+disallow_subclassing_any = false  # dspy.Signature is untyped
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

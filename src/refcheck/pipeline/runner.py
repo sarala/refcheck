@@ -8,9 +8,9 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from refcheck.db.models import Check, CheckStatus, StageResult, utcnow
+from refcheck.db.models import Check, CheckStatus, LLMCallRecord, StageResult, utcnow
 from refcheck.pipeline.context import PipelineContext
-from refcheck.pipeline.integrity import checks_stage, enrich_stage, report_stage
+from refcheck.pipeline.integrity import checks_stage, enrich_stage, llm_review_stage, report_stage
 from refcheck.pipeline.parse import StageError, parse_stage
 from refcheck.pipeline.resolve import resolve_references_stage
 
@@ -21,8 +21,16 @@ STAGES: list[tuple[str, Stage]] = [
     ("resolve_references", resolve_references_stage),
     ("enrich", enrich_stage),
     ("checks", checks_stage),
+    ("llm_review", llm_review_stage),
     ("report", report_stage),
 ]
+
+
+def _save_llm_calls(session: Session, check_id: str, ctx: PipelineContext) -> None:
+    if ctx.llm is None:
+        return
+    for call in ctx.llm.drain_calls():
+        session.add(LLMCallRecord(check_id=check_id, **call.model_dump()))
 
 
 def run_check(session: Session, check_id: str, ctx: PipelineContext) -> None:
@@ -47,10 +55,12 @@ def run_check(session: Session, check_id: str, ctx: PipelineContext) -> None:
             # Only our own StageError messages are stored; others may echo manuscript content.
             result.error = str(exc) if isinstance(exc, StageError) else type(exc).__name__
             result.status, result.finished_at = "failed", utcnow()
+            _save_llm_calls(session, check_id, ctx)
             check.status = CheckStatus.FAILED
             session.commit()
             return
         result.status, result.output, result.finished_at = "completed", output, utcnow()
+        _save_llm_calls(session, check_id, ctx)
         session.commit()
 
     check.status = CheckStatus.COMPLETED

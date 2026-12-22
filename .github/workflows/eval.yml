@@ -18,6 +18,9 @@ on:
       limit:
         description: First N papers (empty for all)
         default: ""
+      llm:
+        description: Model from config/llm.toml (required for the LLM sets, turns on the match judge for refs-oa-200)
+        default: ""
       baseline:
         description: Push the run to an eval-baseline branch
         type: boolean
@@ -50,8 +53,13 @@ jobs:
           path: eval/cache
           key: eval-cache-${{ inputs.set }}-${{ github.run_id }}
           restore-keys: eval-cache-${{ inputs.set }}-
+      - name: Check the LLM key
+        if: inputs.set == 'llm-smoke'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: uv run python -m refcheck.llm.smoke
       - name: Wait for GROBID
-        if: inputs.parser == 'grobid'
+        if: inputs.set == 'refs-oa-200' && inputs.parser == 'grobid'
         run: |
           for i in $(seq 1 60); do
             curl -fs http://localhost:8070/api/isalive && exit 0
@@ -59,14 +67,17 @@ jobs:
           done
           exit 1
       - name: Run
+        if: inputs.set != 'llm-smoke'
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM: ${{ inputs.llm }}
           SET: ${{ inputs.set }}
           SPLIT: ${{ inputs.split }}
           PARSER: ${{ inputs.parser }}
           LIMIT: ${{ inputs.limit }}
         run: |
           uv run python -m refcheck.eval.run --set "$SET" --split "$SPLIT" --parser "$PARSER" \
-            ${LIMIT:+--limit "$LIMIT"} | tee -a "$GITHUB_STEP_SUMMARY"
+            ${LIMIT:+--limit "$LIMIT"} ${LLM:+--llm "$LLM"} | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -74,7 +85,7 @@ jobs:
           path: eval/runs/
           retention-days: 30
       - name: Push baseline branch
-        if: inputs.baseline && success()
+        if: inputs.baseline && inputs.set != 'llm-smoke' && success()
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: eval-baseline/${{ github.run_id }}

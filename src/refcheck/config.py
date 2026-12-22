@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     config_dir: str = "config"
     crossref_mailto: str | None = None
     openalex_api_key: SecretStr | None = None
+    # Off: rule-based checks only, no manuscript text leaves for an LLM provider.
+    llm_enabled: bool = True
 
 
 @lru_cache

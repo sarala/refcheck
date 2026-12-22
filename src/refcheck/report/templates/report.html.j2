@@ -57,6 +57,13 @@
   <span class="badge">{{ f.severity.value }}</span> · {{ f.check_id }} {{ f.code.replace("_", " ") }} · confidence {{ "%.2f"|format(f.confidence) }}
   <p>{{ f.summary }}</p>
   <p class="explain">{{ f.explanation }}</p>
+  {% if f.details.citation_contexts %}
+  <ul>
+    {% for c in f.details.citation_contexts %}
+    <li>“{{ c.sentence }}” <span class="explain">{{ c.label.replace("_", " ") }} (LLM): {{ c.rationale }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
   {% if f.evidence %}
   <ul>
     {% for e in f.evidence %}
@@ -87,6 +94,7 @@
 
 <p class="meta">API calls: {% for k, v in report.api_calls.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}.
 {% if report.api_errors %}Errors: {% for k, v in report.api_errors.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}
-OpenAlex cost at the paid price: ${{ "%.4f"|format(report.openalex_cost_usd) }}.</p>
+OpenAlex cost at the paid price: ${{ "%.4f"|format(report.openalex_cost_usd) }}.
+{% if report.llm %}LLM {{ report.llm.model }}: {{ report.llm.calls }} calls, {{ report.llm.cache_hits }} cached, {{ report.llm.failed_calls }} failed, ${{ "%.4f"|format(report.llm.cost_usd) }} at the paid price.{% else %}No LLM review.{% endif %}</p>
 </body>
 </html>

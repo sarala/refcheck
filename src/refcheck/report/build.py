@@ -48,6 +48,18 @@ class ReportSummary(BaseModel):
     flags_by_check: dict[str, int]
 
 
+class LLMUsage(BaseModel):
+    """What the LLM steps did for this report. Absent when no LLM is configured."""
+
+    model: str
+    config_version: str
+    calls: int
+    cache_hits: int
+    failed_calls: int
+    cost_usd: float  # at the paid price
+    judgments: dict[str, int] = Field(default_factory=dict)
+
+
 class Report(BaseModel):
     check_id: str | None = None
     generated_at: datetime
@@ -60,6 +72,7 @@ class Report(BaseModel):
     api_calls: dict[str, int]
     api_errors: dict[str, int]
     openalex_cost_usd: float
+    llm: LLMUsage | None = None
 
 
 def _reference_text(ref: RawReference) -> str | None:
@@ -85,6 +98,7 @@ def build_report(
     result: CheckResult,
     config_version: str,
     check_id: str | None = None,
+    llm: LLMUsage | None = None,
 ) -> Report:
     flags_by_ref: dict[int, list[str]] = {}
     for f in result.flags:
@@ -140,4 +154,5 @@ def build_report(
         openalex_cost_usd=round(
             resolution_stats.openalex_cost_usd + enrichment.stats.openalex_cost_usd, 4
         ),
+        llm=llm,
     )
