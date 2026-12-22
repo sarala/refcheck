@@ -23,7 +23,7 @@ from refcheck.parsing.models import ParsedManuscript, RawReference
 AbstractLookup = Callable[[list[str]], Awaitable[dict[str, str]]]
 
 _REVIEWED_C1 = ("retracted_reference", "expression_of_concern")
-_CRITICAL = (ContextLabel.DISCUSSES_RETRACTION, ContextLabel.CONTRASTS_OR_CRITIQUES)
+CRITICAL = (ContextLabel.DISCUSSES_RETRACTION, ContextLabel.CONTRASTS_OR_CRITIQUES)
 _CONTEXT_TEXT = {
     ContextLabel.SUPPORTS_CLAIM: "as support for a claim",
     ContextLabel.BACKGROUND: "as background",
@@ -85,7 +85,7 @@ def _review_context(
     lowered = (
         flag.severity == Severity.HIGH
         and len(judged) == len(contexts)
-        and all(label in _CRITICAL for label in labels)
+        and all(label in CRITICAL for label in labels)
     )
     counts = Counter(labels)
     uses = ", ".join(f"{_CONTEXT_TEXT[k]} ({n})" for k, n in counts.most_common())

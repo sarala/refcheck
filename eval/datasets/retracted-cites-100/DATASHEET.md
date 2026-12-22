@@ -11,10 +11,16 @@
 
 ## Labels
 
-`labels.csv` (`case_id`, `label`, `note`) is made by hand by one annotator, without seeing model output or the stratum. Label definitions are those of `ClassifyCitationContext` in `src/refcheck/llm/signatures.py`. Until the file exists the set cannot be scored.
+`labels.csv` (`case_id`, `label`, `note`) is made by hand by one annotator, without seeing model output or the stratum. The question is the decision the report takes: do the authors show that they know the cited work has a problem?
+
+- `critical`: yes. They say it was retracted or discredited, doubt it, or disagree with it.
+- `relies`: no. They cite, use or build on it as if it were sound. Reporting mixed results from several works counts here.
+- `unclear`: the passage does not show it. Left out of the scores.
+
+The classifier's six labels map to this decision (`decision` in `src/refcheck/eval/llm_eval.py`), so the set does not test the difference between, say, `background` and `supports_claim`. Until the file exists the set cannot be scored.
 
 ## Limitations
 
 - One annotator, so there is no agreement figure; close calls carry a note.
-- Two sentences can be too little context to tell a claim from background.
+- Two sentences can be too little context to show what the authors know.
 - Biomedical papers dominate, as in PMC and Retraction Watch.

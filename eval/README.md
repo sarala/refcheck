@@ -51,7 +51,7 @@ End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GR
 ### LLM sets
 
 - **accuracy, macro_f1, \<label\>_precision, \<label\>_recall**: over cases the provider answered. `cases_unavailable_failed` counts the rest; `invalid_output_failed` counts answers unusable after the retry (scored as `unclear`).
-- **lower_severity_precision, lower_severity_recall** (`retracted-cites-100`): the report's decision, true when the label is `discusses_retraction` or `contrasts_or_critiques`.
+- **critical_precision, critical_recall** (`retracted-cites-100`): the report's decision against the hand label. A citation counts as critical when the model answers `discusses_retraction` or `contrasts_or_critiques`. Passages with an `unclear` hand label are left out (`cases_gold_unclear`).
 - **own_references_tangential_share** (`relevance-pairs`): share of a paper's own references rated `tangential`.
 - **\*_tokens_per_case, cost_usd_per_1000_cases, seconds_per_call_\***: cost at the paid price, cached answers included; latency from network calls only.
 - **llm_\*** (`refs-oa-200` with `--llm`): calls, cost per paper and latency of the match judge.

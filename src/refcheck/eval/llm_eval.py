@@ -15,6 +15,7 @@ import statistics
 from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, datetime
+from enum import StrEnum
 from pathlib import Path
 
 import httpx
@@ -25,6 +26,7 @@ from refcheck.eval.datasets import Split
 from refcheck.llm.engine import LLMCall
 from refcheck.llm.factory import LLMClient, build_llm
 from refcheck.llm.models import ContextLabel, JudgmentStatus, RelevanceLabel
+from refcheck.llm.review import CRITICAL
 from refcheck.llm.settings import load_llm_config
 from refcheck.resolvers.factory import USER_AGENT
 from refcheck.resolvers.http import ApiError
@@ -37,6 +39,14 @@ RELEVANCE_SET = "relevance-pairs"
 CONTEXT_SET = "retracted-cites-100"
 LLM_SETS = (RELEVANCE_SET, CONTEXT_SET)
 EVAL_MAX_CALLS = 100_000  # the provider's quota is the limit, not the per-job budget
+
+
+class ContextGold(StrEnum):
+    """Hand label: do the authors show that they know the cited work has a problem?"""
+
+    CRITICAL = "critical"  # yes: retracted, discredited, doubted or disagreed with
+    RELIES = "relies"  # no: cited, used or built on as if it were sound
+    UNCLEAR = "unclear"  # the passage does not show it
 
 
 class RelevancePair(BaseModel):
@@ -85,12 +95,12 @@ def load_contexts(datasets_dir: Path) -> list[ContextCase]:
     return [ContextCase.model_validate_json(x) for x in path.read_text().splitlines() if x]
 
 
-def load_labels(datasets_dir: Path) -> dict[str, ContextLabel]:
+def load_labels(datasets_dir: Path) -> dict[str, ContextGold]:
     path = datasets_dir / CONTEXT_SET / "labels.csv"
     if not path.exists():
         raise SystemExit(f"{path} is missing: the contexts have not been labelled yet")
     with path.open(newline="") as f:
-        return {r["case_id"]: ContextLabel(r["label"]) for r in csv.DictReader(f)}
+        return {r["case_id"]: ContextGold(r["label"]) for r in csv.DictReader(f)}
 
 
 async def _abstracts(ids: list[str], cache: Cache) -> dict[str, str]:
@@ -149,20 +159,19 @@ def usage_metrics(calls: list[LLMCall], n_cases: int) -> dict[str, float | int |
     }
 
 
-# Labels under which a citation does not lean on the retracted work (see refcheck.llm.review).
-CRITICAL = {ContextLabel.DISCUSSES_RETRACTION.value, ContextLabel.CONTRASTS_OR_CRITIQUES.value}
+def decision(label: ContextLabel) -> ContextGold:
+    """The report's decision for a model label: only a critical citation can lower a severity."""
+    return ContextGold.CRITICAL if label in CRITICAL else ContextGold.RELIES
 
 
 def _context_metrics(scored: list[tuple[str, str]]) -> dict[str, float | None]:
-    metrics = class_metrics(scored, [c.value for c in ContextLabel])
-    # The decision the report makes from the label: lower the severity or not.
-    binary = [("critical" if x in CRITICAL else "relies") for pair in scored for x in pair]
-    decision = class_metrics(list(zip(binary[::2], binary[1::2], strict=True)), ["critical"])
-    return {
-        **metrics,
-        "lower_severity_precision": decision["critical_precision"],
-        "lower_severity_recall": decision["critical_recall"],
-    }
+    # Gold is the decision, not the model's six labels. Passages the annotator could not
+    # decide are left out.
+    decided = [
+        (g, decision(ContextLabel(p)).value) for g, p in scored if g != ContextGold.UNCLEAR.value
+    ]
+    metrics = class_metrics(decided, [ContextGold.CRITICAL.value, ContextGold.RELIES.value])
+    return {"cases_gold_unclear": len(scored) - len(decided), **metrics}
 
 
 def _relevance_metrics(scored: list[tuple[str, str]]) -> dict[str, float | None]:
@@ -197,7 +206,7 @@ def _predict_pairs(pairs: list[RelevancePair], llm: LLMClient, cache: Cache) -> 
 
 
 def _predict_contexts(
-    cases: list[ContextCase], labels: dict[str, ContextLabel], llm: LLMClient
+    cases: list[ContextCase], labels: dict[str, ContextGold], llm: LLMClient
 ) -> list[Prediction]:
     out = []
     for n, c in enumerate(cases, 1):

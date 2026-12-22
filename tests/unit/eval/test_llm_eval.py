@@ -22,13 +22,17 @@ def test_class_metrics() -> None:
 def test_context_metrics_score_the_severity_decision() -> None:
     m = _context_metrics(
         [
-            ("discusses_retraction", "contrasts_or_critiques"),  # wrong label, right decision
-            ("supports_claim", "discusses_retraction"),  # would wrongly lower severity
+            ("critical", "contrasts_or_critiques"),
+            ("critical", "discusses_retraction"),
+            ("relies", "discusses_retraction"),  # would wrongly lower severity
+            ("relies", "unclear"),  # keeps the severity, which is right
+            ("unclear", "background"),  # not scored
         ]
     )
-    assert m["accuracy"] == 0
-    assert m["lower_severity_recall"] == 1.0
-    assert m["lower_severity_precision"] == 0.5
+    assert m["cases_gold_unclear"] == 1
+    assert m["accuracy"] == 0.75
+    assert m["critical_recall"] == 1.0
+    assert m["critical_precision"] == 0.6667
 
 
 def test_tangential_counts_as_related() -> None:

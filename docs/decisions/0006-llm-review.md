@@ -18,4 +18,4 @@ Date: 2026-12-22. Status: accepted.
 
 - Match judge: `refs-oa-200` with and without `--llm`.
 - Relevance: `relevance-pairs`, labelled by construction.
-- Citation context: `retracted-cites-100`, labelled by hand. Besides accuracy and macro F1 it reports precision and recall of the decision to lower a severity, where precision matters most.
+- Citation context: `retracted-cites-100`, labelled by hand with the decision the report takes (critical of the work or not) instead of the six labels. Precision of `critical` matters most, because an error there lowers a severity wrongly.

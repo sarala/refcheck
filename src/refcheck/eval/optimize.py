@@ -17,9 +17,10 @@ import dspy
 from refcheck.cache import SqliteCache
 from refcheck.eval.datasets import DATASETS_DIR, Split
 from refcheck.eval.llm_eval import (
-    CRITICAL,
     EVAL_MAX_CALLS,
     ContextCase,
+    ContextGold,
+    decision,
     load_contexts,
     load_labels,
 )
@@ -38,30 +39,35 @@ VALIDATION_EVERY = 3
 
 
 def score_label(gold: str, predicted: str) -> tuple[float, str]:
-    """Score and written feedback. A wrong severity decision costs more than a near miss."""
-    if gold == predicted:
-        return 1.0, f"Correct: {gold}."
-    same_decision = (gold in CRITICAL) == (predicted in CRITICAL)
-    feedback = f"The right label is {gold}, not {predicted}."
-    if same_decision:
-        return 0.3, feedback
-    return 0.0, feedback + (
-        " This mistake matters most: it confuses citing the work as sound with citing it"
-        " critically or as retracted."
+    """Score and written feedback on the severity decision, the part that has a gold label."""
+    right = decision(ContextLabel(predicted)) == gold
+    if right:
+        return 1.0, f"Correct: {predicted} leads to the right decision."
+    if gold == ContextGold.CRITICAL:
+        return 0.0, (
+            f"Wrong: {predicted}. The authors show that they know the cited work has a problem:"
+            " they say it was retracted or discredited, doubt it, or disagree with it."
+            " Use discusses_retraction or contrasts_or_critiques."
+        )
+    return 0.0, (
+        f"Wrong: {predicted}. The authors cite, use or build on the work as if it were sound."
+        " Reporting mixed results from several works is not criticism of this one."
+        " Use supports_claim, background or methods_or_data."
     )
 
 
 def metric(gold: Any, pred: Any, trace: Any = None, name: Any = None, step: Any = None) -> Any:
-    score, feedback = score_label(gold.label, getattr(pred, "label", ContextLabel.UNCLEAR.value))
+    predicted = getattr(pred, "label", ContextLabel.UNCLEAR.value)
+    score, feedback = score_label(gold.decision, predicted)
     return dspy.Prediction(score=score, feedback=feedback)
 
 
-def to_example(case: ContextCase, label: ContextLabel, limit: int) -> Any:
+def to_example(case: ContextCase, gold: ContextGold, limit: int) -> Any:
     return dspy.Example(
         cited_work=clean_field(case.cited_work, limit),
         section=clean_field(case.section, limit),
         passage=clean_field(case.passage, limit),
-        label=label.value,
+        decision=gold.value,
     ).with_inputs("cited_work", "section", "passage")
 
 
@@ -85,7 +91,9 @@ def main() -> None:
 
     labels = load_labels(args.datasets_dir)
     cases = [
-        c for c in load_contexts(args.datasets_dir) if c.split == Split.DEV and c.case_id in labels
+        c
+        for c in load_contexts(args.datasets_dir)
+        if c.split == Split.DEV and labels.get(c.case_id, ContextGold.UNCLEAR) != "unclear"
     ]
     limit = config.limits.max_field_chars
     examples = [to_example(c, labels[c.case_id], limit) for c in cases]

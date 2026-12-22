@@ -14,12 +14,13 @@ from tests.unit.llm.fakes import FakeProvider, fake_llm, prompt_text, xml
 NEW_PROMPT = "Label the citation. Retraction words mean discusses_retraction."
 
 
-def test_score_punishes_wrong_severity_decisions_most() -> None:
-    right, _ = optimize.score_label("background", "background")
-    near, _ = optimize.score_label("background", "supports_claim")
-    bad, feedback = optimize.score_label("background", "discusses_retraction")
-    assert right > near > bad
-    assert "matters most" in feedback
+def test_score_follows_the_severity_decision() -> None:
+    assert optimize.score_label("relies", "background")[0] == 1
+    assert optimize.score_label("critical", "contrasts_or_critiques")[0] == 1
+    assert optimize.score_label("relies", "discusses_retraction")[0] == 0
+    score, feedback = optimize.score_label("critical", "supports_claim")
+    assert score == 0
+    assert "discusses_retraction" in feedback
 
 
 def test_optimizer_reads_dev_only_and_saves_a_loadable_program(
@@ -42,7 +43,7 @@ def test_optimizer_reads_dev_only_and_saves_a_loadable_program(
         for i in range(12)
     ]
     (root / "contexts.jsonl").write_text("".join(c.model_dump_json() + "\n" for c in cases))
-    rows = "".join(f"c{i},discusses_retraction,\n" for i in range(12))
+    rows = "".join(f"c{i},critical,\n" for i in range(12))
     (root / "labels.csv").write_text("case_id,label,note\n" + rows)
 
     def student(request: Request) -> str:
