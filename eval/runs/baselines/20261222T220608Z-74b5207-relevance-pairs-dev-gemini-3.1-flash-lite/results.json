@@ -1,0 +1,679 @@
+{
+ "run_id": "20261222T220608Z-74b5207-relevance-pairs-dev-gemini-3.1-flash-lite",
+ "set": "relevance-pairs",
+ "split": "dev",
+ "parser": "n/a",
+ "llm": "gemini-3.1-flash-lite",
+ "llm_config_version": "2026-12-22",
+ "module_version": "1",
+ "program": "hand-written",
+ "git_sha": "74b5207",
+ "started_at": "2026-12-22T22:06:08.832891+00:00",
+ "finished_at": "2026-12-22T22:15:43.915738+00:00",
+ "metrics": {
+  "cases": 92,
+  "cases_unavailable_failed": 0,
+  "invalid_output_failed": 0,
+  "accuracy": 0.9891,
+  "macro_f1": 0.9891,
+  "relevant_precision": 1.0,
+  "relevant_recall": 0.9783,
+  "unrelated_precision": 0.9787,
+  "unrelated_recall": 1.0,
+  "own_references_tangential_share": 0.1522,
+  "input_tokens_per_case": 972.9,
+  "output_tokens_per_case": 167.2,
+  "cost_usd_per_1000_cases": 0.494,
+  "seconds_per_call_p50": 3.67,
+  "seconds_per_call_p95": 7.3,
+  "llm_calls": 92,
+  "llm_cache_hits": 0,
+  "llm_failed_calls": 0
+ },
+ "cases": [
+  {
+   "case_id": "PMC10022371-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work discusses global mental health aid, policy, and funding strategies (specifically the \"Value for money\" aspect of aid), which provides context and justification for why integrating mental health into broader global development research and policy\u2014the core topic of the manuscript\u2014is necessary and impactful."
+  },
+  {
+   "case_id": "PMC10022371-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited paper focuses on orthopedic surgery outcomes (total knee arthroplasty), which has no topical, methodological, or thematic connection to the manuscript's focus on mainstreaming mental health within Sustainable Development Goals research."
+  },
+  {
+   "case_id": "PMC10180086-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work addresses the effect of steam curing (a specific temperature treatment) on concrete strength, which provides relevant context for the manuscript's investigation into the temperature-dependent hydration and strength-enhancing effects of nano-sized C-S-H."
+  },
+  {
+   "case_id": "PMC10180086-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses cement chemistry and construction materials, while the cited work describes a medical case study about a skin condition following a COVID-19 vaccination; these topics are completely unrelated."
+  },
+  {
+   "case_id": "PMC10309297-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The cited paper provides broad epidemiological context regarding infertility prevalence and treatment-seeking behavior, which serves as general background information for a study focusing on the health and well-being of the infertile population."
+  },
+  {
+   "case_id": "PMC10309297-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript is about human reproductive health and psychology, whereas the cited paper discusses plant ecology and biogeography, making them completely unrelated."
+  },
+  {
+   "case_id": "PMC10496495-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The manuscript focuses on PDIA6 and PDIA4 as key mediators of cancer growth inhibition, while the cited paper provides a functional characterization of another protein disulfide isomerase (PDI) family member, P5, which is structurally and functionally analogous to the proteins investigated in the manuscript."
+  },
+  {
+   "case_id": "PMC10496495-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates cancer therapeutics and ER translocon inhibition, while the cited paper discusses microwave rainfall retrieval algorithms using satellite data; there is no topical connection."
+  },
+  {
+   "case_id": "PMC10636340-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The manuscript is a \"rapid review,\" which is a methodology for conducting systematic literature reviews, and it likely employs content analysis or systematic review techniques to synthesize the literature, making the cited work on best practices for content analysis a relevant methodological reference."
+  },
+  {
+   "case_id": "PMC10636340-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript focuses on AI ethics and education in the context of medical imaging, whereas the cited paper discusses the mental health effects of severe physical punishment on children in Brazil; there is no thematic or methodological overlap."
+  },
+  {
+   "case_id": "PMC10757499-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The cited study focuses on the role of the Hedgehog signaling pathway in aggressive, advanced gastric adenocarcinomas, which contrasts with the manuscript's focus on the distinct, generally indolent, and biologically unique gastric adenocarcinoma of the fundic gland type."
+  },
+  {
+   "case_id": "PMC10757499-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on hydrogels for cartilage wound healing, which bears no topical or methodological relationship to the clinical review of gastric adenocarcinoma."
+  },
+  {
+   "case_id": "PMC11062869-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work introduces the \"Forgotten Joint Score\" (FJS), which the manuscript explicitly uses as one of the primary outcome measures to assess functional results in the patients studied."
+  },
+  {
+   "case_id": "PMC11062869-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work concerns physics regarding crack propagation, which is completely unrelated to the clinical orthopedic research on total knee arthroplasty outcomes presented in the manuscript."
+  },
+  {
+   "case_id": "PMC11198045-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper directly addresses the choice of prosthesis for aortic valve replacement, which is the core question posed by the manuscript title."
+  },
+  {
+   "case_id": "PMC11198045-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses medical devices for heart surgery, while the cited work pertains to civil engineering and concrete construction materials, indicating there is no plausible relationship between the two topics."
+  },
+  {
+   "case_id": "PMC11210374-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work titled \"Diabetic dyslipidemia\" directly addresses the core subject matter of the manuscript, which investigates the prevalence and characteristics of dyslipidemia in patients with type 2 diabetes."
+  },
+  {
+   "case_id": "PMC11210374-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates clinical health outcomes related to diabetes and dyslipidemia in a specific human population, while the cited paper discusses the physical electronic properties of oligothiophene molecules, representing completely different and unrelated fields of research."
+  },
+  {
+   "case_id": "PMC11214687-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work is a case report on neonatal tetanus that mirrors the manuscript's focus on clinical presentation, diagnosis, and public health implications, making it directly relevant to the manuscript's literature review and thematic content."
+  },
+  {
+   "case_id": "PMC11214687-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses a clinical case of neonatal tetanus and public health vaccination efforts, whereas the cited paper focuses on botanical ecology and factors influencing plant species range sizes, with no thematic overlap."
+  },
+  {
+   "case_id": "PMC11364180-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work provides clinical guidelines and recommendations for Hepatitis B vaccination policies (specifically in the US), which serves as a foundational context for understanding vaccination standards and risk-based strategies relevant to the manuscript's study on vaccination uptake."
+  },
+  {
+   "case_id": "PMC11364180-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript focuses on public health, epidemiology, and Hepatitis B vaccination uptake in a community setting, whereas the cited work is a molecular biology study concerning protein structure and enzyme function (P5 isomerase)."
+  },
+  {
+   "case_id": "PMC11524245-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The cited work addresses factors (habitat area, climate stability) influencing species range sizes on a continental scale, which is distinct from the manuscript's focus on community-level beta diversity and environmental filtering along a local elevation gradient, making the link tangential at best."
+  },
+  {
+   "case_id": "PMC11524245-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates ecological patterns of woody plant biodiversity in subtropical forests, while the cited paper examines cellular and molecular mechanisms related to pancreatic cancer metastasis; these topics are completely disparate with no thematic or methodological connection."
+  },
+  {
+   "case_id": "PMC11999236-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited study provides foundational mechanistic evidence for how SIRT1 influences cardiovascular health via endothelial nitric oxide synthase, which directly supports the manuscript's discussion of the oxytocin-SIRT1 axis in the context of cardiovascular health."
+  },
+  {
+   "case_id": "PMC11999236-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited paper focuses on the epidemiological association between physical punishment and child mental health in a specific population, which has no evident thematic or mechanistic link to the molecular signaling interplay between oxytocin and SIRT1 discussed in the manuscript."
+  },
+  {
+   "case_id": "PMC4791525-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work provides guidance on conducting and coding elite interviews, which is a methodological resource directly applicable to the manuscript's use of semi-structured interviews with health professionals and key informants."
+  },
+  {
+   "case_id": "PMC4791525-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on tissue engineering and hydrogel materials for cartilage wound healing, which has no connection to the health systems, supply chain management, or public health strategies for hypertension discussed in the manuscript."
+  },
+  {
+   "case_id": "PMC4977907-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work investigates liver metabolism (lipid handling and VLDL production) in ovariectomized rats undergoing exercise, which provides critical physiological context regarding hepatic fat accumulation that the manuscript explicitly compares its findings of glucose metabolism against."
+  },
+  {
+   "case_id": "PMC4977907-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates physiological and molecular changes in rats due to exercise and hormonal status, whereas the cited paper discusses the physical electronic properties of oligothiophene molecules, and there is no apparent link between these disparate fields."
+  },
+  {
+   "case_id": "PMC5012755-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper evaluates treatment modalities (radiotherapy and surgery) for adenoid cystic carcinoma of the head and neck, which provides essential clinical context and comparative outcomes relevant to the manuscript's review of this specific tumor type."
+  },
+  {
+   "case_id": "PMC5012755-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript is a medical case report concerning cancer pathology, while the cited paper is about meteorological data processing and satellite rainfall retrieval algorithms; there is no topical or methodological connection between these subjects."
+  },
+  {
+   "case_id": "PMC5270889-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work addresses fundamental crack mechanics relevant to understanding the fracture energy and energy dissipation processes discussed in the manuscript."
+  },
+  {
+   "case_id": "PMC5270889-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work provides methodological guidelines for content analysis in the social sciences, which has no connection to the geophysical experiments and seismological analysis of earthquake fracture energy presented in the manuscript."
+  },
+  {
+   "case_id": "PMC5418929-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work introduces PhysioNet, which is the source of the databases used in the manuscript for evaluating the proposed algorithm; therefore, it is directly relevant as the source of the data and a foundational resource for the research."
+  },
+  {
+   "case_id": "PMC5418929-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript focuses on fetal electrocardiography and signal processing algorithms, while the cited paper discusses crack propagation in materials, which are completely different scientific fields."
+  },
+  {
+   "case_id": "PMC5465950-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work examines the single-molecule conductance of a structurally related family of oligothiophenes using the same experimental technique (STM-BJ), providing a foundational study on the transport properties of oligothiophene backbones that the manuscript builds upon."
+  },
+  {
+   "case_id": "PMC5465950-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses molecular electronics and charge carrier polarity in thiophene derivatives, while the cited paper investigates cell biology and signaling pathways in pancreatic islet cells, indicating no topical, methodological, or conceptual connection."
+  },
+  {
+   "case_id": "PMC5554991-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "Both papers investigate outcomes and kinematics following Total Knee Arthroplasty, making the cited meta-analysis a relevant context for comparing the findings of the manuscript's specific gait analysis."
+  },
+  {
+   "case_id": "PMC5554991-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work concerns concrete engineering and materials science, which has no conceptual, methodological, or topical link to the manuscript's focus on clinical biomechanics and gait analysis following total knee arthroplasty."
+  },
+  {
+   "case_id": "PMC5611618-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The cited paper discusses plant-fungal root symbioses (mycorrhizal fungi and endophytes), which falls under the broader umbrella of filamentous fungi biology, but it is not directly related to the manuscript's specific focus on industrial biotechnology (cell factories) and fungal pathogenesis."
+  },
+  {
+   "case_id": "PMC5611618-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript focuses on fungal biotechnology and fungal pathogens, while the cited work describes hydrogels for cartilage wound healing, which is unrelated to the biological study or industrial application of filamentous fungi."
+  },
+  {
+   "case_id": "PMC5797450-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The cited paper focuses on the microbial ecology of *Sarracenia* pitcher plants, which is a specific biological aspect of carnivorous plants that is distinct from the manuscript's focus on comparative functional genomics and evolutionary convergence at the gene level."
+  },
+  {
+   "case_id": "PMC5797450-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited paper focuses on the mental health impacts of physical punishment on children in Brazil, which shares no subject matter, methodology, or conceptual framework with the manuscript's focus on plant evolutionary genomics and functional convergence."
+  },
+  {
+   "case_id": "PMC5804412-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper focuses on the specific patterns of synechial angle closure in chronic primary angle-closure glaucoma (CPACG), which provides context and background methodology for understanding the nature of the glaucoma being studied in the manuscript."
+  },
+  {
+   "case_id": "PMC5804412-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited paper pertains to construction materials and concrete curing, which is entirely unrelated to the medical research on ocular biometry and glaucoma presented in the manuscript."
+  },
+  {
+   "case_id": "PMC5844735-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work investigates the anti-inflammatory mechanism of luteolin, specifically identifying the blockade of the Src/Syk/NF-\u03baB signaling pathway, which is highly relevant to the manuscript's findings that tulobuterol patch suppresses the same Syk/NF-\u03baB pathway to alleviate asthmatic inflammation."
+  },
+  {
+   "case_id": "PMC5844735-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates the pharmacological treatment of allergic asthma in a mouse model, whereas the cited work discusses ecological factors determining plant species range sizes, with no thematic overlap."
+  },
+  {
+   "case_id": "PMC6138114-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited study is relevant as it examines the relationship between physical punishment (a form of maltreatment) and child mental health problems, using the same Child Behavior Checklist (CBCL) instrument as the manuscript, and thus serves as part of the broader literature on the impact of maltreatment on adolescent outcomes."
+  },
+  {
+   "case_id": "PMC6138114-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates psychological and behavioral outcomes in adolescents related to maltreatment and parental rejection, while the cited work is a medical review of syphilis, an infectious disease, with no discernible connection to the manuscript's topic."
+  },
+  {
+   "case_id": "PMC6238678-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work focuses on the molecular epidemiology of African swine fever in a geographically proximate region (East Africa), which is directly relevant to a study characterizing ASF virus genotypes in Zambia and discussing their regional emergence."
+  },
+  {
+   "case_id": "PMC6238678-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses veterinary virology and the epidemiology of African swine fever, while the cited work focuses on satellite-based microwave rainfall retrieval algorithms; there is no thematic connection between these two fields."
+  },
+  {
+   "case_id": "PMC6312924-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work provides fundamental context on the known function of GAK in clathrin uncoating and vesicle trafficking, which is the baseline biological process the manuscript builds upon and expands by identifying new substrates for GAK."
+  },
+  {
+   "case_id": "PMC6312924-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on single-molecule conductance in oligothiophenes using scanning tunneling microscopy, which is unrelated to the biological study of GAK kinase and Na+/K+-ATPase trafficking in neurons."
+  },
+  {
+   "case_id": "PMC6394438-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work addresses the broad topic of surgery during pregnancy and its impact on fetal outcomes, which serves as foundational context for the manuscript's specific focus on comparing laparoscopic and open surgical approaches for adnexal masses."
+  },
+  {
+   "case_id": "PMC6394438-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work on crack propagation in materials science has no thematic, methodological, or practical connection to the surgical comparison of laparoscopy and open surgery during pregnancy."
+  },
+  {
+   "case_id": "PMC6420975-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper presents an opposing finding\u2014that SOD promotes cancer cell invasion\u2014which provides essential scientific context and contrast to the manuscript's thesis that an SOD3-mimetic (PNA) inhibits metastasis by reducing reactive oxygen species."
+  },
+  {
+   "case_id": "PMC6420975-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on satellite-based microwave rainfall retrieval algorithms, which is entirely unrelated to the manuscript's focus on cancer therapy and SOD3-mimetic drugs."
+  },
+  {
+   "case_id": "PMC6603524-relevant",
+   "gold": "relevant",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on the clinical characterization and diagnosis of a specific parkinsonian subtype, whereas the manuscript is a technical study on non-linear signal processing of neural activity in Parkinson's disease for stimulation control; the citation is unrelated as it does not inform the method, data, or technical approach of the manuscript."
+  },
+  {
+   "case_id": "PMC6603524-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on tissue engineering and hydrogels for cartilage repair, which bears no topical, methodological, or conceptual relationship to the manuscript's focus on non-linear dynamical analysis of neural signals for deep brain stimulation."
+  },
+  {
+   "case_id": "PMC6956940-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper provides a methodology for retrieving precipitation profiles using TRMM satellite data, which the manuscript likely relies upon as a source for the observational data used to analyze tropical moisture aggregation and cloud characteristics."
+  },
+  {
+   "case_id": "PMC6956940-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript focuses on tropical atmospheric physics, specifically moisture aggregation and radiative heating, while the cited work discusses geopolitical factors, foreign aid, and mental health, making them entirely unrelated in subject matter."
+  },
+  {
+   "case_id": "PMC7136538-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work provides the foundational definition and functional characterization of BTLA as an immune inhibitory receptor, which is the central molecule investigated in the manuscript."
+  },
+  {
+   "case_id": "PMC7136538-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on the psychological impact of severe physical punishment on children in Brazil, which has no connection to the immunology of dendritic cells or tuberculosis pathogenesis described in the manuscript."
+  },
+  {
+   "case_id": "PMC7338602-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work provides methodologies for analyzing FMR1 alleles, which is fundamentally related to the manuscript's focus on studying Fmr1 CGG repeat expansion mechanisms and phenotypes in a new mouse model."
+  },
+  {
+   "case_id": "PMC7338602-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses molecular biology and genetics related to Fragile X syndrome, while the cited paper pertains to physics and material science regarding crack propagation, which are entirely unrelated fields of study."
+  },
+  {
+   "case_id": "PMC7338675-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper establishes the foundational mechanism of how the MD-2/TLR4 complex functions to recognize endotoxin (LPS), providing essential context and a standard model for the manuscript, which investigates how a different ligand (heme) utilizes this same MD-2/TLR4 machinery."
+  },
+  {
+   "case_id": "PMC7338675-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on the single-molecule conductance of oligothiophenes in physics and materials science, which has no thematic or methodological connection to the biochemical study of heme activation of the MD-2/TLR4 complex in immunology."
+  },
+  {
+   "case_id": "PMC7487798-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The manuscript investigates the role of microneme proteins in *Neospora caninum* growth and cites research on *Toxoplasma gondii* microneme proteins (specifically MIC3) as a comparative reference for the function of this protein family in related Apicomplexan parasites."
+  },
+  {
+   "case_id": "PMC7487798-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses molecular mechanisms in the parasite Neospora caninum, while the cited paper concerns construction materials and concrete curing, representing completely unrelated research fields."
+  },
+  {
+   "case_id": "PMC7916269-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper investigates the prognostic relevance of baseline neutrophils and the neutrophil-to-lymphocyte ratio (NLR) in metastatic melanoma patients, which is relevant to the manuscript's investigation of NLR as a predictive biomarker in lung cancer patients, demonstrating the broader clinical utility of these systemic inflammatory markers in oncology."
+  },
+  {
+   "case_id": "PMC7916269-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript concerns oncology and clinical markers in lung cancer, while the cited paper discusses plant ecology, climate stability, and species range sizes, with no plausible connection between these fields."
+  },
+  {
+   "case_id": "PMC7927205-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work discusses an alternative surgical technology (piezosurgery) for the same clinical procedure (crown lengthening) addressed in the manuscript, making it relevant as a comparative technique in the field of surgical crown lengthening."
+  },
+  {
+   "case_id": "PMC7927205-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses a dental surgical technique (crown lengthening), while the cited work focuses on cancer treatment (immunotherapy for glioma), representing completely different medical fields with no clear connection."
+  },
+  {
+   "case_id": "PMC8240604-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work focuses on the release of a specific growth factor (TGF-\u03b21) from a hydrogel scaffold in a cartilage repair context, representing a specific drug delivery and tissue engineering application that the manuscript's proposed microparticle platform is designed to support."
+  },
+  {
+   "case_id": "PMC8240604-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited paper focuses on intracellular mechanisms of endocytosis (clathrin-mediated pathways) in HeLa cells, which lacks a clear, plausible connection to the manuscript's focus on developing thiolated gelatin microparticles for drug delivery and tissue engineering."
+  },
+  {
+   "case_id": "PMC8377802-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper provides a broad clinical and epidemiological overview of syphilis, including its re-emergence and diagnostic challenges, which directly supports the background and context provided in the manuscript regarding the global resurgence and clinical nature of the disease."
+  },
+  {
+   "case_id": "PMC8377802-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work on mechanical crack propagation is completely unrelated to the manuscript's topic of maternal syphilis screening and epidemiology in a clinical setting."
+  },
+  {
+   "case_id": "PMC8503772-relevant",
+   "gold": "relevant",
+   "predicted": "tangential",
+   "status": "ok",
+   "rationale": "The cited work discusses the pathogenesis and biological role of Staphylococcal Enterotoxin B (SEB) in autoimmune diseases, whereas the manuscript is a molecular docking study focusing on a different toxin (Enterotoxin I) and its interaction with antibiotic analogues, making the cited work providing background on a different toxin type tangential."
+  },
+  {
+   "case_id": "PMC8503772-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work focuses on satellite-based microwave rainfall retrieval algorithms, which is completely unrelated to the molecular docking analysis of bacterial proteins and antibiotic analogues described in the manuscript."
+  },
+  {
+   "case_id": "PMC8885356-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work discusses a method (Controlled Temperature Chain, or CTC) to overcome logistical barriers in vaccine delivery in resource-limited settings, which is highly relevant to the manuscript's focus on identifying implementation approaches and solutions for delivering Hepatitis B birth-dose vaccines in similar challenging environments."
+  },
+  {
+   "case_id": "PMC8885356-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript focuses on vaccination policies and implementation for Hepatitis B in sub-Saharan Africa, while the cited work addresses a completely different medical condition (diabetic dyslipidemia) with no connection to the research topic."
+  },
+  {
+   "case_id": "PMC9282894-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work provides a comprehensive overview of immunotherapy management and challenges in glioma, which serves as critical background context for the manuscript's investigation into how its proposed lncRNA signature correlates with immune checkpoint therapy responses."
+  },
+  {
+   "case_id": "PMC9282894-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The cited work concerns plant ecology and biogeography, which is entirely unrelated to the manuscript's focus on molecular oncology, specifically lncRNA signatures in glioma."
+  },
+  {
+   "case_id": "PMC9339096-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper provides a specific case report of the exact condition (bullous pemphigoid) following the specific trigger (COVID-19 vaccine) that is the subject of the manuscript, making it direct evidence supporting the manuscript's premise."
+  },
+  {
+   "case_id": "PMC9339096-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses a dermatological autoimmune reaction following vaccination, while the cited paper investigates hydrogels for cartilage wound healing; there is no discernible thematic or methodological connection between these two research areas."
+  },
+  {
+   "case_id": "PMC9382321-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work focuses on the exact same clinical condition (lateral epicondylosis, which is tennis elbow) and treatment modality (platelet-rich plasma) as the manuscript, making it highly relevant to the review."
+  },
+  {
+   "case_id": "PMC9382321-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript is a medical review on orthopedic therapy for tennis elbow, while the cited paper discusses molecular electronics and conductance in oligothiophenes; there is no topical or methodological connection between these fields."
+  },
+  {
+   "case_id": "PMC9428856-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited paper investigates the signaling pathways, specifically ERK1/2 and p38 MAPK, through which IL-1\u03b2 induces nitric oxide (NO) synthesis in pancreatic beta cells, providing necessary background context for the manuscript's investigation into IL-1\u03b2-induced inflammation and NO production in the same cell type."
+  },
+  {
+   "case_id": "PMC9428856-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript investigates biological mechanisms involving butyrate and pancreatic beta cells, while the cited paper discusses civil engineering and material science (concrete curing), representing completely different research fields with no plausible connection."
+  },
+  {
+   "case_id": "PMC9800942-relevant",
+   "gold": "relevant",
+   "predicted": "relevant",
+   "status": "ok",
+   "rationale": "The cited work addresses paraneoplastic neurological syndromes in the context of modern cancer therapies, which is directly relevant to the manuscript's focus on a specific paraneoplastic syndrome (Opsoclonus-Myoclonus Syndrome) associated with small-cell lung cancer."
+  },
+  {
+   "case_id": "PMC9800942-unrelated",
+   "gold": "unrelated",
+   "predicted": "unrelated",
+   "status": "ok",
+   "rationale": "The manuscript discusses a medical case report concerning a specific paraneoplastic neurological syndrome associated with small-cell lung cancer, while the cited paper investigates the psychosocial impact of physical punishment on children's mental health in an urban Brazilian population, topics which share no clinical, methodological, or thematic overlap."
+  }
+ ]
+}
