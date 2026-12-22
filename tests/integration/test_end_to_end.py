@@ -34,9 +34,9 @@ def pg_client() -> TestClient:
 
 
 FIXTURE_DOI = "10.1371/journal.pone.0217918"
-FIXTURE_PDF_URL = (
-    "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0217918&type=printable"
-)
+# PDFs come from the PMC open access dataset on AWS, so publisher outages do not fail CI.
+PMC_S3 = "https://pmc-oa-opendata.s3.amazonaws.com"
+FIXTURE_PDF_URL = f"{PMC_S3}/PMC6563977.1/PMC6563977.1.pdf"
 
 
 @pytest.fixture(scope="module")
@@ -84,9 +84,7 @@ async def _resolve(refs: list[RawReference]) -> list[ResolvedReference]:
     return resolved
 
 
-RETRACTED_CITATION_PDF = (
-    "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0270872&type=printable"
-)
+RETRACTED_CITATION_PDF = f"{PMC_S3}/PMC9295990.1/PMC9295990.1.pdf"
 
 
 def test_report_flags_known_retracted_citation(pg_client: TestClient) -> None:
