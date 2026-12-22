@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test test-integration migrate run eval eval-compare
+.PHONY: check lint typecheck test test-integration migrate run eval eval-compare load-retractions
 
 check: lint typecheck test
 
@@ -31,3 +31,6 @@ eval:
 
 eval-compare:
 	uv run python -m refcheck.eval.compare $(BASE) $(HEAD)
+
+load-retractions:
+	uv run python -m refcheck.resolvers.retraction_watch

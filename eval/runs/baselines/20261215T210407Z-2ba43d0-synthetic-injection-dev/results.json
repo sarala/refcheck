@@ -1,0 +1,2558 @@
+{
+ "run_id": "20261215T210407Z-2ba43d0-synthetic-injection-dev",
+ "set": "synthetic-injection",
+ "split": "dev",
+ "parser": "n/a",
+ "git_sha": "2ba43d0",
+ "checks_version": "2026-12-15",
+ "started_at": "2026-12-15T21:04:07.237544+00:00",
+ "finished_at": "2026-12-15T21:04:27.568963+00:00",
+ "metrics": {
+  "cases": 70,
+  "cases_failed": 0,
+  "c1_retracted_recall": 0.9667,
+  "c2_fabricated_recall": 0.9333,
+  "c2_wrong_doi_recall": 1.0,
+  "c3_self_citation_recall": 1.0,
+  "c4_journal_stacking_recall": 1.0,
+  "c4_stacking_off_topic_share": 1.0,
+  "c5_author_retractions_recall": 1.0,
+  "c3_false_positive_rate": 0.1,
+  "c4_false_positive_rate": 0.1,
+  "c5_flags_per_control": 0.4,
+  "c1_flags_per_control": 0.0,
+  "c2_flags_per_control": 0.5,
+  "control_self_citation_share_median": 0.025,
+  "control_journal_max_share_median": 0.1138,
+  "seconds_per_case_p50": 0.19,
+  "seconds_per_case_p95": 0.54,
+  "api_calls": 14,
+  "cache_hit_rate": 0.9988,
+  "api_errors": 14,
+  "openalex_cost_usd_per_case": 0.0
+ },
+ "cases": [
+  {
+   "case_id": "dev-PMC7136538-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 6,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.15,
+    "journal_max_share": 0.125,
+    "journal_considered": 40,
+    "author_max_share": 0.1,
+    "author_considered": 40,
+    "author_group_max_share": 0.15
+   },
+   "seconds": 0.194,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 76,
+    "openalex.lookup": 40,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC7136538-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 6,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.1395,
+    "journal_max_share": 0.1163,
+    "journal_considered": 43,
+    "author_max_share": 0.093,
+    "author_considered": 43,
+    "author_group_max_share": 0.1395
+   },
+   "seconds": 0.192,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 81,
+    "openalex.lookup": 43,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 44,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC7136538-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 6,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.1395,
+    "journal_max_share": 0.1163,
+    "journal_considered": 43,
+    "author_max_share": 0.093,
+    "author_considered": 43,
+    "author_group_max_share": 0.1395
+   },
+   "seconds": 0.195,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 77,
+    "openalex.lookup": 41,
+    "crossref.search": 3,
+    "openalex.search": 3,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC7136538-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 6,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.1429,
+    "journal_max_share": 0.119,
+    "journal_considered": 42,
+    "author_max_share": 0.0952,
+    "author_considered": 42,
+    "author_group_max_share": 0.1429
+   },
+   "seconds": 0.188,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 80,
+    "openalex.lookup": 40,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.work": 43,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC7136538-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation",
+    "C4:author_group_concentration",
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 28,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.4516,
+    "journal_max_share": 0.0806,
+    "journal_considered": 62,
+    "author_max_share": 0.1452,
+    "author_considered": 62,
+    "author_group_max_share": 0.4355
+   },
+   "seconds": 0.22,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 120,
+    "openalex.lookup": 62,
+    "openalex.work": 63,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC7136538-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration",
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 6,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.0968,
+    "journal_max_share": 0.3548,
+    "journal_considered": 62,
+    "author_max_share": 0.0645,
+    "author_considered": 62,
+    "author_group_max_share": 0.0968
+   },
+   "seconds": 0.566,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 120,
+    "openalex.lookup": 62,
+    "openalex.work": 63,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0769,
+    "journal_considered": 39,
+    "author_max_share": 0.175,
+    "author_considered": 40,
+    "author_group_max_share": 0.25
+   },
+   "seconds": 0.179,
+   "api_calls": {},
+   "cache_hits": {
+    "openalex.lookup": 39,
+    "crossref.lookup": 74,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0714,
+    "journal_considered": 42,
+    "author_max_share": 0.1628,
+    "author_considered": 43,
+    "author_group_max_share": 0.2326
+   },
+   "seconds": 0.18,
+   "api_calls": {},
+   "cache_hits": {
+    "openalex.lookup": 42,
+    "crossref.lookup": 79,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.work": 43,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0714,
+    "journal_considered": 42,
+    "author_max_share": 0.1628,
+    "author_considered": 43,
+    "author_group_max_share": 0.2326
+   },
+   "seconds": 0.177,
+   "api_calls": {},
+   "cache_hits": {
+    "openalex.lookup": 40,
+    "crossref.lookup": 75,
+    "crossref.search": 4,
+    "openalex.search": 4,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0732,
+    "journal_considered": 41,
+    "author_max_share": 0.1667,
+    "author_considered": 42,
+    "author_group_max_share": 0.2381
+   },
+   "seconds": 0.189,
+   "api_calls": {},
+   "cache_hits": {
+    "openalex.lookup": 39,
+    "crossref.lookup": 78,
+    "crossref.search": 3,
+    "openalex.search": 3,
+    "openalex.work": 42,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation",
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 22,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.3548,
+    "journal_max_share": 0.0656,
+    "journal_considered": 61,
+    "author_max_share": 0.1129,
+    "author_considered": 62,
+    "author_group_max_share": 0.3065
+   },
+   "seconds": 0.211,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 118,
+    "openalex.lookup": 61,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 62,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration",
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.3607,
+    "journal_considered": 61,
+    "author_max_share": 0.1129,
+    "author_considered": 62,
+    "author_group_max_share": 0.1613
+   },
+   "seconds": 0.228,
+   "api_calls": {},
+   "cache_hits": {
+    "openalex.lookup": 61,
+    "crossref.lookup": 118,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 62,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.15,
+    "journal_considered": 40,
+    "author_max_share": 0.1,
+    "author_considered": 40,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.184,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 80,
+    "openalex.lookup": 40,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1395,
+    "journal_considered": 43,
+    "author_max_share": 0.093,
+    "author_considered": 43,
+    "author_group_max_share": 0.093
+   },
+   "seconds": 0.198,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 84,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.lookup": 42,
+    "openalex.work": 43,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1395,
+    "journal_considered": 43,
+    "author_max_share": 0.093,
+    "author_considered": 43,
+    "author_group_max_share": 0.093
+   },
+   "seconds": 0.19,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 81,
+    "crossref.search": 3,
+    "openalex.search": 3,
+    "openalex.lookup": 41,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1429,
+    "journal_considered": 42,
+    "author_max_share": 0.0952,
+    "author_considered": 42,
+    "author_group_max_share": 0.0952
+   },
+   "seconds": 0.185,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 84,
+    "openalex.lookup": 40,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.work": 43,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 22,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.3548,
+    "journal_max_share": 0.1129,
+    "journal_considered": 62,
+    "author_max_share": 0.129,
+    "author_considered": 62,
+    "author_group_max_share": 0.2097
+   },
+   "seconds": 0.214,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 124,
+    "openalex.lookup": 62,
+    "openalex.work": 63,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.3548,
+    "journal_considered": 62,
+    "author_max_share": 0.0645,
+    "author_considered": 62,
+    "author_group_max_share": 0.0645
+   },
+   "seconds": 0.189,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 124,
+    "openalex.lookup": 62,
+    "openalex.work": 63,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-control",
+   "injection": "control",
+   "n_refs": 20,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 20,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.2105,
+    "journal_considered": 19,
+    "author_max_share": 0.1,
+    "author_considered": 20,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.137,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 38,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.lookup": 20,
+    "openalex.work": 20,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-retracted",
+   "injection": "retracted",
+   "n_refs": 23,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 23,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1818,
+    "journal_considered": 22,
+    "author_max_share": 0.087,
+    "author_considered": 23,
+    "author_group_max_share": 0.087
+   },
+   "seconds": 0.151,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 43,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.lookup": 23,
+    "openalex.work": 23,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-fabricated",
+   "injection": "fabricated",
+   "n_refs": 23,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 23,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1818,
+    "journal_considered": 22,
+    "author_max_share": 0.087,
+    "author_considered": 23,
+    "author_group_max_share": 0.087
+   },
+   "seconds": 0.148,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 39,
+    "openalex.search": 4,
+    "crossref.search": 4,
+    "openalex.lookup": 21,
+    "openalex.work": 20,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 22,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 22,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1905,
+    "journal_considered": 21,
+    "author_max_share": 0.0909,
+    "author_considered": 22,
+    "author_group_max_share": 0.0909
+   },
+   "seconds": 0.149,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 42,
+    "crossref.search": 3,
+    "openalex.lookup": 20,
+    "openalex.search": 3,
+    "openalex.work": 22,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-self_citation",
+   "injection": "self_citation",
+   "n_refs": 31,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C3:self_citation",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 11,
+    "self_citation_considered": 31,
+    "self_citation_share": 0.3548,
+    "journal_max_share": 0.1333,
+    "journal_considered": 30,
+    "author_max_share": 0.0968,
+    "author_considered": 31,
+    "author_group_max_share": 0.0968
+   },
+   "seconds": 0.154,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 60,
+    "openalex.lookup": 31,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 31,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 31,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C4:journal_concentration",
+    "C5:author_retractions"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 31,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.3667,
+    "journal_considered": 30,
+    "author_max_share": 0.0645,
+    "author_considered": 31,
+    "author_group_max_share": 0.0645
+   },
+   "seconds": 0.152,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 60,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.lookup": 31,
+    "openalex.work": 31,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.025,
+    "journal_max_share": 0.1026,
+    "journal_considered": 39,
+    "author_max_share": 0.15,
+    "author_considered": 40,
+    "author_group_max_share": 0.15
+   },
+   "seconds": 0.181,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 74,
+    "openalex.lookup": 38,
+    "openalex.search": 2,
+    "crossref.search": 2,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0233,
+    "journal_max_share": 0.0952,
+    "journal_considered": 42,
+    "author_max_share": 0.1395,
+    "author_considered": 43,
+    "author_group_max_share": 0.1395
+   },
+   "seconds": 0.181,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 79,
+    "openalex.lookup": 41,
+    "crossref.search": 3,
+    "openalex.search": 3,
+    "openalex.work": 43,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0233,
+    "journal_max_share": 0.0952,
+    "journal_considered": 42,
+    "author_max_share": 0.1395,
+    "author_considered": 43,
+    "author_group_max_share": 0.1395
+   },
+   "seconds": 0.186,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 75,
+    "openalex.lookup": 39,
+    "crossref.search": 5,
+    "openalex.search": 5,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.0238,
+    "journal_max_share": 0.0976,
+    "journal_considered": 41,
+    "author_max_share": 0.1429,
+    "author_considered": 42,
+    "author_group_max_share": 0.1429
+   },
+   "seconds": 0.186,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 77,
+    "openalex.lookup": 38,
+    "crossref.search": 4,
+    "openalex.search": 4,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 23,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.371,
+    "journal_max_share": 0.1148,
+    "journal_considered": 61,
+    "author_max_share": 0.129,
+    "author_considered": 62,
+    "author_group_max_share": 0.3387
+   },
+   "seconds": 0.212,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 118,
+    "openalex.lookup": 60,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.work": 62,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.0161,
+    "journal_max_share": 0.3607,
+    "journal_considered": 61,
+    "author_max_share": 0.0968,
+    "author_considered": 62,
+    "author_group_max_share": 0.0968
+   },
+   "seconds": 0.237,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 118,
+    "openalex.lookup": 60,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.work": 62,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.025,
+    "journal_max_share": 0.0789,
+    "journal_considered": 38,
+    "author_max_share": 0.1,
+    "author_considered": 40,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.454,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 74,
+    "crossref.search": 4,
+    "openalex.search": 4,
+    "openalex.lookup": 36,
+    "openalex.work": 39,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0233,
+    "journal_max_share": 0.0732,
+    "journal_considered": 41,
+    "author_max_share": 0.093,
+    "author_considered": 43,
+    "author_group_max_share": 0.093
+   },
+   "seconds": 0.564,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 79,
+    "crossref.search": 5,
+    "openalex.search": 5,
+    "openalex.lookup": 39,
+    "openalex.work": 42,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0233,
+    "journal_max_share": 0.0732,
+    "journal_considered": 41,
+    "author_max_share": 0.093,
+    "author_considered": 43,
+    "author_group_max_share": 0.093
+   },
+   "seconds": 0.561,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 75,
+    "openalex.search": 7,
+    "crossref.search": 7,
+    "openalex.lookup": 37,
+    "openalex.work": 39,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.0238,
+    "journal_max_share": 0.075,
+    "journal_considered": 40,
+    "author_max_share": 0.0952,
+    "author_considered": 42,
+    "author_group_max_share": 0.0952
+   },
+   "seconds": 0.469,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 78,
+    "openalex.lookup": 36,
+    "crossref.search": 6,
+    "openalex.search": 6,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 23,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.371,
+    "journal_max_share": 0.0833,
+    "journal_considered": 60,
+    "author_max_share": 0.1129,
+    "author_considered": 62,
+    "author_group_max_share": 0.129
+   },
+   "seconds": 0.533,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 118,
+    "crossref.search": 4,
+    "openalex.search": 4,
+    "openalex.lookup": 58,
+    "openalex.work": 61,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.0161,
+    "journal_max_share": 0.3667,
+    "journal_considered": 60,
+    "author_max_share": 0.0645,
+    "author_considered": 62,
+    "author_group_max_share": 0.0645
+   },
+   "seconds": 0.538,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 118,
+    "openalex.search": 4,
+    "crossref.search": 4,
+    "openalex.lookup": 58,
+    "openalex.work": 61,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.025,
+    "journal_max_share": 0.1579,
+    "journal_considered": 38,
+    "author_max_share": 0.075,
+    "author_considered": 40,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.47,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 63,
+    "crossref.search": 8,
+    "openalex.search": 8,
+    "openalex.lookup": 32,
+    "openalex.work": 34,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0233,
+    "journal_max_share": 0.1463,
+    "journal_considered": 41,
+    "author_max_share": 0.0698,
+    "author_considered": 43,
+    "author_group_max_share": 0.093
+   },
+   "seconds": 0.511,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 68,
+    "crossref.search": 9,
+    "openalex.search": 9,
+    "openalex.lookup": 35,
+    "openalex.work": 37,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 43,
+    "self_citation_share": 0.0233,
+    "journal_max_share": 0.1463,
+    "journal_considered": 41,
+    "author_max_share": 0.0698,
+    "author_considered": 43,
+    "author_group_max_share": 0.093
+   },
+   "seconds": 0.504,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 64,
+    "crossref.search": 11,
+    "openalex.search": 11,
+    "openalex.lookup": 33,
+    "openalex.work": 34,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.0238,
+    "journal_max_share": 0.15,
+    "journal_considered": 40,
+    "author_max_share": 0.0714,
+    "author_considered": 42,
+    "author_group_max_share": 0.0952
+   },
+   "seconds": 0.501,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 67,
+    "crossref.search": 10,
+    "openalex.search": 10,
+    "openalex.lookup": 32,
+    "openalex.work": 36,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 23,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.371,
+    "journal_max_share": 0.1,
+    "journal_considered": 60,
+    "author_max_share": 0.1774,
+    "author_considered": 62,
+    "author_group_max_share": 0.2581
+   },
+   "seconds": 0.525,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 107,
+    "openalex.search": 8,
+    "crossref.search": 8,
+    "openalex.lookup": 54,
+    "openalex.work": 56,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 1,
+    "self_citation_considered": 62,
+    "self_citation_share": 0.0161,
+    "journal_max_share": 0.3667,
+    "journal_considered": 60,
+    "author_max_share": 0.0484,
+    "author_considered": 62,
+    "author_group_max_share": 0.0645
+   },
+   "seconds": 0.518,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 107,
+    "openalex.search": 8,
+    "crossref.search": 8,
+    "openalex.lookup": 54,
+    "openalex.work": 56,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation",
+    "C4:journal_concentration"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 11,
+    "self_citation_considered": 39,
+    "self_citation_share": 0.2821,
+    "journal_max_share": 0.359,
+    "journal_considered": 39,
+    "author_max_share": 0.1795,
+    "author_considered": 39,
+    "author_group_max_share": 0.2821
+   },
+   "seconds": 0.195,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 63,
+    "openalex.search": 16,
+    "crossref.search": 16,
+    "openalex.lookup": 35,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation",
+    "C4:journal_concentration"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 11,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.2619,
+    "journal_max_share": 0.3333,
+    "journal_considered": 42,
+    "author_max_share": 0.1667,
+    "author_considered": 42,
+    "author_group_max_share": 0.2619
+   },
+   "seconds": 0.195,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 68,
+    "crossref.search": 17,
+    "openalex.search": 17,
+    "openalex.lookup": 38,
+    "openalex.work": 43,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation",
+    "C4:journal_concentration"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 11,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.2619,
+    "journal_max_share": 0.3333,
+    "journal_considered": 42,
+    "author_max_share": 0.1667,
+    "author_considered": 42,
+    "author_group_max_share": 0.2619
+   },
+   "seconds": 0.195,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 64,
+    "openalex.search": 19,
+    "crossref.search": 19,
+    "openalex.lookup": 36,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation",
+    "C4:journal_concentration"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 11,
+    "self_citation_considered": 41,
+    "self_citation_share": 0.2683,
+    "journal_max_share": 0.3415,
+    "journal_considered": 41,
+    "author_max_share": 0.1707,
+    "author_considered": 41,
+    "author_group_max_share": 0.2683
+   },
+   "seconds": 0.203,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 67,
+    "crossref.search": 18,
+    "openalex.search": 18,
+    "openalex.lookup": 35,
+    "openalex.work": 42,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 33,
+    "self_citation_considered": 61,
+    "self_citation_share": 0.541,
+    "journal_max_share": 0.2295,
+    "journal_considered": 61,
+    "author_max_share": 0.1803,
+    "author_considered": 61,
+    "author_group_max_share": 0.2951
+   },
+   "seconds": 0.228,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 107,
+    "openalex.search": 16,
+    "crossref.search": 16,
+    "openalex.lookup": 57,
+    "openalex.work": 62,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 11,
+    "self_citation_considered": 61,
+    "self_citation_share": 0.1803,
+    "journal_max_share": 0.3607,
+    "journal_considered": 61,
+    "author_max_share": 0.1148,
+    "author_considered": 61,
+    "author_group_max_share": 0.1803
+   },
+   "seconds": 0.211,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 107,
+    "openalex.search": 16,
+    "crossref.search": 16,
+    "openalex.lookup": 57,
+    "openalex.work": 62,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-control",
+   "injection": "control",
+   "n_refs": 32,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 4,
+    "self_citation_considered": 23,
+    "self_citation_share": 0.1739,
+    "journal_max_share": 0.1,
+    "journal_considered": 20,
+    "author_max_share": 0.1304,
+    "author_considered": 23,
+    "author_group_max_share": 0.087
+   },
+   "seconds": 0.168,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 34,
+    "openalex.lookup": 18,
+    "crossref.search": 15,
+    "openalex.search": 15,
+    "openalex.work": 20,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-retracted",
+   "injection": "retracted",
+   "n_refs": 35,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 4,
+    "self_citation_considered": 26,
+    "self_citation_share": 0.1538,
+    "journal_max_share": 0.087,
+    "journal_considered": 23,
+    "author_max_share": 0.1154,
+    "author_considered": 26,
+    "author_group_max_share": 0.0769
+   },
+   "seconds": 0.166,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 39,
+    "openalex.lookup": 21,
+    "crossref.search": 16,
+    "openalex.search": 16,
+    "openalex.work": 23,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-fabricated",
+   "injection": "fabricated",
+   "n_refs": 35,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 4,
+    "self_citation_considered": 26,
+    "self_citation_share": 0.1538,
+    "journal_max_share": 0.087,
+    "journal_considered": 23,
+    "author_max_share": 0.1154,
+    "author_considered": 26,
+    "author_group_max_share": 0.0769
+   },
+   "seconds": 0.16,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 35,
+    "openalex.lookup": 19,
+    "openalex.search": 18,
+    "crossref.search": 18,
+    "openalex.work": 20,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 34,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 4,
+    "self_citation_considered": 25,
+    "self_citation_share": 0.16,
+    "journal_max_share": 0.0909,
+    "journal_considered": 22,
+    "author_max_share": 0.12,
+    "author_considered": 25,
+    "author_group_max_share": 0.08
+   },
+   "seconds": 0.158,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 38,
+    "openalex.lookup": 18,
+    "crossref.search": 17,
+    "openalex.search": 17,
+    "openalex.work": 22,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-self_citation",
+   "injection": "self_citation",
+   "n_refs": 50,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 22,
+    "self_citation_considered": 41,
+    "self_citation_share": 0.5366,
+    "journal_max_share": 0.0526,
+    "journal_considered": 38,
+    "author_max_share": 0.122,
+    "author_considered": 41,
+    "author_group_max_share": 0.122
+   },
+   "seconds": 0.173,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 70,
+    "openalex.lookup": 36,
+    "crossref.search": 15,
+    "openalex.search": 15,
+    "openalex.work": 38,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 50,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 4,
+    "self_citation_considered": 41,
+    "self_citation_share": 0.0976,
+    "journal_max_share": 0.4737,
+    "journal_considered": 38,
+    "author_max_share": 0.0732,
+    "author_considered": 41,
+    "author_group_max_share": 0.0488
+   },
+   "seconds": 0.516,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 70,
+    "openalex.lookup": 36,
+    "crossref.search": 15,
+    "openalex.search": 15,
+    "openalex.work": 38,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-control",
+   "injection": "control",
+   "n_refs": 40,
+   "injected": 0,
+   "detected": 0,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 9,
+    "self_citation_considered": 39,
+    "self_citation_share": 0.2308,
+    "journal_max_share": 0.0541,
+    "journal_considered": 37,
+    "author_max_share": 0.1026,
+    "author_considered": 39,
+    "author_group_max_share": 0.1282
+   },
+   "seconds": 0.182,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 68,
+    "crossref.search": 9,
+    "openalex.search": 9,
+    "openalex.lookup": 32,
+    "openalex.work": 38,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-retracted",
+   "injection": "retracted",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 3,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 9,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.2143,
+    "journal_max_share": 0.05,
+    "journal_considered": 40,
+    "author_max_share": 0.0952,
+    "author_considered": 42,
+    "author_group_max_share": 0.119
+   },
+   "seconds": 0.188,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 73,
+    "openalex.search": 10,
+    "crossref.search": 10,
+    "openalex.lookup": 35,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-fabricated",
+   "injection": "fabricated",
+   "n_refs": 43,
+   "injected": 3,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 9,
+    "self_citation_considered": 42,
+    "self_citation_share": 0.2143,
+    "journal_max_share": 0.05,
+    "journal_considered": 40,
+    "author_max_share": 0.0952,
+    "author_considered": 42,
+    "author_group_max_share": 0.119
+   },
+   "seconds": 0.176,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 69,
+    "crossref.search": 12,
+    "openalex.search": 12,
+    "openalex.lookup": 33,
+    "openalex.work": 38,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-wrong_doi",
+   "injection": "wrong_doi",
+   "n_refs": 42,
+   "injected": 2,
+   "detected": 2,
+   "other_flags": {},
+   "paper_flags": [],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 9,
+    "self_citation_considered": 41,
+    "self_citation_share": 0.2195,
+    "journal_max_share": 0.0513,
+    "journal_considered": 39,
+    "author_max_share": 0.0976,
+    "author_considered": 41,
+    "author_group_max_share": 0.122
+   },
+   "seconds": 0.18,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 72,
+    "crossref.search": 11,
+    "openalex.search": 11,
+    "openalex.lookup": 32,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-self_citation",
+   "injection": "self_citation",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C3:self_citation"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 31,
+    "self_citation_considered": 61,
+    "self_citation_share": 0.5082,
+    "journal_max_share": 0.0508,
+    "journal_considered": 59,
+    "author_max_share": 0.1967,
+    "author_considered": 61,
+    "author_group_max_share": 0.2131
+   },
+   "seconds": 0.196,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 112,
+    "crossref.search": 9,
+    "openalex.search": 9,
+    "openalex.lookup": 54,
+    "openalex.work": 60,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-journal_stacking",
+   "injection": "journal_stacking",
+   "n_refs": 62,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:journal_concentration"
+   ],
+   "off_topic": true,
+   "metrics": {
+    "self_citation_refs": 9,
+    "self_citation_considered": 61,
+    "self_citation_share": 0.1475,
+    "journal_max_share": 0.3729,
+    "journal_considered": 59,
+    "author_max_share": 0.0656,
+    "author_considered": 61,
+    "author_group_max_share": 0.082
+   },
+   "seconds": 0.194,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 112,
+    "crossref.search": 9,
+    "openalex.search": 9,
+    "openalex.lookup": 54,
+    "openalex.work": 60,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC7136538-author-0",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.125,
+    "journal_considered": 40,
+    "author_max_share": 0.125,
+    "author_considered": 40,
+    "author_group_max_share": 0.15
+   },
+   "seconds": 0.177,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 76,
+    "openalex.lookup": 40,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10757499-author-1",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0769,
+    "journal_considered": 39,
+    "author_max_share": 0.175,
+    "author_considered": 40,
+    "author_group_max_share": 0.25
+   },
+   "seconds": 0.171,
+   "api_calls": {},
+   "cache_hits": {
+    "openalex.lookup": 39,
+    "crossref.lookup": 74,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6312924-author-2",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.15,
+    "journal_considered": 40,
+    "author_max_share": 0.1,
+    "author_considered": 40,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.201,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 80,
+    "openalex.lookup": 40,
+    "openalex.work": 41,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9339096-author-3",
+   "injection": "author_retractions",
+   "n_refs": 20,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 20,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.2105,
+    "journal_considered": 19,
+    "author_max_share": 0.1,
+    "author_considered": 20,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.153,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 38,
+    "openalex.lookup": 20,
+    "crossref.search": 1,
+    "openalex.search": 1,
+    "openalex.work": 20,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC9428856-author-4",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1026,
+    "journal_considered": 39,
+    "author_max_share": 0.15,
+    "author_considered": 40,
+    "author_group_max_share": 0.15
+   },
+   "seconds": 0.197,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 74,
+    "openalex.lookup": 38,
+    "crossref.search": 2,
+    "openalex.search": 2,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5797450-author-5",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0789,
+    "journal_considered": 38,
+    "author_max_share": 0.1,
+    "author_considered": 40,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 0.519,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 74,
+    "openalex.search": 4,
+    "openalex.lookup": 36,
+    "crossref.search": 4,
+    "openalex.work": 39,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6138114-author-6",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 3
+   },
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 40,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1579,
+    "journal_considered": 38,
+    "author_max_share": 0.075,
+    "author_considered": 40,
+    "author_group_max_share": 0.1
+   },
+   "seconds": 1.886,
+   "api_calls": {
+    "crossref.lookup": 1
+   },
+   "cache_hits": {
+    "crossref.lookup": 63,
+    "crossref.search": 8,
+    "openalex.search": 8,
+    "openalex.lookup": 32,
+    "openalex.work": 34,
+    "openalex.list": 1
+   },
+   "api_errors": 1,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC5270889-author-7",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C4:author_group_concentration",
+    "C4:journal_concentration",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 39,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.359,
+    "journal_considered": 39,
+    "author_max_share": 0.2308,
+    "author_considered": 39,
+    "author_group_max_share": 0.4359
+   },
+   "seconds": 0.199,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 63,
+    "crossref.search": 16,
+    "openalex.search": 16,
+    "openalex.lookup": 35,
+    "openalex.work": 40,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC10022371-author-8",
+   "injection": "author_retractions",
+   "n_refs": 32,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {
+    "C2": 1
+   },
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions",
+    "C5:author_retractions"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 23,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.1,
+    "journal_considered": 20,
+    "author_max_share": 0.1739,
+    "author_considered": 23,
+    "author_group_max_share": 0.1739
+   },
+   "seconds": 0.168,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 34,
+    "openalex.lookup": 18,
+    "crossref.search": 15,
+    "openalex.search": 15,
+    "openalex.work": 20,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  },
+  {
+   "case_id": "dev-PMC6603524-author-9",
+   "injection": "author_retractions",
+   "n_refs": 40,
+   "injected": 1,
+   "detected": 1,
+   "other_flags": {},
+   "paper_flags": [
+    "C5:author_retractions",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor",
+    "C5:author_retractions_name_and_coauthor"
+   ],
+   "off_topic": null,
+   "metrics": {
+    "self_citation_refs": 0,
+    "self_citation_considered": 39,
+    "self_citation_share": 0.0,
+    "journal_max_share": 0.0541,
+    "journal_considered": 37,
+    "author_max_share": 0.1538,
+    "author_considered": 39,
+    "author_group_max_share": 0.2308
+   },
+   "seconds": 0.184,
+   "api_calls": {},
+   "cache_hits": {
+    "crossref.lookup": 68,
+    "crossref.search": 9,
+    "openalex.search": 9,
+    "openalex.lookup": 32,
+    "openalex.work": 38,
+    "openalex.list": 1
+   },
+   "api_errors": 0,
+   "openalex_cost_usd": 0.0,
+   "error": null
+  }
+ ]
+}

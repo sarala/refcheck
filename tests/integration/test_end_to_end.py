@@ -58,7 +58,13 @@ def test_check_parses_real_pdf_end_to_end(pg_client: TestClient, open_access_pdf
     assert created.status_code == 202
     fetched = pg_client.get(f"/v1/checks/{created.json()['id']}").json()
     assert fetched["status"] == "completed", fetched
-    assert [s["stage"] for s in fetched["stages"]] == ["parse", "resolve_references"]
+    assert [s["stage"] for s in fetched["stages"]] == [
+        "parse",
+        "resolve_references",
+        "enrich",
+        "checks",
+        "report",
+    ]
 
     with get_sessionmaker()() as session:
         rows = session.scalars(
@@ -75,6 +81,43 @@ async def _resolve(refs: list[RawReference]) -> list[ResolvedReference]:
     async with resolver.open() as linker:
         resolved, _ = await linker.resolve_all(refs)
     return resolved
+
+
+RETRACTED_CITATION_PDF = (
+    "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0270872&type=printable"
+)
+
+
+def test_report_flags_known_retracted_citation(pg_client: TestClient) -> None:
+    """PLOS ONE 10.1371/journal.pone.0270872 cites Wakefield et al. 1998, retracted in 2010."""
+    from pathlib import Path
+
+    from refcheck.resolvers.retraction_watch import load_into_db, parse_csv
+
+    sample = Path(__file__).parents[1] / "fixtures" / "retraction_watch_sample.csv"
+    with get_sessionmaker()() as session, sample.open(encoding="utf-8", newline="") as f:
+        load_into_db(session, parse_csv(f))
+
+    pdf = httpx.get(RETRACTED_CITATION_PDF, follow_redirects=True, timeout=60)
+    pdf.raise_for_status()
+    created = pg_client.post(
+        "/v1/checks", files={"file": ("paper.pdf", pdf.content, "application/pdf")}
+    )
+    check_id = created.json()["id"]
+    assert pg_client.get(f"/v1/checks/{check_id}").json()["status"] == "completed"
+
+    report = pg_client.get(f"/v1/checks/{check_id}/report").json()
+    c1 = [f for f in report["flags"] if f["code"] == "retracted_reference"]
+    wakefield = [
+        f
+        for f in c1
+        if any("10.1016/s0140-6736(97)11096-0" in (e["url"] or "") for e in f["evidence"])
+    ]
+    assert wakefield, report["flags"]
+    assert wakefield[0]["severity"] == "high"
+    assert "Retraction Watch" in wakefield[0]["details"]["sources"]
+    html = pg_client.get(f"/v1/checks/{check_id}/report?format=html")
+    assert "10.1016/s0140-6736(10)60175-4" in html.text
 
 
 def test_resolution_agrees_with_publisher_deposited_dois(open_access_pdf: bytes) -> None:

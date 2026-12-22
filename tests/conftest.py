@@ -6,11 +6,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from refcheck.api.app import create_app
+from refcheck.checks.settings import load_checks_config
 from refcheck.config import Settings, get_settings
 from refcheck.db.session import get_engine
-from refcheck.parsing.models import RawReference
+from refcheck.enrichment.models import Enrichment, ManuscriptProfile
+from refcheck.parsing.models import ParsedManuscript, RawReference
 from refcheck.pipeline.context import PipelineContext
 from refcheck.resolvers.models import MatchStatus, Method, ResolutionStats, ResolvedReference
+from refcheck.resolvers.retraction_watch import RetractionIndex
 from refcheck.storage import LocalStorage
 
 MINIMAL_PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
@@ -60,6 +63,21 @@ class FakeResolverFactory:
         yield self.linker
 
 
+class FakeEnricher:
+    """Stands in for the enrich stage: no retraction notices, no author ids."""
+
+    async def enrich(
+        self, manuscript: ParsedManuscript, resolved: list[ResolvedReference]
+    ) -> Enrichment:
+        return Enrichment(manuscript=ManuscriptProfile(doi=manuscript.doi, title=manuscript.title))
+
+
+class FakeEnricherFactory:
+    @asynccontextmanager
+    async def open(self, retractions: RetractionIndex) -> AsyncIterator[FakeEnricher]:
+        yield FakeEnricher()
+
+
 def _reset_caches() -> None:
     get_settings.cache_clear()
     get_engine.cache_clear()
@@ -74,6 +92,8 @@ def fake_grobid(monkeypatch: pytest.MonkeyPatch) -> FakeGrobid:
             storage=LocalStorage(settings.storage_dir),
             parser=fake,
             resolver=FakeResolverFactory(),
+            enricher=FakeEnricherFactory(),
+            checks_config=load_checks_config("config"),
         )
 
     monkeypatch.setattr("refcheck.worker.inline.build_context", build)

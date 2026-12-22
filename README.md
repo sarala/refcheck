@@ -12,14 +12,18 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 
 **M2 evaluation:** `refs-oa-200`, 200 open access papers with the publisher's reference list as gold, and `make eval` / `make eval-compare` for precision, recall, calibration, latency and cost before and after a change. See [ADR 4](docs/decisions/0004-eval-harness.md) and [eval/](eval/).
 
-## API (so far)
+**M3 integrity checks:** retraction status from Crossref, Retraction Watch and OpenAlex; checks C1 (retracted, concern, corrected references), C2 (unresolvable references and wrong DOIs), C3 (self-citation), C4 (journal, author and author-group concentration) and C5 (author retraction history), each flag with severity, confidence, explanation and evidence links; report as JSON or HTML. Recall per check is measured on the `synthetic-injection` set. See [ADR 5](docs/decisions/0005-integrity-checks.md).
+
+## API
 
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/healthz` | The process is up |
-| GET | `/readyz` | The database and Redis (if configured) answer |
+| GET | `/readyz` | The database, and Redis and GROBID if configured, answer |
 | POST | `/v1/checks` | Upload a PDF (`file`, optional `external_id`, optional `Idempotency-Key` header). Returns `202` with the check |
 | GET | `/v1/checks/{id}` | Status of a check and its pipeline stages |
+| GET | `/v1/checks/{id}/report` | Flags, references and summary as JSON; `?format=html` for the HTML report |
+| GET | `/v1/checks/{id}/references` | Resolved references with candidates and decision paths |
 
 ## Development
 
@@ -28,7 +32,9 @@ uv sync
 make check              # ruff, mypy --strict, unit tests (SQLite, no Docker)
 make test-integration   # needs DATABASE_URL (Postgres) and REDIS_URL; runs in CI
 make eval SPLIT=dev     # resolution on the dev split from publisher reference lists
+make eval SET=synthetic-injection SPLIT=dev   # recall per check (C1 to C5)
 make eval-compare BASE=eval/runs/<base> HEAD=eval/runs/<head>
+make load-retractions   # load the Retraction Watch CSV into DATABASE_URL
 ```
 
 Full runs with GROBID use the `eval` workflow (Actions, manual trigger).

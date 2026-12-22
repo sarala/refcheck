@@ -7,6 +7,7 @@ Benchmark sets, runs and baselines for the harness in `src/refcheck/eval/` ([ADR
 | `datasets/<set>/manifest.csv` | Papers: PMCID, DOI, journal, year, licence, split, PDF URLs |
 | `datasets/<set>/gold.jsonl.gz` | Publisher reference list per paper, parsed from JATS |
 | `datasets/<set>/DATASHEET.md` | How the set was built and its limitations |
+| `datasets/synthetic-injection/cases.jsonl.gz` | Injected references and labels over `refs-oa-200` base lists ([datasheet](datasets/synthetic-injection/DATASHEET.md)) |
 | `runs/baselines/` | Committed reference runs (`results.json`, `summary.md`) |
 | `runs/`, `cache/` | Local runs and API/GROBID caches (git-ignored) |
 
@@ -15,8 +16,11 @@ Benchmark sets, runs and baselines for the harness in `src/refcheck/eval/` ([ADR
 ```
 make eval SET=refs-oa-200 SPLIT=dev PARSER=jats      # resolution only, no GROBID
 make eval SET=refs-oa-200 SPLIT=test PARSER=grobid   # end to end, needs GROBID_URL
+make eval SET=synthetic-injection SPLIT=dev          # checks C1 to C5, no GROBID
 make eval-compare BASE=eval/runs/<base> HEAD=eval/runs/<head>
 ```
+
+The synthetic-injection run downloads the Retraction Watch CSV to `eval/cache/` if it is missing.
 
 End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GROBID as a service container and keeps `eval/cache/` between runs. With `baseline` checked, the run is pushed to an `eval-baseline/<run id>` branch so it can be reviewed and merged into `runs/baselines/`.
 
@@ -29,3 +33,10 @@ End-to-end runs use the `eval` workflow (Actions, manual trigger), which runs GR
 - **parse_\***: GROBID references aligned to gold and field accuracy (grobid mode).
 - **latency, api_calls, cache_hit_rate, \*_cost_usd_per_paper**: cost is at the paid price with a cold cache.
 - **api_errors**: non-zero means rate limits or outages affected the run; `api_errors.<source>.<kind>.<status>` breaks them down, and `refs_with_api_errors` counts scorable references whose lookup or search failed (flagged `api_error` in `results.json`, with the `decision_path`).
+
+### synthetic-injection
+
+- **c1_retracted_recall**, **c2_fabricated_recall**, **c2_wrong_doi_recall**: injected references that received the expected flag (C2 at `review` or `high`).
+- **c3_self_citation_recall**, **c4_journal_stacking_recall**, **c5_author_retractions_recall**: cases that received the expected paper-level flag. **c4_stacking_off_topic_share**: detected stacking cases marked off-topic.
+- **c3_false_positive_rate**, **c4_false_positive_rate**: control cases with a C3 or C4 flag. **c\*_flags_per_control**: flags at `review` or `high` per control case (real lists can contain real signals).
+- **control_\*_median**: measured shares on control lists, for threshold tuning.

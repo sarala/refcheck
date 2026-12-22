@@ -17,6 +17,7 @@ dependencies = [
     "defusedxml>=0.7,<0.8",
     "httpx>=0.29,<0.30",
     "rapidfuzz>=3.14,<4",
+    "jinja2>=3.1,<4",
 ]
 
 [dependency-groups]

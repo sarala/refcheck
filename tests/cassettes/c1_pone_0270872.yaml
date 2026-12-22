@@ -1,0 +1,2194 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1007/s11192-020-03631-1
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work\", \"message-version\":
+        \"1.0.0\", \"message\": {\"indexed\": {\"date-parts\": [[2026, 12, 10]], \"date-time\":
+        \"2026-12-10T02:38:30Z\", \"timestamp\": 1796870310485, \"version\": \"4.11.3\"},
+        \"reference-count\": 127, \"publisher\": \"Springer Science and Business Media
+        LLC\", \"issue\": \"3\", \"content-domain\": {\"domain\": [\"link.springer.com\"],
+        \"crossmark-restriction\": false}, \"short-container-title\": [\"Scientometrics\"],
+        \"published-print\": {\"date-parts\": [[2020, 12]]}, \"DOI\": \"10.1007/s11192-020-03631-1\",
+        \"type\": \"journal-article\", \"created\": {\"date-parts\": [[2020, 10, 14]],
+        \"date-time\": \"2020-10-14T08:03:19Z\", \"timestamp\": 1602662599000}, \"page\":
+        \"2877-2913\", \"update-policy\": \"https://doi.org/10.1007/springer_crossmark_policy\",
+        \"source\": \"Crossref\", \"is-referenced-by-count\": 85, \"title\": [\"Continued
+        post-retraction citation of a fraudulent clinical trial report, 11\_years
+        after it was retracted for falsifying data\"], \"prefix\": \"10.1007\", \"volume\":
+        \"125\", \"author\": [{\"ORCID\": \"https://orcid.org/0000-0002-5098-5667\",
+        \"authenticated-orcid\": false, \"given\": \"Jodi\", \"family\": \"Schneider\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"ORCID\": \"https://orcid.org/0000-0003-3083-4455\", \"authenticated-orcid\":
+        false, \"given\": \"Di\", \"family\": \"Ye\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"ORCID\":
+        \"https://orcid.org/0000-0002-6732-4224\", \"authenticated-orcid\": false,
+        \"given\": \"Alison M.\", \"family\": \"Hill\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"ORCID\":
+        \"https://orcid.org/0000-0002-1255-5279\", \"authenticated-orcid\": false,
+        \"given\": \"Ashley S.\", \"family\": \"Whitehorn\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}], \"member\":
+        \"297\", \"published-online\": {\"date-parts\": [[2020, 10, 14]]}, \"container-title\":
+        [\"Scientometrics\"], \"original-title\": [], \"language\": \"en\", \"deposited\":
+        {\"date-parts\": [[2021, 10, 13]], \"date-time\": \"2021-10-13T21:40:30Z\",
+        \"timestamp\": 1634161230000}, \"score\": 1, \"resource\": {\"primary\": {\"URL\":
+        \"https://link.springer.com/10.1007/s11192-020-03631-1\"}}, \"subtitle\":
+        [], \"short-title\": [], \"issued\": {\"date-parts\": [[2020, 10, 14]]}, \"references-count\":
+        127, \"journal-issue\": {\"issue\": \"3\", \"published-print\": {\"date-parts\":
+        [[2020, 12]]}}, \"alternative-id\": [\"3631\"], \"URL\": \"https://doi.org/10.1007/s11192-020-03631-1\",
+        \"relation\": {}, \"ISSN\": [\"0138-9130\", \"1588-2861\"], \"issn-type\":
+        [{\"value\": \"0138-9130\", \"type\": \"print\"}, {\"value\": \"1588-2861\",
+        \"type\": \"electronic\"}], \"subject\": [], \"published\": {\"date-parts\":
+        [[2020, 10, 14]]}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '2647'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:25 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1016/s0140-6736%252897%252911096-0
+  response:
+    body:
+      string: Resource not found.
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-type:
+      - text/plain
+      date:
+      - Tue, 15 Dec 2026 20:39:25 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      transfer-encoding:
+      - chunked
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1162/qss%255fa%255f00021
+  response:
+    body:
+      string: Resource not found.
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-type:
+      - text/plain
+      date:
+      - Tue, 15 Dec 2026 20:39:25 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      transfer-encoding:
+      - chunked
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1007/s11192-020-03631-1?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W3092867125\", \"doi\": \"https://doi.org/10.1007/s11192-020-03631-1\",
+        \"title\": \"Continued post-retraction citation of a fraudulent clinical trial
+        report, 11 years after it was retracted for falsifying data\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5001716299\",
+        \"display_name\": \"Jodi Schneider\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-5098-5667\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-5098-5667\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0002-5098-5667\"},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5101951290\",
+        \"display_name\": \"Di Ye\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3083-4455\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-3083-4455\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": \"https://orcid.org/0000-0003-3083-4455\"},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5037091600\",
+        \"display_name\": \"Alison Marie Hill\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6732-4224\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6732-4224\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0002-6732-4224\"},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5010201650\",
+        \"display_name\": \"Ashley Whitehorn\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-1255-5279\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-1255-5279\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0002-1255-5279\"}],
+        \"publication_year\": 2020, \"primary_location\": {\"id\": \"doi:10.1007/s11192-020-03631-1\",
+        \"doi\": \"https://doi.org/10.1007/s11192-020-03631-1\", \"is_oa\": true,
+        \"landing_page_url\": \"https://doi.org/10.1007/s11192-020-03631-1\", \"pdf_url\":
+        \"https://link.springer.com/content/pdf/10.1007/s11192-020-03631-1.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S148561398\", \"display_name\":
+        \"Scientometrics\", \"issn_l\": \"0138-9130\", \"issn\": [\"0138-9130\", \"1588-2861\"],
+        \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"abdc-a\", \"anvur-class-a\", \"anvur-scientific\",
+        \"cwts-core\", \"erih-plus\", \"fnege-3\", \"jufo-2\", \"ki-jl-1\", \"norway-1\",
+        \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320108\", \"host_organization_name\": \"Springer
+        Nature (Netherlands)\", \"host_organization_lineage\": [\"https://openalex.org/P4310320108\",
+        \"https://openalex.org/P4310319965\"], \"host_organization_lineage_names\":
+        [\"Springer Nature (Netherlands)\", \"Springer Nature\"], \"type\": \"journal\"},
+        \"license_id\": \"https://openalex.org/licenses/cc-by\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Scientometrics\",
+        \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\": \"125\", \"issue\":
+        \"3\", \"first_page\": \"2877\", \"last_page\": \"2913\"}, \"type\": \"article\"}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841f3688129bc-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '4848'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367166"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367166"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4931570'
+      x-ratelimit-remaining-usd:
+      - '493.157'
+      x-ratelimit-reset:
+      - '12034'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1016/s0140-6736%252897%252911096-0?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"error": "Not Found", "message": "Work doi:10.1016/s0140-6736%2897%2911096-0
+        not found"}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841f40fb505e3-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367166"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367166"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4956484'
+      x-ratelimit-remaining-usd:
+      - '495.6484'
+      x-ratelimit-reset:
+      - '12034'
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1162/qss%255fa%255f00021?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: '{"error": "Not Found", "message": "Work doi:10.1162/qss%5fa%5f00021
+        not found"}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841f4ca22e19f-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '79'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367166"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367166"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4919578'
+      x-ratelimit-remaining-usd:
+      - '491.9578'
+      x-ratelimit-reset:
+      - '12034'
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=RETRACTED%3A+Ileal-lymphoidnodular+hyperplasia%2C+non-specific+colitis%2C+and+pervasive+developmental+disorder+in+children.+The+Lancet&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"meta\": {\"count\": 65, \"db_response_time_ms\": 105, \"page\":
+        1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works
+        with (RETRACTED: Ileal-lymphoidnodular hyperplasia non-specific colitis \\\"and\\\"
+        pervasive developmental disorder in children. The Lancet) in the title, abstract,
+        or full text\", \"x_new_oql\": \"get works with (RETRACTED: Ileal-lymphoidnodular
+        hyperplasia non-specific colitis \\\"and\\\" pervasive developmental disorder
+        in children. The Lancet) in the title, abstract, or full text\", \"oqo\":
+        {\"get_rows\": \"works\", \"filter_rows\": [{\"column_id\": \"fulltext.search\",
+        \"value\": \"RETRACTED: Ileal-lymphoidnodular hyperplasia non-specific colitis
+        and pervasive developmental disorder in children. The Lancet\", \"operator\":
+        \"has\"}]}, \"url\": \"/works?filter=fulltext.search:RETRACTED: Ileal-lymphoidnodular
+        hyperplasia non-specific colitis and pervasive developmental disorder in children.
+        The Lancet&per_page=5\", \"order\": \"best matches first\", \"order_default\":
+        true}, \"cost_usd\": 0.001}, \"results\": [{\"id\": \"https://openalex.org/W2128689996\",
+        \"doi\": \"https://doi.org/10.1002/14651858.cd004407.pub3\", \"title\": \"Vaccines
+        for measles, mumps and rubella in children\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5055775795\", \"display_name\":
+        \"Vittorio Demicheli\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5111941788\", \"display_name\": \"Alessandro Rivetti\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5060407417\",
+        \"display_name\": \"Maria Grazia Debalini\", \"type\": null, \"orcid\": null,
+        \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        false, \"contributor_roles\": [], \"raw_orcid\": null}, {\"author_position\":
+        \"last\", \"author\": {\"id\": \"https://openalex.org/A5073696325\", \"display_name\":
+        \"Carlo Di Pietrantonj\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-7302-5714\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-7302-5714\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2012, \"primary_location\": {\"id\": \"doi:10.1002/14651858.cd004407.pub3\",
+        \"doi\": \"https://doi.org/10.1002/14651858.cd004407.pub3\", \"is_oa\": true,
+        \"landing_page_url\": \"https://doi.org/10.1002/14651858.cd004407.pub3\",
+        \"pdf_url\": \"https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004407.pub3/pdf/full\",
+        \"source\": {\"id\": \"https://openalex.org/S4210172715\", \"display_name\":
+        \"Cochrane Database of Systematic Reviews\", \"issn_l\": \"1361-6137\", \"issn\":
+        [\"1361-6137\", \"1464-780X\", \"1465-184X\", \"1465-1858\", \"1469-493X\"],
+        \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-scientific\", \"cwts-core\", \"dongbi-a\",
+        \"doyens\", \"jufo-1\", \"jufo-2\", \"ki-jl-2\", \"medline\", \"norway-1\",
+        \"norway-2\", \"poland-140\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320595\", \"host_organization_name\": \"Wiley\",
+        \"host_organization_lineage\": [\"https://openalex.org/P4310320595\"], \"host_organization_lineage_names\":
+        [\"Wiley\"], \"type\": \"journal\"}, \"license_id\": null, \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Cochrane
+        Database of Systematic Reviews\", \"raw_type\": \"journal-article\"}, \"biblio\":
+        {\"volume\": null, \"issue\": \"2\", \"first_page\": \"CD004407\", \"last_page\":
+        \"CD004407\"}, \"type\": \"review\"}, {\"id\": \"https://openalex.org/W4387583810\",
+        \"doi\": \"https://doi.org/10.55517/mrr.1303112\", \"title\": \"Postmortem
+        of Retracted Scientific Publications from T\xFCrkiye\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5083769650\", \"display_name\":
+        \"Fahad Ahmed\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-9337-4308\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-9337-4308\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-9337-4308\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5064914110\", \"display_name\":
+        \"Yazg\u0131 Beriy Altun G\xFCzelderen\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3328-2529\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-3328-2529\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0003-3328-2529\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5070307733\", \"display_name\":
+        \"\u015Eefik Yurdakul\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-2700-5904\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-2700-5904\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0003-2700-5904\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5016918953\", \"display_name\":
+        \"Parisa Pourali Kahriz\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6420-7225\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6420-7225\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-6420-7225\"}, {\"author_position\": \"last\",
+        \"author\": {\"id\": \"https://openalex.org/A5037985058\", \"display_name\":
+        \"Khalid Mahmood Khawar\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-5110-6014\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-5110-6014\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-5110-6014\"}], \"publication_year\": 2023, \"primary_location\":
+        {\"id\": \"doi:10.55517/mrr.1303112\", \"doi\": \"https://doi.org/10.55517/mrr.1303112\",
+        \"is_oa\": false, \"landing_page_url\": \"https://doi.org/10.55517/mrr.1303112\",
+        \"pdf_url\": null, \"source\": {\"id\": \"https://openalex.org/S4387279060\",
+        \"display_name\": \"Medical Research Reports\", \"issn_l\": \"2651-4184\",
+        \"issn\": [\"2651-4184\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\":
+        false, \"is_suspected_hijacked\": false, \"listed_in\": [\"erih-plus\"], \"host_organization\":
+        null, \"host_organization_name\": null, \"host_organization_lineage\": [],
+        \"host_organization_lineage_names\": [], \"type\": \"journal\"}, \"license_id\":
+        null, \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Medical Research Reports\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"6\", \"issue\": \"3\", \"first_page\": \"137\",
+        \"last_page\": \"152\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W4405348661\",
+        \"doi\": \"https://doi.org/10.6087/kcse.351\", \"title\": \"Bibliometric characteristics
+        of retracted publications in pediatrics research: a systematic review\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5004882735\",
+        \"display_name\": \"Zhiyi Yang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-0739-2612\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-0739-2612\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-0739-2612\"}, {\"author_position\": \"last\",
+        \"author\": {\"id\": \"https://openalex.org/A5101829050\", \"display_name\":
+        \"Lili Yang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-5260-8443\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-5260-8443\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-5260-8443\"}], \"publication_year\": 2024, \"primary_location\":
+        {\"id\": \"doi:10.6087/kcse.351\", \"doi\": \"https://doi.org/10.6087/kcse.351\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.6087/kcse.351\",
+        \"pdf_url\": \"https://www.escienceediting.org/upload/pdf/kcse-351.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S2739153651\", \"display_name\":
+        \"Science Editing\", \"issn_l\": \"2287-7835\", \"issn\": [\"2287-7835\",
+        \"2288-2472\", \"2288-7474\", \"2288-8063\"], \"is_oa\": true, \"is_in_doaj\":
+        true, \"is_core\": true, \"is_suspected_hijacked\": false, \"listed_in\":
+        [\"cwts-core\", \"doaj\", \"kci-registered\", \"poland-70\", \"russia-white-list-2\"],
+        \"host_organization\": \"https://openalex.org/P4310319505\", \"host_organization_name\":
+        \"Korean Council of Science Editors\", \"host_organization_lineage\": [\"https://openalex.org/P4310319505\"],
+        \"host_organization_lineage_names\": [\"Korean Council of Science Editors\"],
+        \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by-nc\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Science Editing\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"12\", \"issue\": \"1\", \"first_page\": \"4\",
+        \"last_page\": \"11\"}, \"type\": \"review\"}, {\"id\": \"https://openalex.org/W3185697196\",
+        \"doi\": \"https://doi.org/10.1007/s11192-021-04104-9\", \"title\": \"Retracted
+        papers by Iranian authors: causes, journals, time lags, affiliations, collaborations\",
+        \"authorships\": [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5000652591\",
+        \"display_name\": \"Ali Ghorbi\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-1411-575X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-1411-575X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0003-1411-575X\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5005533897\", \"display_name\":
+        \"Mohsen Fazeli-Varzaneh\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-8614-8513\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-8614-8513\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-8614-8513\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5081601320\", \"display_name\":
+        \"Erfan Ghaderi-Azad\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-8469-0234\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-8469-0234\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0002-8469-0234\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": \"https://openalex.org/A5072822499\", \"display_name\":
+        \"Marcel Ausloos\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-9973-0019\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-9973-0019\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-9973-0019\"}, {\"author_position\": \"last\",
+        \"author\": {\"id\": \"https://openalex.org/A5067347736\", \"display_name\":
+        \"Marcin Kozak\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-9653-3108\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-9653-3108\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-9653-3108\"}], \"publication_year\": 2021, \"primary_location\":
+        {\"id\": \"doi:10.1007/s11192-021-04104-9\", \"doi\": \"https://doi.org/10.1007/s11192-021-04104-9\",
+        \"is_oa\": false, \"landing_page_url\": \"https://doi.org/10.1007/s11192-021-04104-9\",
+        \"pdf_url\": null, \"source\": {\"id\": \"https://openalex.org/S148561398\",
+        \"display_name\": \"Scientometrics\", \"issn_l\": \"0138-9130\", \"issn\":
+        [\"0138-9130\", \"1588-2861\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\":
+        true, \"is_suspected_hijacked\": false, \"listed_in\": [\"abdc-a\", \"anvur-class-a\",
+        \"anvur-scientific\", \"cwts-core\", \"erih-plus\", \"fnege-3\", \"jufo-2\",
+        \"ki-jl-1\", \"norway-1\", \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"],
+        \"host_organization\": \"https://openalex.org/P4310320108\", \"host_organization_name\":
+        \"Springer Nature (Netherlands)\", \"host_organization_lineage\": [\"https://openalex.org/P4310320108\",
+        \"https://openalex.org/P4310319965\"], \"host_organization_lineage_names\":
+        [\"Springer Nature (Netherlands)\", \"Springer Nature\"], \"type\": \"journal\"},
+        \"license_id\": null, \"version\": \"publishedVersion\", \"is_accepted\":
+        true, \"is_published\": true, \"raw_source_name\": \"Scientometrics\", \"raw_type\":
+        \"journal-article\"}, \"biblio\": {\"volume\": \"126\", \"issue\": \"9\",
+        \"first_page\": \"7351\", \"last_page\": \"7371\"}, \"type\": \"article\"},
+        {\"id\": \"https://openalex.org/W2241475434\", \"doi\": \"https://doi.org/10.1155/2007/267957\",
+        \"title\": \"Autistic Spectrum Disorder: No Causal Relationship with Vaccines\",
+        \"authorships\": [], \"publication_year\": 2007, \"primary_location\": {\"id\":
+        \"doi:10.1155/2007/267957\", \"doi\": \"https://doi.org/10.1155/2007/267957\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.1155/2007/267957\",
+        \"pdf_url\": \"https://downloads.hindawi.com/journals/cjidmm/2007/267957.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S165423614\", \"display_name\":
+        \"Canadian Journal of Infectious Diseases and Medical Microbiology\", \"issn_l\":
+        \"1180-2332\", \"issn\": [\"1180-2332\", \"1712-9532\", \"1918-1493\"], \"is_oa\":
+        true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"canadian-journals\", \"cwts-core\", \"doaj\", \"dongbi-c\",
+        \"jufo-1\", \"ki-jl-1\", \"norway-1\", \"poland-70\", \"russia-white-list-2\"],
+        \"host_organization\": \"https://openalex.org/P4310313016\", \"host_organization_name\":
+        \"Pulsus Group\", \"host_organization_lineage\": [\"https://openalex.org/P4310313016\",
+        \"https://openalex.org/P4310320466\"], \"host_organization_lineage_names\":
+        [\"Pulsus Group\", \"OMICS Publishing Group\"], \"type\": \"journal\"}, \"license_id\":
+        \"https://openalex.org/licenses/cc-by\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Canadian
+        Journal of Infectious Diseases and Medical Microbiology\", \"raw_type\": \"journal-article\"},
+        \"biblio\": {\"volume\": \"18\", \"issue\": \"3\", \"first_page\": \"177\",
+        \"last_page\": \"179\"}, \"type\": \"article\"}], \"group_by\": []}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841f4d98129bc-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '13740'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=%2FIVLUG%2Bl2j9yyGmR%2F6wSq3uzGksjIRIUZWYmvawqAxI%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797367166"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=%2FIVLUG%2Bl2j9yyGmR%2F6wSq3uzGksjIRIUZWYmvawqAxI%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797367166"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4931560'
+      x-ratelimit-remaining-usd:
+      - '493.156'
+      x-ratelimit-reset:
+      - '12034'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Wakefield+A%2C+Murch+S%2C+Anthony+A%2C+Linnell+J%2C+Casson+D%2C+Malik+M%2C+et+al.+RETRACTED%3A+Ileal-lymphoid-+nodular+hyperplasia%2C+non-specific+colitis%2C+and+pervasive+developmental+disorder+in+children.+The+Lancet.+1998+Feb%3B+351%289103%29%3A637-41.+https%3A%2F%2Fdoi.org%2F10.1016%2FS0140-6736%2897%2911096-0&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work-list\", \"message-version\":
+        \"1.0.0\", \"message\": {\"facets\": {}, \"total-results\": 39, \"items\":
+        [{\"short-container-title\": [\"The Lancet\"], \"DOI\": \"10.1016/s0140-6736(97)11096-0\",
+        \"type\": \"journal-article\", \"page\": \"637-641\", \"title\": [\"RETRACTED:
+        Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental
+        disorder in children\"], \"volume\": \"351\", \"author\": [{\"given\": \"AJ\",
+        \"family\": \"Wakefield\", \"sequence\": \"first\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"SH\", \"family\": \"Murch\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"A\", \"family\": \"Anthony\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"J\", \"family\": \"Linnell\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"DM\", \"family\": \"Casson\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"M\", \"family\": \"Malik\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"M\", \"family\": \"Berelowitz\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"AP\",
+        \"family\": \"Dhillon\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"MA\", \"family\": \"Thomson\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"P\", \"family\": \"Harvey\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"A\", \"family\": \"Valentine\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"SE\",
+        \"family\": \"Davies\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"JA\", \"family\": \"Walker-Smith\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}], \"container-title\": [\"The Lancet\"], \"issued\": {\"date-parts\":
+        [[1998, 2]]}}, {\"short-container-title\": [\"The Lancet\"], \"DOI\": \"10.1016/s0140-6736(05)77837-5\",
+        \"type\": \"journal-article\", \"page\": \"234-235\", \"title\": [\"Ileal-lymphoid-nodular
+        hyperplasia, non-specific colitis, and pervasive developmental disorder in
+        children\"], \"volume\": \"352\", \"author\": [{\"given\": \"Aderbal\", \"family\":
+        \"Sabra\", \"sequence\": \"first\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}, {\"given\": \"Joseph A\", \"family\": \"Bellanti\", \"sequence\":
+        \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]},
+        {\"given\": \"Angel R\", \"family\": \"Col\xF3n\", \"sequence\": \"additional\",
+        \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}], \"container-title\":
+        [\"The Lancet\"], \"issued\": {\"date-parts\": [[1998, 7]]}}, {\"short-container-title\":
+        [\"The Lancet\"], \"DOI\": \"10.1016/s0140-6736(10)60175-4\", \"type\": \"journal-article\",
+        \"page\": \"445\", \"title\": [\"Retraction\u2014Ileal-lymphoid-nodular hyperplasia,
+        non-specific colitis, and pervasive developmental disorder in children\"],
+        \"volume\": \"375\", \"author\": [{\"family\": \"The Editors of The Lancet\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}], \"container-title\": [\"The Lancet\"], \"issued\": {\"date-parts\":
+        [[2010, 2]]}}, {\"short-container-title\": [\"Journal of Pediatric Gastroenterology
+        &amp; Nutrition\"], \"DOI\": \"10.1097/00005176-199700002-00048\", \"type\":
+        \"journal-article\", \"page\": \"47\", \"title\": [\"Ileal lymphoid nodular
+        hyperplasia, non-specific colitis and regressive behavioural disorder: a new
+        syndrome?\"], \"volume\": \"25\", \"author\": [{\"given\": \"A J\", \"family\":
+        \"Wakefield\", \"sequence\": \"first\", \"role\": [{\"role\": \"author\",
+        \"vocabulary\": \"crossref\"}]}, {\"given\": \"S H\", \"family\": \"Murch\",
+        \"sequence\": \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}, {\"given\": \"A\", \"family\": \"Anthony\", \"sequence\":
+        \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]},
+        {\"given\": \"J\", \"family\": \"Linnell\", \"sequence\": \"additional\",
+        \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\":
+        \"D M\", \"family\": \"Casson\", \"sequence\": \"additional\", \"role\": [{\"role\":
+        \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\": \"M\", \"family\":
+        \"Malik\", \"sequence\": \"additional\", \"role\": [{\"role\": \"author\",
+        \"vocabulary\": \"crossref\"}]}, {\"given\": \"M\", \"family\": \"Berelowitz\",
+        \"sequence\": \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}, {\"given\": \"A P\", \"family\": \"Dhillon\", \"sequence\":
+        \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]},
+        {\"given\": \"M A\", \"family\": \"Thomson\", \"sequence\": \"additional\",
+        \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\":
+        \"P\", \"family\": \"Harvey\", \"sequence\": \"additional\", \"role\": [{\"role\":
+        \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\": \"A\", \"family\":
+        \"Valentine\", \"sequence\": \"additional\", \"role\": [{\"role\": \"author\",
+        \"vocabulary\": \"crossref\"}]}, {\"given\": \"S E\", \"family\": \"Davies\",
+        \"sequence\": \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}, {\"given\": \"J A\", \"family\": \"Walker-Smith\", \"sequence\":
+        \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}],
+        \"container-title\": [\"Journal of Pediatric Gastroenterology &amp; Nutrition\"],
+        \"issued\": {\"date-parts\": [[1997]]}}, {\"short-container-title\": [\"Gastroenterology\"],
+        \"DOI\": \"10.1016/s0016-5085(98)81742-3\", \"type\": \"journal-article\",
+        \"page\": \"A430\", \"title\": [\"Ileo-colonic lymphonodular hyperplasia,
+        non-specific colitis and autistic spectrum disorder in children: A new syndrome?\"],
+        \"volume\": \"114\", \"author\": [{\"given\": \"AJ\", \"family\": \"Wakefield\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"SH\", \"family\": \"Murch\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"A\", \"family\": \"Anthony\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"J\", \"family\": \"Linnell\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"DM\", \"family\": \"Casson\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"M\", \"family\": \"Malik\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"M\", \"family\": \"Berelowitz\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"AP\", \"family\": \"Dhillon\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"MA\", \"family\": \"Thomson\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"P\", \"family\": \"Harvey\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"A\", \"family\": \"Valentine\",
+        \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"SE\", \"family\": \"Davies\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"JA\", \"family\": \"Walker-Smith\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}], \"container-title\":
+        [\"Gastroenterology\"], \"issued\": {\"date-parts\": [[1998, 4]]}}], \"items-per-page\":
+        5, \"query\": {\"start-index\": 0, \"search-terms\": null}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '7251'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1016/s0140-6736%2897%2911096-0?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W2117847125\", \"doi\": \"https://doi.org/10.1016/s0140-6736(97)11096-0\",
+        \"title\": \"RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis,
+        and pervasive developmental disorder in children\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5110236514\", \"display_name\":
+        \"Andrew J. Wakefield\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": true, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5082281633\", \"display_name\": \"Simon H Murch\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-3870-8229\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0002-3870-8229\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5103525153\",
+        \"display_name\": \"Andrew Anthony\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5113668959\", \"display_name\": \"John C. Linnell\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5109158713\",
+        \"display_name\": \"David H. Casson\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5109169291\", \"display_name\": \"Mohammad Malik\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5037267967\",
+        \"display_name\": \"Mark Berelowitz\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5106822771\", \"display_name\": \"Amar Paul Dhillon\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3308-1129\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0003-3308-1129\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": null, \"display_name\":
+        \"MA Thomson\", \"type\": null, \"orcid\": null, \"observed_orcids\": []},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        null, \"display_name\": \"P Harvey\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5110348938\", \"display_name\": \"Alan R. Valentine\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0009-0002-4748-3735\", \"observed_orcids\":
+        [\"https://orcid.org/0009-0002-4748-3735\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5103542889\",
+        \"display_name\": \"Susan E. Davies\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"last\", \"author\": {\"id\":
+        \"https://openalex.org/A5113704147\", \"display_name\": \"JA Walker\u2010Smith\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 1998, \"primary_location\": {\"id\": \"doi:10.1016/s0140-6736(97)11096-0\",
+        \"doi\": \"https://doi.org/10.1016/s0140-6736(97)11096-0\", \"is_oa\": false,
+        \"landing_page_url\": \"https://doi.org/10.1016/s0140-6736(97)11096-0\", \"pdf_url\":
+        null, \"source\": {\"id\": \"https://openalex.org/S49861241\", \"display_name\":
+        \"The Lancet\", \"issn_l\": \"0099-5355\", \"issn\": [\"0099-5355\", \"0140-6736\",
+        \"1474-547X\"], \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true,
+        \"is_suspected_hijacked\": false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\",
+        \"cwts-core\", \"dongbi-a\", \"doyens\", \"jufo-3\", \"ki-jl-3\", \"medline\",
+        \"norway-2\", \"poland-200\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320990\", \"host_organization_name\": \"Elsevier
+        BV\", \"host_organization_lineage\": [\"https://openalex.org/P4310320990\"],
+        \"host_organization_lineage_names\": [\"Elsevier BV\"], \"type\": \"journal\"},
+        \"license_id\": null, \"version\": \"publishedVersion\", \"is_accepted\":
+        true, \"is_published\": true, \"raw_source_name\": \"The Lancet\", \"raw_type\":
+        \"journal-article\"}, \"biblio\": {\"volume\": \"351\", \"issue\": \"9103\",
+        \"first_page\": \"637\", \"last_page\": \"641\"}, \"type\": \"article\"}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841f69ad629bc-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '5063'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367166"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=fCforbtzALVsyvBHVLUfevyJU%2BHh9We0%2F2okqhyGQqA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367166"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4931560'
+      x-ratelimit-remaining-usd:
+      - '493.156'
+      x-ratelimit-reset:
+      - '12034'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?per_page=5&search=Microsoft+academic+graph%3A+When+experts+are+not+enough.+Quantitative+Science+Studies&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cprimary_location%2Cbiblio%2Ctype
+  response:
+    body:
+      string: "{\"meta\": {\"count\": 21552, \"db_response_time_ms\": 204, \"page\":
+        1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works
+        with (Microsoft academic graph: When experts are \\\"not\\\" enough. Quantitative
+        Science Studies) in the title, abstract, or full text\", \"x_new_oql\": \"get
+        works with (Microsoft academic graph: When experts are \\\"not\\\" enough.
+        Quantitative Science Studies) in the title, abstract, or full text\", \"oqo\":
+        {\"get_rows\": \"works\", \"filter_rows\": [{\"column_id\": \"fulltext.search\",
+        \"value\": \"Microsoft academic graph: When experts are not enough. Quantitative
+        Science Studies\", \"operator\": \"has\"}]}, \"url\": \"/works?filter=fulltext.search:Microsoft
+        academic graph: When experts are not enough. Quantitative Science Studies&per_page=5\",
+        \"order\": \"best matches first\", \"order_default\": true}, \"cost_usd\":
+        0.001}, \"results\": [{\"id\": \"https://openalex.org/W3002924435\", \"doi\":
+        \"https://doi.org/10.1162/qss_a_00021\", \"title\": \"Microsoft Academic Graph:
+        When experts are not enough\", \"authorships\": [{\"author_position\": \"first\",
+        \"author\": {\"id\": \"https://openalex.org/A5041659067\", \"display_name\":
+        \"Kuansan Wang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7089-7966\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7089-7966\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-7089-7966\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": null, \"display_name\": \"Zhihong Shen\", \"type\": null,
+        \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        false, \"contributor_roles\": [], \"raw_orcid\": null}, {\"author_position\":
+        \"middle\", \"author\": {\"id\": \"https://openalex.org/A5085827050\", \"display_name\":
+        \"Chiyuan Huang\", \"type\": null, \"orcid\": null, \"observed_orcids\": []},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5102301230\", \"display_name\": \"Chieh\u2010Han Wu\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5052284218\",
+        \"display_name\": \"Yuxiao Dong\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6092-2002\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6092-2002\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5015163336\",
+        \"display_name\": \"Anshul Kanakia\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}], \"publication_year\": 2020, \"primary_location\":
+        {\"id\": \"doi:10.1162/qss_a_00021\", \"doi\": \"https://doi.org/10.1162/qss_a_00021\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.1162/qss_a_00021\",
+        \"pdf_url\": \"https://www.mitpressjournals.org/doi/pdf/10.1162/qss_a_00021\",
+        \"source\": {\"id\": \"https://openalex.org/S4210195326\", \"display_name\":
+        \"Quantitative Science Studies\", \"issn_l\": \"2641-3337\", \"issn\": [\"2641-3337\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"doaj\", \"jufo-2\", \"norway-1\", \"poland-20\", \"russia-white-list-1\",
+        \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310315718\",
+        \"host_organization_name\": \"The MIT Press\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310315718\", \"https://openalex.org/P4310316440\"],
+        \"host_organization_lineage_names\": [\"The MIT Press\", \"Massachusetts Institute
+        of Technology\"], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Quantitative Science Studies\", \"raw_type\":
+        \"journal-article\"}, \"biblio\": {\"volume\": \"1\", \"issue\": \"1\", \"first_page\":
+        \"396\", \"last_page\": \"413\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W2993670251\",
+        \"doi\": \"https://doi.org/10.3389/fdata.2019.00045\", \"title\": \"A Review
+        of Microsoft Academic Services for Science of Science Studies\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5041659067\",
+        \"display_name\": \"Kuansan Wang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7089-7966\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7089-7966\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": null, \"display_name\":
+        \"Zhihong Shen\", \"type\": null, \"orcid\": null, \"observed_orcids\": []},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5085827050\", \"display_name\": \"Chiyuan Huang\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5102301230\",
+        \"display_name\": \"Chieh\u2010Han Wu\", \"type\": null, \"orcid\": null,
+        \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        false, \"contributor_roles\": [], \"raw_orcid\": null}, {\"author_position\":
+        \"middle\", \"author\": {\"id\": \"https://openalex.org/A5085097872\", \"display_name\":
+        \"Darrin Eide\", \"type\": null, \"orcid\": null, \"observed_orcids\": []},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5052284218\", \"display_name\": \"Yuxiao Dong\", \"type\":
+        null, \"orcid\": \"https://orcid.org/0000-0002-6092-2002\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0002-6092-2002\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5028716156\",
+        \"display_name\": \"Junjie Qian\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5015163336\", \"display_name\": \"Anshul Kanakia\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5031994898\",
+        \"display_name\": \"Alvin Chen\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6480-0467\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6480-0467\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5066406453\",
+        \"display_name\": \"Richard Rogahn\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-9251-277X\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-9251-277X\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2019, \"primary_location\": {\"id\": \"doi:10.3389/fdata.2019.00045\",
+        \"doi\": \"https://doi.org/10.3389/fdata.2019.00045\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.3389/fdata.2019.00045\", \"pdf_url\": \"https://www.frontiersin.org/articles/10.3389/fdata.2019.00045/pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S4210201220\", \"display_name\":
+        \"Frontiers in Big Data\", \"issn_l\": \"2624-909X\", \"issn\": [\"2624-909X\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"cwts-core\", \"doaj\", \"jufo-1\", \"ki-jl-1\", \"norway-1\",
+        \"poland-20\", \"russia-white-list-2\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320527\", \"host_organization_name\": \"Frontiers
+        Media\", \"host_organization_lineage\": [\"https://openalex.org/P4310320527\"],
+        \"host_organization_lineage_names\": [\"Frontiers Media\"], \"type\": \"journal\"},
+        \"license_id\": \"https://openalex.org/licenses/cc-by\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Frontiers
+        in Big Data\", \"raw_type\": \"journal-article\"}, \"biblio\": {\"volume\":
+        \"2\", \"issue\": null, \"first_page\": \"45\", \"last_page\": \"45\"}, \"type\":
+        \"article\"}, {\"id\": \"https://openalex.org/W3123554164\", \"doi\": \"https://doi.org/10.1162/qss_a_00112\",
+        \"title\": \"Large-scale comparison of bibliographic data sources: Scopus,
+        Web of Science, Dimensions, Crossref, and Microsoft Academic\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5060713442\",
+        \"display_name\": \"Martijn S. Visser\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-5987-2389\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-5987-2389\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/data-curation\",
+        \"display_name\": \"Data curation\"}, {\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/software\",
+        \"display_name\": \"Software\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-5987-2389\"},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5079208483\",
+        \"display_name\": \"Nees Jan van Eck\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-8448-4521\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-8448-4521\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/data-curation\",
+        \"display_name\": \"Data curation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-8448-4521\"},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5027467000\",
+        \"display_name\": \"Ludo Waltman\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-8249-1752\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-8249-1752\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-8249-1752\"}],
+        \"publication_year\": 2021, \"primary_location\": {\"id\": \"doi:10.1162/qss_a_00112\",
+        \"doi\": \"https://doi.org/10.1162/qss_a_00112\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1162/qss_a_00112\", \"pdf_url\": \"https://direct.mit.edu/qss/article-pdf/2/1/20/1906541/qss_a_00112.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S4210195326\", \"display_name\":
+        \"Quantitative Science Studies\", \"issn_l\": \"2641-3337\", \"issn\": [\"2641-3337\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"doaj\", \"jufo-2\", \"norway-1\", \"poland-20\", \"russia-white-list-1\",
+        \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310315718\",
+        \"host_organization_name\": \"The MIT Press\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310315718\", \"https://openalex.org/P4310316440\"],
+        \"host_organization_lineage_names\": [\"The MIT Press\", \"Massachusetts Institute
+        of Technology\"], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Quantitative Science Studies\", \"raw_type\":
+        \"journal-article\"}, \"biblio\": {\"volume\": \"2\", \"issue\": \"1\", \"first_page\":
+        \"20\", \"last_page\": \"41\"}, \"type\": \"article\"}, {\"id\": \"https://openalex.org/W4221147382\",
+        \"doi\": \"https://doi.org/10.48550/arxiv.2203.09159\", \"title\": \"EMAKG:
+        An Enhanced Version Of The Microsoft Academic Knowledge Graph\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5033722315\",
+        \"display_name\": \"Laura Pollacci\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-9914-1943\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-9914-1943\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 2022, \"primary_location\": {\"id\": \"pmh:oai:arXiv.org:2203.09159\",
+        \"doi\": \"https://doi.org/10.48550/arxiv.2203.09159\", \"is_oa\": true, \"landing_page_url\":
+        \"http://arxiv.org/abs/2203.09159\", \"pdf_url\": \"https://arxiv.org/pdf/2203.09159\",
+        \"source\": {\"id\": \"https://openalex.org/S4306400194\", \"display_name\":
+        \"arXiv\", \"issn_l\": \"2331-8422\", \"issn\": [\"2331-8422\"], \"is_oa\":
+        true, \"is_in_doaj\": false, \"is_core\": false, \"is_suspected_hijacked\":
+        false, \"listed_in\": [], \"host_organization\": \"https://openalex.org/I4402554005\",
+        \"host_organization_name\": \"arXiv\", \"host_organization_lineage\": [\"https://openalex.org/I4402554005\"],
+        \"host_organization_lineage_names\": [], \"type\": \"repository\"}, \"license_id\":
+        \"https://openalex.org/licenses/cc-by\", \"version\": \"submittedVersion\",
+        \"is_accepted\": false, \"is_published\": false, \"raw_source_name\": null,
+        \"raw_type\": \"text\"}, \"biblio\": {\"volume\": null, \"issue\": null, \"first_page\":
+        null, \"last_page\": null}, \"type\": \"preprint\"}, {\"id\": \"https://openalex.org/W4214604362\",
+        \"doi\": \"https://doi.org/10.1162/qss_a_00183\", \"title\": \"The Microsoft
+        Academic Knowledge Graph enhanced: Author name disambiguation, publication
+        classification, and embeddings\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5031600582\", \"display_name\":
+        \"Michael F\xE4rber\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-5458-8645\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-5458-8645\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/data-curation\",
+        \"display_name\": \"Data curation\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/resources\",
+        \"display_name\": \"Resources\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-5458-8645\"},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5049016059\",
+        \"display_name\": \"Lin Ao\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7003-3316\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7003-3316\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/data-curation\",
+        \"display_name\": \"Data curation\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/resources\",
+        \"display_name\": \"Resources\"}, {\"id\": \"https://openalex.org/contributor-roles/software\",
+        \"display_name\": \"Software\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-7003-3316\"}],
+        \"publication_year\": 2022, \"primary_location\": {\"id\": \"doi:10.1162/qss_a_00183\",
+        \"doi\": \"https://doi.org/10.1162/qss_a_00183\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1162/qss_a_00183\", \"pdf_url\": null, \"source\": {\"id\":
+        \"https://openalex.org/S4210195326\", \"display_name\": \"Quantitative Science
+        Studies\", \"issn_l\": \"2641-3337\", \"issn\": [\"2641-3337\"], \"is_oa\":
+        true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"doaj\", \"jufo-2\", \"norway-1\", \"poland-20\", \"russia-white-list-1\",
+        \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310315718\",
+        \"host_organization_name\": \"The MIT Press\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310315718\", \"https://openalex.org/P4310316440\"],
+        \"host_organization_lineage_names\": [\"The MIT Press\", \"Massachusetts Institute
+        of Technology\"], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Quantitative Science Studies\", \"raw_type\":
+        \"journal-article\"}, \"biblio\": {\"volume\": \"3\", \"issue\": \"1\", \"first_page\":
+        \"51\", \"last_page\": \"98\"}, \"type\": \"article\"}], \"group_by\": []}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841f5a9f005e3-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '18022'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:26 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=%2FIVLUG%2Bl2j9yyGmR%2F6wSq3uzGksjIRIUZWYmvawqAxI%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797367166"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=%2FIVLUG%2Bl2j9yyGmR%2F6wSq3uzGksjIRIUZWYmvawqAxI%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797367166"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.001'
+      x-ratelimit-credits-used:
+      - '10'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4956474'
+      x-ratelimit-remaining-usd:
+      - '495.6474'
+      x-ratelimit-reset:
+      - '12034'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works?query.bibliographic=Wang+K%2C+Shen+Z%2C+Huang+C%2C+Wu+CH%2C+Dong+Y%2C+Kanakia+A.+Microsoft+academic+graph%3A+When+experts+are+not+enough.+Quantitative+Science+Studies.+2020+Feb%3B+1%281%29%3A396-413.+https%3A%2F%2Fdoi.org%2F10.1162%2Fqss_a_+00021&rows=5&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cshort-container-title%2Cvolume%2Cpage%2Ctype
+  response:
+    body:
+      string: "{\"status\": \"ok\", \"message-type\": \"work-list\", \"message-version\":
+        \"1.0.0\", \"message\": {\"facets\": {}, \"total-results\": 8281, \"items\":
+        [{\"short-container-title\": [\"Quantitative Science Studies\"], \"DOI\":
+        \"10.1162/qss_a_00021\", \"type\": \"journal-article\", \"page\": \"396-413\",
+        \"title\": [\"Microsoft Academic Graph: When experts are not enough\"], \"volume\":
+        \"1\", \"author\": [{\"ORCID\": \"https://orcid.org/0000-0001-7089-7966\",
+        \"authenticated-orcid\": true, \"given\": \"Kuansan\", \"family\": \"Wang\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Zhihong\", \"family\": \"Shen\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"Chiyuan\", \"family\": \"Huang\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Chieh-Han\", \"family\": \"Wu\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Yuxiao\",
+        \"family\": \"Dong\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Anshul\", \"family\":
+        \"Kanakia\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}], \"container-title\": [\"Quantitative Science Studies\"],
+        \"issued\": {\"date-parts\": [[2020, 2]]}}, {\"DOI\": \"10.3389/fdata.2019.00045\",
+        \"title\": [\"A Review of Microsoft Academic Services for Science of Science
+        Studies\"], \"author\": [{\"given\": \"Kuansan\", \"family\": \"Wang\", \"sequence\":
+        \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"Zhihong\", \"family\": \"Shen\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Chiyuan\", \"family\": \"Huang\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Chieh-Han\",
+        \"family\": \"Wu\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Darrin\", \"family\":
+        \"Eide\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}, {\"given\": \"Yuxiao\", \"family\": \"Dong\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"Junjie\", \"family\": \"Qian\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Anshul\", \"family\": \"Kanakia\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Alvin\",
+        \"family\": \"Chen\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\":
+        \"crossref\", \"role\": \"author\"}]}, {\"given\": \"Richard\", \"family\":
+        \"Rogahn\", \"sequence\": \"additional\", \"role\": [{\"vocabulary\": \"crossref\",
+        \"role\": \"author\"}]}], \"issued\": {\"date-parts\": [[2019, 12, 3]]}, \"container-title\":
+        [\"Frontiers in Big Data\"], \"short-container-title\": [\"Front. Big Data\"],
+        \"volume\": \"2\", \"type\": \"journal-article\"}, {\"DOI\": \"10.1145/3308558.3313700\",
+        \"title\": [\"A Scalable Hybrid Research Paper Recommender System for Microsoft
+        Academic\"], \"author\": [{\"given\": \"Anshul\", \"family\": \"Kanakia\",
+        \"sequence\": \"first\", \"role\": [{\"vocabulary\": \"crossref\", \"role\":
+        \"author\"}]}, {\"given\": \"Zhihong\", \"family\": \"Shen\", \"sequence\":
+        \"additional\", \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]},
+        {\"given\": \"Darrin\", \"family\": \"Eide\", \"sequence\": \"additional\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"given\":
+        \"Kuansan\", \"family\": \"Wang\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}], \"issued\": {\"date-parts\":
+        [[2019, 5, 13]]}, \"container-title\": [\"The World Wide Web Conference\"],
+        \"page\": \"2893-2899\", \"type\": \"proceedings-article\"}, {\"DOI\": \"10.1162/qss_a_00183\",
+        \"type\": \"journal-article\", \"page\": \"51-98\", \"title\": [\"The Microsoft
+        Academic Knowledge Graph enhanced: Author name disambiguation, publication
+        classification, and embeddings\"], \"volume\": \"3\", \"author\": [{\"ORCID\":
+        \"https://orcid.org/0000-0001-5458-8645\", \"authenticated-orcid\": true,
+        \"given\": \"Michael\", \"family\": \"F\xE4rber\", \"sequence\": \"first\",
+        \"role\": [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}, {\"ORCID\":
+        \"https://orcid.org/0000-0001-7003-3316\", \"authenticated-orcid\": true,
+        \"given\": \"Lin\", \"family\": \"Ao\", \"sequence\": \"additional\", \"role\":
+        [{\"vocabulary\": \"crossref\", \"role\": \"author\"}]}], \"container-title\":
+        [\"Quantitative Science Studies\"], \"issued\": {\"date-parts\": [[2022]]}},
+        {\"DOI\": \"10.3389/frma.2020.596624\", \"title\": [\"Mitigating Biases in
+        CORD-19 for Analyzing COVID-19 Literature\"], \"author\": [{\"given\": \"Anshul\",
+        \"family\": \"Kanakia\", \"sequence\": \"first\", \"role\": [{\"role\": \"author\",
+        \"vocabulary\": \"crossref\"}]}, {\"given\": \"Kuansan\", \"family\": \"Wang\",
+        \"sequence\": \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}, {\"given\": \"Yuxiao\", \"family\": \"Dong\", \"sequence\":
+        \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]},
+        {\"given\": \"Boya\", \"family\": \"Xie\", \"sequence\": \"additional\", \"role\":
+        [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\": \"Kyle\",
+        \"family\": \"Lo\", \"sequence\": \"additional\", \"role\": [{\"role\": \"author\",
+        \"vocabulary\": \"crossref\"}]}, {\"given\": \"Zhihong\", \"family\": \"Shen\",
+        \"sequence\": \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}, {\"given\": \"Lucy Lu\", \"family\": \"Wang\", \"sequence\":
+        \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]},
+        {\"given\": \"Chiyuan\", \"family\": \"Huang\", \"sequence\": \"additional\",
+        \"role\": [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\":
+        \"Darrin\", \"family\": \"Eide\", \"sequence\": \"additional\", \"role\":
+        [{\"role\": \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\": \"Sebastian\",
+        \"family\": \"Kohlmeier\", \"sequence\": \"additional\", \"role\": [{\"role\":
+        \"author\", \"vocabulary\": \"crossref\"}]}, {\"given\": \"Chieh-Han\", \"family\":
+        \"Wu\", \"sequence\": \"additional\", \"role\": [{\"role\": \"author\", \"vocabulary\":
+        \"crossref\"}]}], \"issued\": {\"date-parts\": [[2020, 11, 23]]}, \"container-title\":
+        [\"Frontiers in Research Metrics and Analytics\"], \"short-container-title\":
+        [\"Front. Res. Metr. Anal.\"], \"volume\": \"5\", \"type\": \"journal-article\"}],
+        \"items-per-page\": 5, \"query\": {\"start-index\": 0, \"search-terms\": null}}}"
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '6024'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:27 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1016/s0140-6736%2897%2911096-0
+  response:
+    body:
+      string: '{"status": "ok", "message-type": "work", "message-version": "1.0.0",
+        "message": {"indexed": {"date-parts": [[2026, 12, 15]], "date-time": "2026-12-15T06:29:21Z",
+        "timestamp": 1797316161482, "version": "4.11.3"}, "reference-count": 26, "publisher":
+        "Elsevier BV", "issue": "9103", "content-domain": {"domain": [], "crossmark-restriction":
+        false}, "short-container-title": ["The Lancet"], "published-print": {"date-parts":
+        [[1998, 2]]}, "DOI": "10.1016/s0140-6736(97)11096-0", "type": "journal-article",
+        "created": {"date-parts": [[2002, 7, 25]], "date-time": "2002-07-25T12:19:56Z",
+        "timestamp": 1027599596000}, "page": "637-641", "source": "Crossref", "is-referenced-by-count":
+        2059, "title": ["RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific
+        colitis, and pervasive developmental disorder in children"], "prefix": "10.1016",
+        "volume": "351", "author": [{"given": "AJ", "family": "Wakefield", "sequence":
+        "first", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "SH", "family": "Murch", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "A", "family": "Anthony", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "J", "family": "Linnell", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "DM", "family": "Casson", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "M", "family": "Malik", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "M", "family": "Berelowitz", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "AP", "family": "Dhillon", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "MA", "family": "Thomson", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "P", "family": "Harvey", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "A", "family": "Valentine", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "SE", "family": "Davies", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "JA", "family": "Walker-Smith",
+        "sequence": "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}],
+        "member": "78", "updated-by": [{"DOI": "10.1016/s0140-6736(04)15715-2", "type":
+        "correction", "label": "Correction", "source": "retraction-watch", "updated":
+        {"date-parts": [[2004, 3, 6]], "date-time": "2004-03-06T00:00:00Z", "timestamp":
+        1078531200000}, "record-id": "17269"}, {"DOI": "10.1016/s0140-6736(10)60175-4",
+        "type": "retraction", "label": "Retraction", "source": "retraction-watch",
+        "updated": {"date-parts": [[2010, 2, 6]], "date-time": "2010-02-06T00:00:00Z",
+        "timestamp": 1265414400000}, "record-id": "4036"}], "container-title": ["The
+        Lancet"], "original-title": [], "language": "en", "deposited": {"date-parts":
+        [[2019, 5, 1]], "date-time": "2019-05-01T12:43:25Z", "timestamp": 1556714605000},
+        "score": 1, "resource": {"primary": {"URL": "https://linkinghub.elsevier.com/retrieve/pii/S0140673697110960"}},
+        "subtitle": [], "short-title": [], "issued": {"date-parts": [[1998, 2]]},
+        "references-count": 26, "journal-issue": {"issue": "9103", "published-print":
+        {"date-parts": [[1998, 2]]}}, "alternative-id": ["S0140673697110960"], "URL":
+        "https://doi.org/10.1016/s0140-6736(97)11096-0", "relation": {}, "ISSN": ["0140-6736"],
+        "issn-type": [{"value": "0140-6736", "type": "print"}], "subject": [], "published":
+        {"date-parts": [[1998, 2]]}}}'
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '3673'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/doi:10.1371/journal.pone.0270872?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cprimary_location%2Cprimary_topic%2Cis_retracted
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W3167848497\", \"doi\": \"https://doi.org/10.1371/journal.pone.0270872\",
+        \"title\": \"A protocol to gather, characterize and analyze incoming citations
+        of retracted articles\", \"authorships\": [{\"author_position\": \"first\",
+        \"author\": {\"id\": \"https://openalex.org/A5006728922\", \"display_name\":
+        \"Ivan Heibi\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-5366-5194\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-5366-5194\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/data-curation\",
+        \"display_name\": \"Data curation\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/resources\",
+        \"display_name\": \"Resources\"}, {\"id\": \"https://openalex.org/contributor-roles/software\",
+        \"display_name\": \"Software\"}, {\"id\": \"https://openalex.org/contributor-roles/visualization\",
+        \"display_name\": \"Visualization\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0001-5366-5194\"},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5031461768\",
+        \"display_name\": \"Silvio Peroni\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-0530-4305\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-0530-4305\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": null}],
+        \"publication_year\": 2022, \"publication_date\": \"2022-07-19\", \"primary_location\":
+        {\"id\": \"doi:10.1371/journal.pone.0270872\", \"doi\": \"https://doi.org/10.1371/journal.pone.0270872\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.1371/journal.pone.0270872\",
+        \"pdf_url\": null, \"source\": {\"id\": \"https://openalex.org/S202381698\",
+        \"display_name\": \"PLoS ONE\", \"issn_l\": \"1932-6203\", \"issn\": [\"1932-6203\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"doaj\", \"dongbi-c\", \"doyens\", \"erih-plus\", \"jufo-1\", \"ki-jl-1\",
+        \"medline\", \"norway-1\", \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"],
+        \"host_organization\": \"https://openalex.org/P4310315706\", \"host_organization_name\":
+        \"Public Library of Science\", \"host_organization_lineage\": [\"https://openalex.org/P4310315706\"],
+        \"host_organization_lineage_names\": [\"Public Library of Science\"], \"type\":
+        \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\", \"version\":
+        \"publishedVersion\", \"is_accepted\": true, \"is_published\": true, \"raw_source_name\":
+        \"PLOS ONE\", \"raw_type\": \"journal-article\"}, \"primary_topic\": {\"id\":
+        \"https://openalex.org/T10102\", \"display_name\": \"scientometrics and bibliometrics
+        research\", \"score\": 0.8062000274658203, \"subfield\": {\"id\": \"https://openalex.org/subfields/3309\",
+        \"display_name\": \"Library and Information Sciences\"}, \"field\": {\"id\":
+        \"https://openalex.org/fields/33\", \"display_name\": \"Social Sciences\"},
+        \"domain\": {\"id\": \"https://openalex.org/domains/2\", \"display_name\":
+        \"Social Sciences\"}}, \"is_retracted\": false}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a841ffe91412f0-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '3517'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367168"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367168"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4932758'
+      x-ratelimit-remaining-usd:
+      - '493.2758'
+      x-ratelimit-reset:
+      - '12032'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.crossref.org
+    method: GET
+    uri: https://api.crossref.org/works/10.1162/qss_a_00021
+  response:
+    body:
+      string: '{"status": "ok", "message-type": "work", "message-version": "1.0.0",
+        "message": {"indexed": {"date-parts": [[2026, 12, 5]], "date-time": "2026-12-05T16:31:31Z",
+        "timestamp": 1796488291805, "version": "4.11.3"}, "reference-count": 45, "publisher":
+        "MIT Press", "issue": "1", "content-domain": {"domain": ["www.mitpressjournals.org"],
+        "crossmark-restriction": true}, "short-container-title": ["Quantitative Science
+        Studies"], "published-print": {"date-parts": [[2020, 2]]}, "DOI": "10.1162/qss_a_00021",
+        "type": "journal-article", "created": {"date-parts": [[2020, 1, 23]], "date-time":
+        "2020-01-23T09:38:13Z", "timestamp": 1579772293000}, "page": "396-413", "update-policy":
+        "https://doi.org/10.1162/mitpressjournals.corrections.policy", "source": "Crossref",
+        "is-referenced-by-count": 463, "title": ["Microsoft Academic Graph: When experts
+        are not enough"], "prefix": "10.1162", "volume": "1", "author": [{"ORCID":
+        "https://orcid.org/0000-0001-7089-7966", "authenticated-orcid": true, "given":
+        "Kuansan", "family": "Wang", "sequence": "first", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "Zhihong", "family": "Shen", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "Chiyuan", "family": "Huang", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "Chieh-Han", "family": "Wu", "sequence":
+        "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}, {"given":
+        "Yuxiao", "family": "Dong", "sequence": "additional", "role": [{"vocabulary":
+        "crossref", "role": "author"}]}, {"given": "Anshul", "family": "Kanakia",
+        "sequence": "additional", "role": [{"vocabulary": "crossref", "role": "author"}]}],
+        "member": "281", "container-title": ["Quantitative Science Studies"], "original-title":
+        [], "language": "en", "deposited": {"date-parts": [[2023, 9, 25]], "date-time":
+        "2023-09-25T11:10:40Z", "timestamp": 1695640240000}, "score": 1, "resource":
+        {"primary": {"URL": "https://direct.mit.edu/qss/article/1/1/396-413/15572"}},
+        "subtitle": [], "short-title": [], "issued": {"date-parts": [[2020, 2]]},
+        "references-count": 45, "journal-issue": {"issue": "1", "published-print":
+        {"date-parts": [[2020, 2]]}}, "alternative-id": ["10.1162/qss_a_00021"], "URL":
+        "https://doi.org/10.1162/qss_a_00021", "relation": {}, "ISSN": ["2641-3337"],
+        "issn-type": [{"value": "2641-3337", "type": "electronic"}], "subject": [],
+        "published": {"date-parts": [[2020, 2]]}}}'
+    headers:
+      access-control-allow-headers:
+      - X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language,
+        Accept-Ranges, Cache-Control
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Link
+      connection:
+      - keep-alive
+      content-length:
+      - '2462'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      permissions-policy:
+      - interest-cohort=()
+      server:
+      - Jetty(9.4.40.v20210413)
+      strict-transport-security:
+      - max-age=31536000;
+      vary:
+      - Accept-Encoding
+      x-concurrency-limit:
+      - '1'
+      x-rate-limit-interval:
+      - 1s
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/W3092867125?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cprimary_location%2Cprimary_topic%2Cis_retracted
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W3092867125\", \"doi\": \"https://doi.org/10.1007/s11192-020-03631-1\",
+        \"title\": \"Continued post-retraction citation of a fraudulent clinical trial
+        report, 11 years after it was retracted for falsifying data\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5001716299\",
+        \"display_name\": \"Jodi Schneider\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-5098-5667\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-5098-5667\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/conceptualization\",
+        \"display_name\": \"Conceptualization\"}, {\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/supervision\",
+        \"display_name\": \"Supervision\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0002-5098-5667\"},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5101951290\",
+        \"display_name\": \"Di Ye\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3083-4455\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0003-3083-4455\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/formal-analysis\",
+        \"display_name\": \"Formal analysis\"}, {\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-original-draft\",
+        \"display_name\": \"Writing \u2013 original draft\"}], \"raw_orcid\": \"https://orcid.org/0000-0003-3083-4455\"},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5037091600\",
+        \"display_name\": \"Alison Marie Hill\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6732-4224\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6732-4224\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0002-6732-4224\"},
+        {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5010201650\",
+        \"display_name\": \"Ashley Whitehorn\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-1255-5279\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-1255-5279\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [{\"id\": \"https://openalex.org/contributor-roles/investigation\",
+        \"display_name\": \"Investigation\"}, {\"id\": \"https://openalex.org/contributor-roles/methodology\",
+        \"display_name\": \"Methodology\"}, {\"id\": \"https://openalex.org/contributor-roles/writing-review-editing\",
+        \"display_name\": \"Writing \u2013 review & editing\"}], \"raw_orcid\": \"https://orcid.org/0000-0002-1255-5279\"}],
+        \"publication_year\": 2020, \"publication_date\": \"2020-10-14\", \"primary_location\":
+        {\"id\": \"doi:10.1007/s11192-020-03631-1\", \"doi\": \"https://doi.org/10.1007/s11192-020-03631-1\",
+        \"is_oa\": true, \"landing_page_url\": \"https://doi.org/10.1007/s11192-020-03631-1\",
+        \"pdf_url\": \"https://link.springer.com/content/pdf/10.1007/s11192-020-03631-1.pdf\",
+        \"source\": {\"id\": \"https://openalex.org/S148561398\", \"display_name\":
+        \"Scientometrics\", \"issn_l\": \"0138-9130\", \"issn\": [\"0138-9130\", \"1588-2861\"],
+        \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"abdc-a\", \"anvur-class-a\", \"anvur-scientific\",
+        \"cwts-core\", \"erih-plus\", \"fnege-3\", \"jufo-2\", \"ki-jl-1\", \"norway-1\",
+        \"poland-100\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320108\", \"host_organization_name\": \"Springer
+        Nature (Netherlands)\", \"host_organization_lineage\": [\"https://openalex.org/P4310320108\",
+        \"https://openalex.org/P4310319965\"], \"host_organization_lineage_names\":
+        [\"Springer Nature (Netherlands)\", \"Springer Nature\"], \"type\": \"journal\"},
+        \"license_id\": \"https://openalex.org/licenses/cc-by\", \"version\": \"publishedVersion\",
+        \"is_accepted\": true, \"is_published\": true, \"raw_source_name\": \"Scientometrics\",
+        \"raw_type\": \"journal-article\"}, \"primary_topic\": {\"id\": \"https://openalex.org/T11492\",
+        \"display_name\": \"Academic integrity and plagiarism\", \"score\": 0.9258000254631042,
+        \"subfield\": {\"id\": \"https://openalex.org/subfields/3304\", \"display_name\":
+        \"Education\"}, \"field\": {\"id\": \"https://openalex.org/fields/33\", \"display_name\":
+        \"Social Sciences\"}, \"domain\": {\"id\": \"https://openalex.org/domains/2\",
+        \"display_name\": \"Social Sciences\"}}, \"is_retracted\": false}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a8420098215f67-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '5199'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367168"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367168"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4958997'
+      x-ratelimit-remaining-usd:
+      - '495.8997'
+      x-ratelimit-reset:
+      - '12032'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/W2117847125?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cprimary_location%2Cprimary_topic%2Cis_retracted
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W2117847125\", \"doi\": \"https://doi.org/10.1016/s0140-6736(97)11096-0\",
+        \"title\": \"RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis,
+        and pervasive developmental disorder in children\", \"authorships\": [{\"author_position\":
+        \"first\", \"author\": {\"id\": \"https://openalex.org/A5110236514\", \"display_name\":
+        \"Andrew J. Wakefield\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": true, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5082281633\", \"display_name\": \"Simon H Murch\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-3870-8229\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0002-3870-8229\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5103525153\",
+        \"display_name\": \"Andrew Anthony\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5113668959\", \"display_name\": \"John C. Linnell\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5109158713\",
+        \"display_name\": \"David H. Casson\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5109169291\", \"display_name\": \"Mohammad Malik\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5037267967\",
+        \"display_name\": \"Mark Berelowitz\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5106822771\", \"display_name\": \"Amar Paul Dhillon\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0000-0003-3308-1129\", \"observed_orcids\":
+        [\"https://orcid.org/0000-0003-3308-1129\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": null, \"display_name\":
+        \"MA Thomson\", \"type\": null, \"orcid\": null, \"observed_orcids\": []},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        null, \"display_name\": \"P Harvey\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5110348938\", \"display_name\": \"Alan R. Valentine\",
+        \"type\": null, \"orcid\": \"https://orcid.org/0009-0002-4748-3735\", \"observed_orcids\":
+        [\"https://orcid.org/0009-0002-4748-3735\"]}, \"acted_on_behalf_of\": [],
+        \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\": null},
+        {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5103542889\",
+        \"display_name\": \"Susan E. Davies\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"last\", \"author\": {\"id\":
+        \"https://openalex.org/A5113704147\", \"display_name\": \"JA Walker\u2010Smith\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}], \"publication_year\": 1998, \"publication_date\": \"1998-02-01\",
+        \"primary_location\": {\"id\": \"doi:10.1016/s0140-6736(97)11096-0\", \"doi\":
+        \"https://doi.org/10.1016/s0140-6736(97)11096-0\", \"is_oa\": false, \"landing_page_url\":
+        \"https://doi.org/10.1016/s0140-6736(97)11096-0\", \"pdf_url\": null, \"source\":
+        {\"id\": \"https://openalex.org/S49861241\", \"display_name\": \"The Lancet\",
+        \"issn_l\": \"0099-5355\", \"issn\": [\"0099-5355\", \"0140-6736\", \"1474-547X\"],
+        \"is_oa\": false, \"is_in_doaj\": false, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"dongbi-a\", \"doyens\", \"jufo-3\", \"ki-jl-3\", \"medline\", \"norway-2\",
+        \"poland-200\", \"russia-white-list-1\", \"vabb-shw\"], \"host_organization\":
+        \"https://openalex.org/P4310320990\", \"host_organization_name\": \"Elsevier
+        BV\", \"host_organization_lineage\": [\"https://openalex.org/P4310320990\"],
+        \"host_organization_lineage_names\": [\"Elsevier BV\"], \"type\": \"journal\"},
+        \"license_id\": null, \"version\": \"publishedVersion\", \"is_accepted\":
+        true, \"is_published\": true, \"raw_source_name\": \"The Lancet\", \"raw_type\":
+        \"journal-article\"}, \"primary_topic\": {\"id\": \"https://openalex.org/T10106\",
+        \"display_name\": \"Autism Spectrum Disorder Research\", \"score\": 0.4032999873161316,
+        \"subfield\": {\"id\": \"https://openalex.org/subfields/2805\", \"display_name\":
+        \"Cognitive Neuroscience\"}, \"field\": {\"id\": \"https://openalex.org/fields/28\",
+        \"display_name\": \"Neuroscience\"}, \"domain\": {\"id\": \"https://openalex.org/domains/1\",
+        \"display_name\": \"Life Sciences\"}}, \"is_retracted\": true}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a842019a3cefe7-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '5420'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367168"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367168"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4937254'
+      x-ratelimit-remaining-usd:
+      - '493.7254'
+      x-ratelimit-reset:
+      - '12032'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works/W3002924435?select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cprimary_location%2Cprimary_topic%2Cis_retracted
+  response:
+    body:
+      string: "{\"id\": \"https://openalex.org/W3002924435\", \"doi\": \"https://doi.org/10.1162/qss_a_00021\",
+        \"title\": \"Microsoft Academic Graph: When experts are not enough\", \"authorships\":
+        [{\"author_position\": \"first\", \"author\": {\"id\": \"https://openalex.org/A5041659067\",
+        \"display_name\": \"Kuansan Wang\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0001-7089-7966\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0001-7089-7966\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": true, \"contributor_roles\": [], \"raw_orcid\":
+        \"https://orcid.org/0000-0001-7089-7966\"}, {\"author_position\": \"middle\",
+        \"author\": {\"id\": null, \"display_name\": \"Zhihong Shen\", \"type\": null,
+        \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\": [], \"is_corresponding\":
+        false, \"contributor_roles\": [], \"raw_orcid\": null}, {\"author_position\":
+        \"middle\", \"author\": {\"id\": \"https://openalex.org/A5085827050\", \"display_name\":
+        \"Chiyuan Huang\", \"type\": null, \"orcid\": null, \"observed_orcids\": []},
+        \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}, {\"author_position\": \"middle\", \"author\": {\"id\":
+        \"https://openalex.org/A5102301230\", \"display_name\": \"Chieh\u2010Han Wu\",
+        \"type\": null, \"orcid\": null, \"observed_orcids\": []}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"middle\", \"author\": {\"id\": \"https://openalex.org/A5052284218\",
+        \"display_name\": \"Yuxiao Dong\", \"type\": null, \"orcid\": \"https://orcid.org/0000-0002-6092-2002\",
+        \"observed_orcids\": [\"https://orcid.org/0000-0002-6092-2002\"]}, \"acted_on_behalf_of\":
+        [], \"is_corresponding\": false, \"contributor_roles\": [], \"raw_orcid\":
+        null}, {\"author_position\": \"last\", \"author\": {\"id\": \"https://openalex.org/A5015163336\",
+        \"display_name\": \"Anshul Kanakia\", \"type\": null, \"orcid\": null, \"observed_orcids\":
+        []}, \"acted_on_behalf_of\": [], \"is_corresponding\": false, \"contributor_roles\":
+        [], \"raw_orcid\": null}], \"publication_year\": 2020, \"publication_date\":
+        \"2020-01-23\", \"primary_location\": {\"id\": \"doi:10.1162/qss_a_00021\",
+        \"doi\": \"https://doi.org/10.1162/qss_a_00021\", \"is_oa\": true, \"landing_page_url\":
+        \"https://doi.org/10.1162/qss_a_00021\", \"pdf_url\": \"https://www.mitpressjournals.org/doi/pdf/10.1162/qss_a_00021\",
+        \"source\": {\"id\": \"https://openalex.org/S4210195326\", \"display_name\":
+        \"Quantitative Science Studies\", \"issn_l\": \"2641-3337\", \"issn\": [\"2641-3337\"],
+        \"is_oa\": true, \"is_in_doaj\": true, \"is_core\": true, \"is_suspected_hijacked\":
+        false, \"listed_in\": [\"anvur-class-a\", \"anvur-scientific\", \"cwts-core\",
+        \"doaj\", \"jufo-2\", \"norway-1\", \"poland-20\", \"russia-white-list-1\",
+        \"vabb-shw\"], \"host_organization\": \"https://openalex.org/P4310315718\",
+        \"host_organization_name\": \"The MIT Press\", \"host_organization_lineage\":
+        [\"https://openalex.org/P4310315718\", \"https://openalex.org/P4310316440\"],
+        \"host_organization_lineage_names\": [\"The MIT Press\", \"Massachusetts Institute
+        of Technology\"], \"type\": \"journal\"}, \"license_id\": \"https://openalex.org/licenses/cc-by\",
+        \"version\": \"publishedVersion\", \"is_accepted\": true, \"is_published\":
+        true, \"raw_source_name\": \"Quantitative Science Studies\", \"raw_type\":
+        \"journal-article\"}, \"primary_topic\": {\"id\": \"https://openalex.org/T10102\",
+        \"display_name\": \"scientometrics and bibliometrics research\", \"score\":
+        0.2915000021457672, \"subfield\": {\"id\": \"https://openalex.org/subfields/3309\",
+        \"display_name\": \"Library and Information Sciences\"}, \"field\": {\"id\":
+        \"https://openalex.org/fields/33\", \"display_name\": \"Social Sciences\"},
+        \"domain\": {\"id\": \"https://openalex.org/domains/2\", \"display_name\":
+        \"Social Sciences\"}}, \"is_retracted\": false}"
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a842026fb928a2-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '3584'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367168"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367168"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0'
+      x-ratelimit-credits-used:
+      - '0'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4957555'
+      x-ratelimit-remaining-usd:
+      - '495.7555'
+      x-ratelimit-reset:
+      - '12032'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.openalex.org
+    method: GET
+    uri: https://api.openalex.org/works?filter=authorships.author.id%3AA5006728922%7CA5031461768%2Cis_retracted%3Atrue&per_page=200&select=id%2Cdoi%2Ctitle%2Cauthorships%2Cpublication_year%2Cis_retracted
+  response:
+    body:
+      string: '{"meta": {"count": 0, "db_response_time_ms": 24, "page": 1, "per_page":
+        200, "groups_count": null, "x_query": {"oql": "get retracted works where author
+        is (A5006728922 or A5031461768)", "x_new_oql": "get retracted works where
+        author is (A5006728922 or A5031461768)", "oqo": {"get_rows": "works", "filter_rows":
+        [{"column_id": "is_retracted", "value": true}, {"join": "or", "filters": [{"column_id":
+        "authorships.author.id", "value": "A5006728922"}, {"column_id": "authorships.author.id",
+        "value": "A5031461768"}]}]}, "url": "/works?filter=is_retracted:true,authorships.author.id:A5006728922|A5031461768&per_page=200",
+        "order": "most cited (age-adjusted) first", "order_default": true}, "cost_usd":
+        0.0001}, "results": [], "group_by": []}'
+    headers:
+      access-control-allow-headers:
+      - Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI,
+        X-Impersonate-User
+      access-control-allow-methods:
+      - GET, HEAD, POST, PATCH, DELETE, OPTIONS
+      access-control-allow-origin:
+      - '*'
+      access-control-expose-headers:
+      - Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining,
+        X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset,
+        X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD,
+        X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location,
+        Content-Disposition, X-OpenAlex-UI-Token
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6a842036e4b12f0-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '737'
+      content-type:
+      - application/json
+      date:
+      - Tue, 15 Dec 2026 20:39:28 GMT
+      nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      report-to:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797367168"}],"max_age":3600}'
+      reporting-endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=6AOmclA5XwAO0yjD86ZRooCuzY4YG3QqxnmZdtQXiVM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797367168"
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      via:
+      - 2.0 heroku-router
+      x-ratelimit-cost-usd:
+      - '0.0001'
+      x-ratelimit-credits-used:
+      - '1'
+      x-ratelimit-limit:
+      - '5000000'
+      x-ratelimit-limit-usd:
+      - '500'
+      x-ratelimit-onetime-remaining:
+      - '0'
+      x-ratelimit-prepaid-remaining-usd:
+      - '0'
+      x-ratelimit-remaining:
+      - '4932757'
+      x-ratelimit-remaining-usd:
+      - '493.2757'
+      x-ratelimit-reset:
+      - '12032'
+    status:
+      code: 200
+      message: OK
+version: 1

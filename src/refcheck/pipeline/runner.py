@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from refcheck.db.models import Check, CheckStatus, StageResult, utcnow
 from refcheck.pipeline.context import PipelineContext
+from refcheck.pipeline.integrity import checks_stage, enrich_stage, report_stage
 from refcheck.pipeline.parse import StageError, parse_stage
 from refcheck.pipeline.resolve import resolve_references_stage
 
@@ -18,6 +19,9 @@ Stage = Callable[[Session, Check, PipelineContext], dict[str, Any]]
 STAGES: list[tuple[str, Stage]] = [
     ("parse", parse_stage),
     ("resolve_references", resolve_references_stage),
+    ("enrich", enrich_stage),
+    ("checks", checks_stage),
+    ("report", report_stage),
 ]
 
 

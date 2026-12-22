@@ -1,5 +1,5 @@
 import hashlib
-from typing import Annotated
+from typing import Annotated, Any, Literal
 
 from fastapi import (
     APIRouter,
@@ -8,19 +8,23 @@ from fastapi import (
     Form,
     Header,
     HTTPException,
+    Query,
     Response,
     UploadFile,
     status,
 )
+from fastapi.responses import HTMLResponse
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from refcheck.api.schemas import CheckOut, StageOut
 from refcheck.cache import make_cache
 from refcheck.config import Settings, get_settings
-from refcheck.db.models import Check, Manuscript, StageResult
+from refcheck.db.models import Check, CheckStatus, Manuscript, Reference, StageResult
 from refcheck.db.session import get_session
 from refcheck.parsing.grobid import GrobidClient
+from refcheck.report.build import Report
+from refcheck.report.html import render_html
 from refcheck.storage import LocalStorage
 from refcheck.worker.inline import run_inline
 
@@ -123,3 +127,51 @@ def get_check(check_id: str, session: SessionDep) -> CheckOut:
     if check is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Check not found")
     return _to_out(session, check)
+
+
+def _completed(session: Session, check_id: str) -> Check:
+    check = session.get(Check, check_id)
+    if check is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Check not found")
+    if check.status != CheckStatus.COMPLETED:
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Check is {check.status}")
+    return check
+
+
+@router.get("/v1/checks/{check_id}/report", response_model=None)
+def get_report(
+    check_id: str,
+    session: SessionDep,
+    format: Annotated[Literal["json", "html"], Query()] = "json",
+) -> Report | HTMLResponse:
+    _completed(session, check_id)
+    stage = session.get(StageResult, (check_id, "report"))
+    if stage is None or stage.output is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Report not found")
+    report = Report.model_validate(stage.output)
+    if format == "html":
+        return HTMLResponse(render_html(report))
+    return report
+
+
+@router.get("/v1/checks/{check_id}/references")
+def get_references(check_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    """Resolved references with candidates and decision paths, for debugging and the UI."""
+    _completed(session, check_id)
+    rows = session.scalars(
+        select(Reference).where(Reference.check_id == check_id).order_by(Reference.idx)
+    ).all()
+    return [
+        {
+            "idx": r.idx,
+            "raw_text": r.raw_text,
+            "status": r.status,
+            "method": r.method,
+            "doi": r.doi,
+            "openalex_id": r.openalex_id,
+            "confidence": r.confidence,
+            "candidates": r.candidates,
+            "decision_path": r.decision_path,
+        }
+        for r in rows
+    ]
