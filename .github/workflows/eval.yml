@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: Benchmark set
+        description: Benchmark set, llm-smoke or optimize-citation-context
         default: refs-oa-200
       split:
         description: dev or test
@@ -58,6 +58,15 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: uv run python -m refcheck.llm.smoke
+      - name: Optimize the citation-context prompt
+        if: inputs.set == 'optimize-citation-context'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM: ${{ inputs.llm }}
+        run: |
+          mkdir -p eval/runs
+          uv run python -m refcheck.eval.optimize ${LLM:+--llm "$LLM"} \
+            --out eval/runs/citation_context.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Wait for GROBID
         if: inputs.set == 'refs-oa-200' && inputs.parser == 'grobid'
         run: |
@@ -67,7 +76,7 @@ jobs:
           done
           exit 1
       - name: Run
-        if: inputs.set != 'llm-smoke'
+        if: inputs.set != 'llm-smoke' && inputs.set != 'optimize-citation-context'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM: ${{ inputs.llm }}
@@ -85,7 +94,7 @@ jobs:
           path: eval/runs/
           retention-days: 30
       - name: Push baseline branch
-        if: inputs.baseline && inputs.set != 'llm-smoke' && success()
+        if: inputs.baseline && inputs.set != 'llm-smoke' && inputs.set != 'optimize-citation-context' && success()
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: eval-baseline/${{ github.run_id }}
