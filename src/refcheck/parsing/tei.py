@@ -1,6 +1,7 @@
 """Parse GROBID TEI XML into a ParsedManuscript."""
 
 import re
+from urllib.parse import unquote
 from xml.etree.ElementTree import Element
 
 from defusedxml import ElementTree
@@ -38,7 +39,10 @@ def normalize_doi(value: str | None) -> str | None:
     match = _DOI.search(value)
     if not match:
         return None
-    return match.group(0).rstrip(".,;)]").lower()
+    # GROBID copies DOIs from link URLs percent-encoded ("%28" for "("). Trailing punctuation is
+    # stripped first, so an encoded closing bracket that belongs to the DOI is kept.
+    decoded = _DOI.match(unquote(match.group(0).rstrip(".,;)]")))
+    return decoded.group(0).lower() if decoded else None
 
 
 def _person(pers: Element | None) -> PersonName | None:
