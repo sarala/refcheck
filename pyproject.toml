@@ -16,7 +16,7 @@ dependencies = [
     "python-multipart>=0.0.37",
     "defusedxml>=0.7,<0.8",
     "httpx>=0.29,<0.30",
-    "rapidfuzz>=3.14,<4",
+    "rapidfuzz>=4.0.1,<5",
     "jinja2>=3.1,<4",
 ]
 
