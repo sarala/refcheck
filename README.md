@@ -10,9 +10,12 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 
 **M1 reference resolution:** each parsed reference is linked to Crossref and OpenAlex through verified identifiers or scored candidate search, and stored with a status (`matched`, `ambiguous`, `unresolved`), a confidence and an explanation. See [ADR 3](docs/decisions/0003-reference-resolution.md).
 
-**M2 evaluation:** `refs-oa-200`, 200 open access papers with the publisher's reference list as gold, and `make eval` / `make eval-compare` for precision, recall, calibration, latency and cost before and after a change. See [ADR 4](docs/decisions/0004-eval-harness.md) and [eval/](eval/).
+**M2 evaluation:** `refs-oa-200`, 200 open access papers with the publisher's reference list as gold, and `make eval` / `make eval SET=relevance-pairs SPLIT=dev LLM=gemini-3.5-flash-lite   # an LLM module, needs GEMINI_API_KEY
+make eval-compare` for precision, recall, calibration, latency and cost before and after a change. See [ADR 4](docs/decisions/0004-eval-harness.md) and [eval/](eval/).
 
 **M3 integrity checks:** retraction status from Crossref, Retraction Watch and OpenAlex; checks C1 (retracted, concern, corrected references), C2 (unresolvable references and wrong DOIs), C3 (self-citation), C4 (journal, author and author-group concentration) and C5 (author retraction history), each flag with severity, confidence, explanation and evidence links; report as JSON or HTML. Recall per check is measured on the `synthetic-injection` set. See [ADR 5](docs/decisions/0005-integrity-checks.md).
+
+**M4 LLM review (in progress):** DSPy modules on Gemini read the passages that cite a retracted work, rate the relevance of concentrated references, and settle ambiguous reference matches. Every call is cached, throttled and recorded with tokens, cost and latency. Without a key the report is rule-based only. See [ADR 6](docs/decisions/0006-llm-review.md).
 
 ## API
 
@@ -37,6 +40,6 @@ make eval-compare BASE=eval/runs/<base> HEAD=eval/runs/<head>
 make load-retractions   # load the Retraction Watch CSV into DATABASE_URL
 ```
 
-Full runs with GROBID use the `eval` workflow (Actions, manual trigger).
+Full runs with GROBID and LLM runs use the `eval` workflow (Actions, manual trigger).
 
 See [SECURITY.md](SECURITY.md) for secret handling and [docs/decisions/](docs/decisions/) for design decisions.

@@ -1,8 +1,8 @@
 """Build the retracted-cites-100 set: passages of CC BY papers that cite a retracted work.
 
-Retracted works come from an OpenAlex sample and need a retraction date in Retraction Watch.
-Citing papers are published at least `MIN_MONTHS_AFTER` months after the retraction, which is the case C1 flags as
-`high`. Passages come from the publisher JATS on PMC Open Access (AWS Open Data).
+Retracted works come from an OpenAlex sample, and need a retraction date in Retraction Watch.
+Citing papers are published at least `MIN_MONTHS_AFTER` months after the retraction, the case
+C1 flags as `high`. Passages come from the publisher JATS on PMC Open Access (AWS Open Data).
 
 Random passages are mostly plain support or background, so two keyword strata are
 over-sampled to get enough of the rarer classes. The stratum is stored with each case.
@@ -41,6 +41,12 @@ MIN_MONTHS_AFTER = 6
 MAX_PER_CITED_WORK = 2
 MAX_PER_PAPER = 1
 DEV_SHARE = 0.4
+# Notices are not manuscripts, although PMC lists them as articles with references.
+_NOTICE = re.compile(
+    r"^\W*(retract(ed|ion)\b.{0,12}:|retraction|expression of concern|correction|corrigendum|"
+    r"erratum|editorial (note|expression)|notice of)",
+    re.I,
+)
 WORDS = (12, 160)  # passage length limits: enough to judge, short enough to read
 STRATA: list[tuple[str, float, re.Pattern[str]]] = [
     (
@@ -98,6 +104,28 @@ def _citing(client: httpx.Client, work: dict[str, Any], after: dt.date) -> list[
     )
 
 
+def _citing_about_retraction(
+    client: httpx.Client, dated: list[tuple[dict[str, Any], dt.date]]
+) -> list[tuple[dict[str, Any], dict[str, Any], dt.date]]:
+    """Papers that mention retractions in the title or abstract and cite any of the works."""
+    by_id = {str(w["id"]): (w, d) for w, d in dated}
+    ids = [i.rsplit("/", 1)[-1] for i in by_id]
+    jobs = []
+    for start in range(0, len(ids), 50):
+        for citing in _openalex(
+            client,
+            filter=f"cites:{'|'.join(ids[start : start + 50])},locations.license:cc-by,"
+            "has_pmcid:true,is_retracted:false,title_and_abstract.search:retracted OR retraction",
+            per_page="100",
+            select="id,ids,doi,title,publication_date,referenced_works",
+        ):
+            published = dt.date.fromisoformat(citing["publication_date"])
+            for ref in citing["referenced_works"]:
+                if ref in by_id and by_id[ref][1] < published:
+                    jobs.append((citing, *by_id[ref]))
+    return jobs
+
+
 def _describe(work: dict[str, Any]) -> str:
     names = [a["author"]["display_name"] for a in work.get("authorships") or [] if a.get("author")]
     parts = [clean_title(work["title"], 300), ", ".join(names[:3]), str(work["publication_year"])]
@@ -115,6 +143,8 @@ def _candidates(
         manuscript = parse_jats(article[0])
     except Exception as exc:  # skip any malformed document
         log.info("skipped %s: %s", pmcid, type(exc).__name__)
+        return []
+    if _NOTICE.search(manuscript.title or "") or _NOTICE.search(citing["title"] or ""):
         return []
     doi = clean_doi(work["doi"])
     ref = next((r for r in manuscript.references if clean_doi(r.doi) == doi), None)
@@ -165,10 +195,11 @@ def build(size: int, seed: int, pages: int, retractions: Path, out: Path) -> Non
         gap = dt.timedelta(days=30 * MIN_MONTHS_AFTER)
         found = list(pool.map(lambda wd: _citing(client, wd[0], wd[1] + gap), dated))
         jobs = [(c, w, d) for (w, d), cs in zip(dated, found, strict=True) for c in cs]
+        jobs += _citing_about_retraction(client, dated)
         log.info("%s citing papers", len(jobs))
         groups = list(pool.map(lambda j: _candidates(client, *j), jobs))
 
-    cases = [c for group in groups for c in group]
+    cases = list({c.case_id: c for group in groups for c in group}.values())
     log.info("%s passages", len(cases))
     rng.shuffle(cases)
     per_work: Counter[str] = Counter()
@@ -201,7 +232,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size", type=int, default=110)
     parser.add_argument("--seed", type=int, default=20261222)
-    parser.add_argument("--pages", type=int, default=6, help="retracted works to sample, x100")
+    parser.add_argument("--pages", type=int, default=20, help="retracted works to sample, x100")
     parser.add_argument("--retractions", type=Path, default=Path("eval/cache/retraction_watch.csv"))
     parser.add_argument("--out", type=Path, default=DATASETS_DIR / CONTEXT_SET)
     args = parser.parse_args()
