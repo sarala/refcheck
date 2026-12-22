@@ -2,7 +2,7 @@
 
 110 passages from CC BY papers that cite a retracted work, for `CitationContextClassifier`. Built by `src/refcheck/eval/build_contexts.py`.
 
-- **Source**: a seeded OpenAlex sample of retracted works with more than 10 citations and a Retraction Watch retraction date. Citing papers come from OpenAlex; their text is the publisher JATS on PMC Open Access (AWS Open Data), CC BY only. Retraction and correction notices are excluded.
+- **Source**: a seeded OpenAlex sample of retracted works with more than 10 citations and a Retraction Watch retraction date, plus the 200 most cited retracted works for papers that mention retractions in their title or abstract. Citing papers come from OpenAlex; their text is the publisher JATS on PMC Open Access (AWS Open Data), CC BY only. Retraction and correction notices are excluded.
 - **Timing**: every citing paper was published after the retraction, the case check C1 flags as `high`.
 - **Passage**: the citing sentence and the one before it, with the citation of the retracted work marked by private-use characters (`refcheck.parsing.contexts`). At most one passage per paper and two per retracted work.
 - **Strata**: about a quarter mention a retraction or misconduct and a fifth contain a contrast word, because a plain random sample has few critical citations. The rest is random. `stratum` is recorded per case, so class shares here do not estimate real-world frequencies.

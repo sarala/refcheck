@@ -1,0 +1,120 @@
+"""Optimize the CitationContextClassifier prompt with DSPy's GEPA on the labelled dev split.
+
+GEPA rewrites the instructions from feedback on wrong answers. The test split is never read.
+The result is a DSPy program file; it takes effect once config/llm.toml names it.
+
+    uv run python -m refcheck.eval.optimize --llm gemini-3.5-flash-lite --max-calls 300
+"""
+
+import argparse
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import dspy
+
+from refcheck.cache import SqliteCache
+from refcheck.eval.datasets import DATASETS_DIR, Split
+from refcheck.eval.llm_eval import (
+    CRITICAL,
+    EVAL_MAX_CALLS,
+    ContextCase,
+    load_contexts,
+    load_labels,
+)
+from refcheck.llm.engine import module_scope
+from refcheck.llm.factory import build_llm
+from refcheck.llm.models import ContextLabel
+from refcheck.llm.modules import clean_field
+from refcheck.llm.settings import load_llm_config
+
+log = logging.getLogger(__name__)
+
+PROGRAMS_DIR = Path("src/refcheck/llm/programs")
+REFLECTION_MODEL = "gemini-3.8-flash"
+# Every third dev case is held out to choose between candidate prompts.
+VALIDATION_EVERY = 3
+
+
+def score_label(gold: str, predicted: str) -> tuple[float, str]:
+    """Score and written feedback. A wrong severity decision costs more than a near miss."""
+    if gold == predicted:
+        return 1.0, f"Correct: {gold}."
+    same_decision = (gold in CRITICAL) == (predicted in CRITICAL)
+    feedback = f"The right label is {gold}, not {predicted}."
+    if same_decision:
+        return 0.3, feedback
+    return 0.0, feedback + (
+        " This mistake matters most: it confuses citing the work as sound with citing it"
+        " critically or as retracted."
+    )
+
+
+def metric(gold: Any, pred: Any, trace: Any = None, name: Any = None, step: Any = None) -> Any:
+    score, feedback = score_label(gold.label, getattr(pred, "label", ContextLabel.UNCLEAR.value))
+    return dspy.Prediction(score=score, feedback=feedback)
+
+
+def to_example(case: ContextCase, label: ContextLabel, limit: int) -> Any:
+    return dspy.Example(
+        cited_work=clean_field(case.cited_work, limit),
+        section=clean_field(case.section, limit),
+        passage=clean_field(case.passage, limit),
+        label=label.value,
+    ).with_inputs("cited_work", "section", "passage")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--llm", default=None)
+    parser.add_argument("--reflection-llm", default=REFLECTION_MODEL)
+    parser.add_argument("--max-calls", type=int, default=300, help="GEPA metric calls")
+    parser.add_argument("--cache", default="eval/cache/api.sqlite")
+    parser.add_argument("--datasets-dir", type=Path, default=DATASETS_DIR)
+    parser.add_argument("--out", type=Path, default=PROGRAMS_DIR / "citation_context.json")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+    config = load_llm_config()
+    cache = SqliteCache(args.cache, frozen=True)
+    llm = build_llm(config, cache, args.llm, max_calls=EVAL_MAX_CALLS)
+    reflection = build_llm(config, cache, args.reflection_llm, max_calls=EVAL_MAX_CALLS)
+    if llm is None or reflection is None:
+        raise SystemExit("the optimizer needs the provider key in the environment")
+
+    labels = load_labels(args.datasets_dir)
+    cases = [
+        c for c in load_contexts(args.datasets_dir) if c.split == Split.DEV and c.case_id in labels
+    ]
+    limit = config.limits.max_field_chars
+    examples = [to_example(c, labels[c.case_id], limit) for c in cases]
+    train = [e for i, e in enumerate(examples) if i % VALIDATION_EVERY]
+    held_out = examples[::VALIDATION_EVERY]
+    log.info("%s training and %s validation cases", len(train), len(held_out))
+
+    optimizer = dspy.GEPA(
+        metric=metric,
+        max_metric_calls=args.max_calls,
+        reflection_lm=reflection.lm.copy(max_tokens=8192),
+        num_threads=1,
+        seed=0,
+    )
+    version = config.modules.citation_context.version
+    with (
+        module_scope("citation_context_optimizer", version),
+        dspy.context(lm=llm.lm, adapter=dspy.XMLAdapter()),
+    ):
+        best = optimizer.compile(llm.citation_context.predict, trainset=train, valset=held_out)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    best.save(str(args.out))
+    calls = llm.drain_calls() + reflection.drain_calls()
+    print(f"program: {args.out}")
+    print(
+        f"optimizer calls: {len(calls)}, cost at paid price ${sum(c.cost_usd for c in calls):.4f}"
+    )
+    print(json.dumps(json.loads(args.out.read_text()), indent=1))
+
+
+if __name__ == "__main__":
+    main()

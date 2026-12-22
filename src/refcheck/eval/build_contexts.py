@@ -78,6 +78,20 @@ def _openalex(client: httpx.Client, **params: str) -> list[dict[str, Any]]:
     return []
 
 
+_WORK_SELECT = "id,doi,title,publication_year,authorships"
+
+
+def _most_cited_retracted(client: httpx.Client) -> list[dict[str, Any]]:
+    """Well-known retractions, whose citations discuss the retraction more often."""
+    return _openalex(
+        client,
+        filter="is_retracted:true,type:article",
+        sort="cited_by_count:desc",
+        per_page="200",
+        select=_WORK_SELECT,
+    )
+
+
 def _retracted_works(client: httpx.Client, seed: int, pages: int) -> list[dict[str, Any]]:
     works: dict[str, dict[str, Any]] = {}
     for page in range(1, pages + 1):
@@ -88,10 +102,27 @@ def _retracted_works(client: httpx.Client, seed: int, pages: int) -> list[dict[s
             seed=str(seed),
             per_page="100",
             page=str(page),
-            select="id,doi,title,publication_year,authorships",
+            select=_WORK_SELECT,
         ):
             works[work["id"]] = work
     return sorted(works.values(), key=lambda w: str(w["id"]))
+
+
+def _with_dates(
+    works: list[dict[str, Any]], index: MemoryRetractionIndex
+) -> list[tuple[dict[str, Any], dt.date]]:
+    dated = []
+    for work in works:
+        doi = clean_doi(work.get("doi"))
+        records = index.by_dois([doi]).get(doi, []) if doi else []
+        dates = [
+            r.retraction_date
+            for r in records
+            if r.nature.lower() == "retraction" and r.retraction_date
+        ]
+        if dates and work.get("title"):
+            dated.append((work, min(dates)))
+    return dated
 
 
 def _citing(client: httpx.Client, work: dict[str, Any], after: dt.date) -> list[dict[str, Any]]:
@@ -180,22 +211,14 @@ def build(size: int, seed: int, pages: int, retractions: Path, out: Path) -> Non
         httpx.Client(timeout=60, headers={"User-Agent": USER_AGENT}) as client,
         ThreadPoolExecutor(max_workers=8) as pool,
     ):
-        dated = []
-        for work in _retracted_works(client, seed, pages):
-            doi = clean_doi(work.get("doi"))
-            records = index.by_dois([doi]).get(doi, []) if doi else []
-            dates = [
-                r.retraction_date
-                for r in records
-                if r.nature.lower() == "retraction" and r.retraction_date
-            ]
-            if dates and work.get("title"):
-                dated.append((work, min(dates)))
+        dated = _with_dates(_retracted_works(client, seed, pages), index)
+        known = _with_dates(_most_cited_retracted(client), index)
         log.info("%s retracted works with a date", len(dated))
         gap = dt.timedelta(days=30 * MIN_MONTHS_AFTER)
         found = list(pool.map(lambda wd: _citing(client, wd[0], wd[1] + gap), dated))
         jobs = [(c, w, d) for (w, d), cs in zip(dated, found, strict=True) for c in cs]
         jobs += _citing_about_retraction(client, dated)
+        jobs += _citing_about_retraction(client, known)
         log.info("%s citing papers", len(jobs))
         groups = list(pool.map(lambda j: _candidates(client, *j), jobs))
 
