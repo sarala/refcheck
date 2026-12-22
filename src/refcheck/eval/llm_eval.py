@@ -61,6 +61,7 @@ class ContextCase(BaseModel):
     cited_doi: str
     cited_work: str
     retraction_date: str
+    stratum: str = "random"
     section: str | None = None
     # Previous and citing sentence, with the citation marked (refcheck.parsing.contexts).
     passage: str
