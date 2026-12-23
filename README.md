@@ -4,6 +4,12 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 
 > The hosted demo uses free-tier services and is for open access papers only. Do not upload unpublished manuscripts.
 
+## Architecture
+
+![RefCheck architecture: a PDF goes from the website through a queue to a worker, which runs six steps and saves the report](docs/images/architecture.png)
+
+The public API and the worker are separate Cloud Run services built from one image. Rules raise every flag; the LLM only reviews them. Not shown: secrets, logs and traces, and the spend cap. Details are in [ADR 7](docs/decisions/0007-production-service.md) and [ADR 8](docs/decisions/0008-deployment.md).
+
 ## Status
 
 **M0 skeleton:** FastAPI app, Alembic migrations, health checks, and `POST /v1/checks` that stores a PDF and runs a no-op job inline. CI runs lint, types, unit tests, and an end-to-end test on Postgres and Redis.
