@@ -54,49 +54,12 @@ fi
 # tier, whose allowance is worth about $6. Without a confirmed cap the script stops here,
 # before anything is public. gcloud has no command for spend caps yet.
 step "Create a \$${SPEND_CAP_USD} monthly spend cap that switches Cloud Run off"
-api() {
-  curl -sS --fail-with-body -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-    -H "x-goog-user-project: $PROJECT_ID" -H "Content-Type: application/json" "$@"
-}
-budgets_url="https://billingbudgets.googleapis.com/v1/billingAccounts/$BILLING_ACCOUNT/budgets"
-cap_active() {
-  api "$budgets_url?pageSize=100" | PROJECT="projects/$PROJECT_NUMBER" python3 -c '
-import json, os, sys
-caps = [b for b in json.load(sys.stdin).get("budgets", [])
-        if b.get("spendCap", {}).get("inputState") == "CONFIGURED"
-        and b["displayName"] == "refcheck-spend-cap"
-        and b["budgetFilter"].get("projects") == [os.environ["PROJECT"]]]
-sys.exit(not caps)'
-}
-stop_without_cap() {
-  printf '\nSTOPPED: there is no active spend cap, so nothing was put online.\n'
+if ! TOKEN=$(gcloud auth print-access-token) python3 "$(dirname "$0")/spend_cap.py" \
+  "$BILLING_ACCOUNT" "$PROJECT_ID" "$PROJECT_NUMBER" "$SPEND_CAP_USD"; then
+  printf '\nSTOPPED: there is no active spend cap (reason above), so nothing was put online.\n'
   printf 'See "Spend cap" in docs/runbook.md, then run this script again.\n'
   exit 1
-}
-if ! cap_active; then
-  run_service=$(api "https://cloudbilling.googleapis.com/v1/services?pageSize=5000" |
-    python3 -c 'import json, sys
-print(next(s["name"] for s in json.load(sys.stdin)["services"] if s["displayName"] == "Cloud Run"))')
-  api "$budgets_url" -d @- <<JSON || stop_without_cap
-{
-  "displayName": "refcheck-spend-cap",
-  "budgetFilter": {
-    "projects": ["projects/$PROJECT_NUMBER"],
-    "services": ["$run_service"],
-    "creditTypesTreatment": "EXCLUDE_ALL_CREDITS",
-    "calendarPeriod": "MONTH"
-  },
-  "amount": {"specifiedAmount": {"currencyCode": "USD", "units": "$SPEND_CAP_USD"}},
-  "thresholdRules": [
-    {"thresholdPercent": 0.5}, {"thresholdPercent": 0.8}, {"thresholdPercent": 1.0}
-  ],
-  "notificationsRule": {"enableProjectLevelRecipients": true},
-  "spendCap": {"inputState": "CONFIGURED"}
-}
-JSON
-  cap_active || stop_without_cap
 fi
-echo "The spend cap is active"
 
 # One identity per part, so that each can do only its own job.
 step "Create service accounts"
