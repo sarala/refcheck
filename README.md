@@ -53,3 +53,7 @@ Full runs with GROBID and LLM runs use the `eval` workflow (Actions, manual trig
 `deploy/gcp-setup.sh` prepares a Google Cloud project once, from Cloud Shell. After that the `deploy` workflow builds the image, migrates the database and updates the Cloud Run services on every merge to `main`. The public site is closed by default; the `demo` workflow opens it for a few hours or closes it. Free-tier use is tracked in [docs/costs.md](docs/costs.md).
 
 See [SECURITY.md](SECURITY.md) for secret handling and [docs/decisions/](docs/decisions/) for design decisions.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Article text and metadata in `eval/datasets/` and `tests/fixtures/` come from open access papers and open scholarly data and keep their original terms; see the datasheets in `eval/datasets/`.
