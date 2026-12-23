@@ -11,4 +11,4 @@ Date: 2026-12-23. Status: accepted.
 - **Order.** Jobs, then migrations, then GROBID, worker and API. A failed migration stops the deployment before any service changes.
 - **GROBID from Docker Hub.** Cloud Run pulls the pinned CRF image directly, so it does not use the Artifact Registry allowance. The image is too large for the free 0.5 GB.
 - **Fixed names, no Terraform.** One environment does not justify remote state. The script is safe to run again.
-- **Alert only.** The budget alert warns but does not cut billing. An automatic cut-off needs an extra service with billing rights; see the remaining exposure in `docs/costs.md`.
+- **Google's spend cap instead of our own cut-off.** Upload caps do not limit page views, so a monthly spend cap switches Cloud Run off at $5. The usual alternative, a budget message that triggers a function with billing rights, is more code and holds a powerful permission. The trade-off is that a flood takes the demo offline until the cap is lifted or the month ends, which is preferred to a bill.

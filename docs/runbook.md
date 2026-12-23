@@ -31,6 +31,7 @@ Logs hold stages, statuses, timings and error types. They never hold manuscript 
 | Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |
 | `ready` answers 503, database `error` | Neon compute hours used up (resets monthly) or a wrong connection string. Check the Neon console |
 | `cache read failed` in the logs | Upstash is down or its monthly quota is used up. Checks continue without a cache, more slowly |
+| Nothing on the site answers | The spend cap was reached (see "Spend cap"), or the free trial ended |
 | Check stays `queued` | Look at the `refcheck-checks` queue in Cloud Tasks and the worker logs. The daily job marks checks older than 3 hours as failed |
 | `Could not queue the check` | The API service account lacks `cloudtasks.enqueuer`, or the queue is paused. Run `gcp-setup.sh` again |
 
@@ -40,11 +41,18 @@ Cloud Run > `refcheck-api` > Revisions > select the previous revision > Manage t
 
 ## Stop everything
 
-A budget alert only sends an email. To stop spending:
+The spend cap does this for Cloud Run at $5 a month (next section). To stop sooner, by hand:
 
 - Pause uploads: `gcloud tasks queues pause refcheck-checks --location us-central1`, and set `checks_per_day = 0` in `config/service.toml`.
 - Close the site: `gcloud run services update refcheck-api --region us-central1 --ingress internal`. The next deployment opens it again.
 - Certain stop: Billing > Account management > disable billing for the project.
+
+## Spend cap
+
+When Cloud Run reaches $5 at list price in a month, Google blocks it and the site stops answering. Google emails at 50, 80 and 100 percent. Nothing is deleted, and it reopens by itself at the start of the next month.
+
+- **Lift it early:** Billing > Budgets & alerts > `refcheck-spend-cap` > Lift spend cap. Services can take up to an hour to return, and the cap then stays off until next month. First find the traffic in Cloud Run > `refcheck-api` > Metrics.
+- **Create it by hand,** if the setup script could not: Billing > Budgets & alerts > Create budget > Spend cap enforcement. Name `refcheck-spend-cap`, this project, service Cloud Run, amount $5.
 
 ## Free trial
 

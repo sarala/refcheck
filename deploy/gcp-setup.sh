@@ -10,6 +10,7 @@ set -euo pipefail
 PROJECT_ID=${1:?usage: gcp-setup.sh PROJECT_ID}
 GITHUB_REPO=sarala/refcheck
 BUDGET_USD=5
+SPEND_CAP_USD=5
 
 step() { printf '\n==> %s\n' "$*"; }
 # New service accounts and permissions take a few seconds to be visible everywhere.
@@ -47,6 +48,38 @@ if ! grep -qx refcheck <<< "$budgets"; then
     --filter-projects="projects/$PROJECT_NUMBER" \
     --credit-types-treatment=include-specified-credits --filter-credit-types=FREE_TIER \
     --threshold-rule=percent=0.5 --threshold-rule=percent=0.9 --threshold-rule=percent=1.0
+fi
+
+# Stops Cloud Run for the rest of the month at the cap. It counts list prices before the free
+# tier, whose allowance is worth about $6. gcloud has no command for spend caps yet.
+step "Create a \$${SPEND_CAP_USD} monthly spend cap that switches Cloud Run off"
+api() {
+  curl -sS --fail-with-body -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    -H "x-goog-user-project: $PROJECT_ID" -H "Content-Type: application/json" "$@"
+}
+CAP_CREATED=yes
+if ! grep -qx refcheck-spend-cap <<< "$budgets"; then
+  run_service=$(api "https://cloudbilling.googleapis.com/v1/services?pageSize=5000" |
+    python3 -c 'import json, sys
+print(next(s["name"] for s in json.load(sys.stdin)["services"] if s["displayName"] == "Cloud Run"))')
+  api "https://billingbudgets.googleapis.com/v1/billingAccounts/$BILLING_ACCOUNT/budgets" \
+    -d @- <<JSON || CAP_CREATED=no
+{
+  "displayName": "refcheck-spend-cap",
+  "budgetFilter": {
+    "projects": ["projects/$PROJECT_NUMBER"],
+    "services": ["$run_service"],
+    "creditTypesTreatment": "EXCLUDE_ALL_CREDITS",
+    "calendarPeriod": "MONTH"
+  },
+  "amount": {"specifiedAmount": {"currencyCode": "USD", "units": "$SPEND_CAP_USD"}},
+  "thresholdRules": [
+    {"thresholdPercent": 0.5}, {"thresholdPercent": 0.8}, {"thresholdPercent": 1.0}
+  ],
+  "notificationsRule": {"enableProjectLevelRecipients": true},
+  "spendCap": {"inputState": "CONFIGURED"}
+}
+JSON
 fi
 
 # One identity per part, so that each can do only its own job.
@@ -211,6 +244,11 @@ project_role deploy roles/run.developer
 retry gcloud artifacts repositories add-iam-policy-binding refcheck --location="$REGION" \
   --member="serviceAccount:$(sa refcheck-deploy)" --role=roles/artifactregistry.writer
 for name in api worker grobid jobs; do act_as "$name" deploy; done
+
+if [[ $CAP_CREATED == no ]]; then
+  printf '\nWARNING: the spend cap was not created (see the error above). Before deploying,\n'
+  printf 'create it by hand as described in docs/runbook.md, "Spend cap".\n'
+fi
 
 cat <<DONE
 

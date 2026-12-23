@@ -29,6 +29,7 @@ Google Cloud allowances are per billing account, so other projects on the same a
 
 - `config/service.toml` caps checks per day and per month. The caps are counted in the database.
 - Every service scales to zero and runs at most one instance. The checks queue runs one check at a time.
-- A $5 monthly budget emails at 50, 90 and 100 percent. It only warns.
+- A Google Cloud spend cap switches Cloud Run off for the rest of the month at $5. It counts list prices before the free tier, whose allowance is worth about $6 (CPU $4.32, memory $0.90, requests $0.80), so it triggers around the point where charges would begin. Checks alone stay under it: the 140-check worst case is $4.80.
+- A $5 monthly budget on the whole project emails at 50, 90 and 100 percent. It only warns.
 
-**Remaining exposure:** the API is public and page views are not capped. If someone kept its single instance busy around the clock for a month, it would cost about $60 beyond the free tier. The budget alert would arrive on the way there; `docs/runbook.md` says how to close the site. During the Google Cloud free trial nothing can be charged.
+**Remaining exposure:** a flood of page views uses up requests faster than CPU time, and the free requests are worth only $0.80, so such a month could cost up to about $4 before the cap triggers, plus whatever arrives during Google's enforcement delay. During the Google Cloud free trial nothing can be charged.
