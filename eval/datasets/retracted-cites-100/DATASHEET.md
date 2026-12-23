@@ -21,8 +21,10 @@ The classifier's six labels map to this decision (`decision` in `src/refcheck/ev
 
 | | `critical` | `relies` | `unclear` |
 |---|---|---|---|
-| dev | 16 | 31 | 4 |
+| dev | 15 | 32 | 4 |
 | test | 14 | 40 | 5 |
+
+**Second look.** After the first dev runs the annotator reviewed the five dev passages where a model disagreed with the label, with the model answers and a suggested reading of the label rules visible. One label changed from `critical` to `relies` (`PMC4057750-175-1`), the others stayed. This favours the models slightly on dev. Test labels were not reviewed.
 
 ## Limitations
 
