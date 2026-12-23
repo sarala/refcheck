@@ -21,6 +21,9 @@ on:
       llm:
         description: Model from config/llm.toml (required for the LLM sets, turns on the match judge for refs-oa-200)
         default: ""
+      reflection_llm:
+        description: Model that rewrites the prompt (optimize-citation-context only, empty for the default)
+        default: ""
       baseline:
         description: Push the run to an eval-baseline branch
         type: boolean
@@ -63,9 +66,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM: ${{ inputs.llm }}
+          REFLECTION_LLM: ${{ inputs.reflection_llm }}
+        shell: bash  # pipefail, so a failed run is not hidden by tee
         run: |
           mkdir -p eval/runs
           uv run python -m refcheck.eval.optimize ${LLM:+--llm "$LLM"} \
+            ${REFLECTION_LLM:+--reflection-llm "$REFLECTION_LLM"} \
             --out eval/runs/citation_context.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Wait for GROBID
         if: inputs.set == 'refs-oa-200' && inputs.parser == 'grobid'
@@ -84,6 +90,7 @@ jobs:
           SPLIT: ${{ inputs.split }}
           PARSER: ${{ inputs.parser }}
           LIMIT: ${{ inputs.limit }}
+        shell: bash
         run: |
           uv run python -m refcheck.eval.run --set "$SET" --split "$SPLIT" --parser "$PARSER" \
             ${LIMIT:+--limit "$LIMIT"} ${LLM:+--llm "$LLM"} | tee -a "$GITHUB_STEP_SUMMARY"

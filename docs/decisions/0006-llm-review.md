@@ -6,7 +6,7 @@ Date: 2026-12-22. Status: accepted.
 
 - **DSPy on its native engine.** DSPy 3.5 calls Gemini directly, so LiteLLM is not installed. DSPy is a new runtime dependency (MIT).
 - **One metered engine.** `llm/engine.py` wraps the provider call and is the only path to a model. It caches answers by module version, model and full request, spaces calls under the free-tier rate, enforces a per-job call budget, and records tokens, cost at the paid price and latency for every call (`llm_calls` table, report footer). It never logs prompts or answers.
-- **Models are config.** `config/llm.toml` lists models, prices and rates. The default is Gemini 3.5 Flash-Lite; 3.1 Flash-Lite is the second model for comparisons. Gemini 3.8 Flash has a small free daily allowance and is reserved for prompt optimization.
+- **Models are config.** `config/llm.toml` lists models, prices and rates. The default is Gemini 3.5 Flash-Lite; 3.1 Flash-Lite is the second model for comparisons. Gemini 3.8 Flash has a small free daily allowance and is reserved for prompt optimization (20 requests per day).
 - **Pinned prompt format.** Modules always use DSPy's XML adapter with its JSON fallback as the single retry, so a DSPy upgrade cannot change prompts silently. Output that is still invalid is `unclear`.
 - **Failure is not an answer.** Quota, budget and provider errors give status `unavailable`; the flag stays as the rules made it and the report is still produced. Without a key, or with `LLM_ENABLED=0`, nothing is sent to a provider.
 - **Manuscript text is hostile.** It only enters input fields; invisible characters are removed and field delimiters defused. The citation to judge is marked by the parser with characters that the document's own text cannot contain.
