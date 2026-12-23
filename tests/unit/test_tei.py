@@ -70,6 +70,10 @@ def test_citation_contexts(minimal) -> None:
         ("https://doi.org/10.1000/xyz.", "10.1000/xyz"),
         ("doi:10.1000/x)", "10.1000/x"),
         ("not a doi", None),
+        ("10.1016/S0140-6736%2897%2911096-0", "10.1016/s0140-6736(97)11096-0"),
+        ("https://doi.org/10.1162/qss%5Fa%5F00021", "10.1162/qss_a_00021"),
+        ("10.1234/abc%2812%29.", "10.1234/abc(12)"),
+        ("10.1234/abc%20Available", "10.1234/abc"),
         (None, None),
     ],
 )
@@ -101,3 +105,10 @@ def test_real_grobid_output(slug: str) -> None:
     assert all(r.raw_text for r in parsed.references)
     ref_ids = {r.xml_id for r in parsed.references}
     assert all(set(c.reference_ids) <= ref_ids for c in parsed.citation_contexts)
+
+
+def test_percent_encoded_dois_in_real_grobid_output() -> None:
+    parsed = parse_tei((FIXTURES / "pone.0270872.tei.xml").read_bytes())
+    dois = {r.doi for r in parsed.references if r.doi}
+    assert "10.1016/s0140-6736(97)11096-0" in dois
+    assert not any("%" in d for d in dois)
