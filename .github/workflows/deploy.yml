@@ -1,0 +1,74 @@
+name: deploy
+
+# Deploys main to Cloud Run after CI passes. Skipped until deploy/gcp-setup.sh has been run and
+# the repository variables GCP_PROJECT_ID and GCP_PROJECT_NUMBER are set.
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      load_retractions:
+        description: Load the Retraction Watch data (first deployment)
+        type: boolean
+        default: false
+      check_paper:
+        description: Check a real paper through the demo afterwards (counts towards the daily cap)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write  # exchanged for short-lived Google credentials
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    if: >-
+      vars.GCP_PROJECT_ID != '' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
+      COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.COMMIT }}
+          persist-credentials: false
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/refcheck
+          service_account: refcheck-deploy@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - name: Build and push the image
+        run: |
+          source deploy/names.sh
+          gcloud config set project "$PROJECT_ID" --quiet
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -f deploy/Dockerfile -t "$REPOSITORY/app:$COMMIT" .
+          docker push "$REPOSITORY/app:$COMMIT"
+          echo "IMAGE=$(docker inspect --format '{{index .RepoDigests 0}}' "$REPOSITORY/app:$COMMIT")" >> "$GITHUB_ENV"
+          echo "API_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "REGION=$REGION" >> "$GITHUB_ENV"
+      - name: Deploy
+        env:
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+        run: bash deploy/deploy.sh
+      - name: Ready check
+        run: |
+          curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$API_URL/ready"
+          curl -fsS "$API_URL/" | grep -q "Check references"
+          echo "Demo: $API_URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Load Retraction Watch data
+        if: inputs.load_retractions
+        run: gcloud run jobs execute refcheck-retractions --region "$REGION" --wait --quiet
+      - name: Check a paper
+        if: inputs.check_paper
+        shell: bash
+        run: bash deploy/smoke.sh "$API_URL" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,45 @@
+# API and demo page: the only public service.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: refcheck-api
+  labels:
+    cloud.googleapis.com/location: ${REGION}
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      serviceAccountName: refcheck-api@${PROJECT_ID}.iam.gserviceaccount.com
+      containerConcurrency: 20
+      timeoutSeconds: 60
+      containers:
+        - image: ${IMAGE}
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /health
+            periodSeconds: 2
+            timeoutSeconds: 2
+            failureThreshold: 30
+          env:
+            - {name: DEV_INLINE, value: "0"}
+            - {name: JSON_LOGS, value: "1"}
+            - {name: GOOGLE_CLOUD_PROJECT, value: "${PROJECT_ID}"}
+            - {name: GOOGLE_CLOUD_REGION, value: "${REGION}"}
+            - {name: STORAGE_BUCKET, value: "${BUCKET}"}
+            - {name: WORKER_URL, value: "${WORKER_URL}"}
+            - {name: TASKS_SERVICE_ACCOUNT, value: "refcheck-invoker@${PROJECT_ID}.iam.gserviceaccount.com"}
+            - {name: PUBLIC_BASE_URL, value: "${API_URL}"}
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: refcheck-database-url, key: latest}}
+            - name: SIGNING_SECRET
+              valueFrom: {secretKeyRef: {name: refcheck-signing-secret, key: latest}}

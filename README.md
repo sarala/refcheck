@@ -16,7 +16,7 @@ Reference integrity checks for scholarly manuscripts. RefCheck parses a manuscri
 
 **M4 LLM review:** DSPy modules on Gemini read the passages that cite a retracted work, rate the relevance of concentrated references, and settle ambiguous reference matches. Every call is cached, throttled and recorded with tokens, cost and latency. Without a key the report is rule-based only. See [ADR 6](docs/decisions/0006-llm-review.md).
 
-**M5 production (in progress):** public demo page, API keys, a private worker behind Cloud Tasks, PDFs in Cloud Storage, signed webhooks, usage caps, 7-day retention, structured logs and traces. See [ADR 7](docs/decisions/0007-production-service.md).
+**M5 production (in progress):** public demo page, API keys, a private worker behind Cloud Tasks, PDFs in Cloud Storage, signed webhooks, usage caps, 7-day retention, structured logs and traces. See [ADR 7](docs/decisions/0007-production-service.md), [ADR 8](docs/decisions/0008-deployment.md) and the [runbook](docs/runbook.md).
 
 ## API
 
@@ -47,5 +47,9 @@ make load-retractions   # load the Retraction Watch CSV into DATABASE_URL
 ```
 
 Full runs with GROBID and LLM runs use the `eval` workflow (Actions, manual trigger).
+
+## Deployment
+
+`deploy/gcp-setup.sh` prepares a Google Cloud project once, from Cloud Shell. After that the `deploy` workflow builds the image, migrates the database and updates the Cloud Run services on every merge to `main`. Free-tier use is tracked in [docs/costs.md](docs/costs.md).
 
 See [SECURITY.md](SECURITY.md) for secret handling and [docs/decisions/](docs/decisions/) for design decisions.

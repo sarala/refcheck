@@ -1,0 +1,73 @@
+# Runbook
+
+Project region is `us-central1`. `API_URL` is `https://refcheck-api-<project number>.us-central1.run.app`.
+
+## First deployment
+
+1. In [Cloud Shell](https://shell.cloud.google.com), clone the repository and run `bash deploy/gcp-setup.sh PROJECT_ID`.
+2. Add the two repository variables it prints.
+3. Run the `deploy` workflow with "Load the Retraction Watch data" and "Check a real paper" ticked.
+
+After that every merge to `main` deploys once CI passes.
+
+## Where to look
+
+| Question | Place |
+|---|---|
+| Is it up? | `API_URL/ready` (database), then the `deploy` workflow |
+| What happened to one check? | Logs Explorer, `jsonPayload.check_id="<id>"` |
+| Which step is slow? | Trace Explorer, spans `stage.*`, `crossref.*`, `openalex.*`, `llm.*` |
+| How many checks this month? | Neon SQL editor, `select * from daily_usage order by day desc` |
+
+Logs hold stages, statuses, timings and error types. They never hold manuscript text, so to study a failure run the same open access PDF in the `eval` workflow or in a test.
+
+## Problems
+
+| Symptom | Cause and action |
+|---|---|
+| Check fails at "Read the PDF" with `GrobidError` | GROBID could not read the file (scanned or damaged). If every paper fails, look at the `refcheck-grobid` logs: an out-of-memory restart needs a higher limit in `deploy/cloudrun/grobid.yaml` |
+| First check after a quiet spell is slow | Cold start of GROBID, about a minute. Expected |
+| Many `ambiguous` or `unresolved` references, `api_errors` in the report | Crossref is limiting requests or the OpenAlex daily budget is used up. The budget resets at midnight UTC |
+| Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |
+| `ready` answers 503, database `error` | Neon compute hours used up (resets monthly) or a wrong connection string. Check the Neon console |
+| `cache read failed` in the logs | Upstash is down or its monthly quota is used up. Checks continue without a cache, more slowly |
+| Check stays `queued` | Look at the `refcheck-checks` queue in Cloud Tasks and the worker logs. The daily job marks checks older than 3 hours as failed |
+| `Could not queue the check` | The API service account lacks `cloudtasks.enqueuer`, or the queue is paused. Run `gcp-setup.sh` again |
+
+## Roll back
+
+Cloud Run > `refcheck-api` > Revisions > select the previous revision > Manage traffic. Do the same for `refcheck-worker`. Then revert the commit on `main`, because the next deployment overwrites this. Migrations are not rolled back, so keep them compatible with the previous release.
+
+## Stop everything
+
+A budget alert only sends an email. To stop spending:
+
+- Pause uploads: `gcloud tasks queues pause refcheck-checks --location us-central1`, and set `checks_per_day = 0` in `config/service.toml`.
+- Close the site: `gcloud run services update refcheck-api --region us-central1 --ingress internal`. The next deployment opens it again.
+- Certain stop: Billing > Account management > disable billing for the project.
+
+## Free trial
+
+The Google Cloud trial lasts about 90 days. Nothing is charged during it. When it ends, services stop unless the billing account is upgraded; the free tier then still applies, but usage above it is charged.
+
+## Rotating a secret
+
+1. Create the new value with the provider and disable the old one there.
+2. In Cloud Shell: `read -rs V && printf %s "$V" | gcloud secrets versions add refcheck-gemini-api-key --data-file=-` (or another `refcheck-*` name).
+3. Destroy the old version, which also keeps the project inside the 6 free secret versions: `gcloud secrets versions destroy VERSION --secret refcheck-gemini-api-key`.
+4. Run the `deploy` workflow so new instances read the new value.
+
+Rotating `refcheck-signing-secret` changes every client's webhook secret.
+
+## API clients
+
+The key is generated in Cloud Shell and only its hash is stored:
+
+```
+KEY=$(openssl rand -hex 32); echo "$KEY"
+HASH=$(printf %s "$KEY" | sha256sum | cut -d' ' -f1)
+gcloud run jobs execute refcheck-admin --region us-central1 --wait \
+  --args="-m,refcheck.jobs,add-client,--name,NAME,--key-sha256,$HASH"
+```
+
+Add `,--no-llm` to keep a client's manuscripts away from LLM providers. Revoke with `--args="-m,refcheck.jobs,revoke-client,--name,NAME"`.
