@@ -33,7 +33,7 @@ def test_answers_are_cached_per_module_version() -> None:
     assert [c.cache_hit for c in llm.drain_calls()] == [False, True]
 
     newer = fake_llm(provider, cache)
-    newer.citation_context._config.version = "2"
+    newer.citation_context._config.version += ".next"
     newer.citation_context("p", "w")
     assert len(provider.requests) == 2
 
