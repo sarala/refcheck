@@ -31,7 +31,7 @@ Logs hold stages, statuses, timings and error types. They never hold manuscript 
 
 | Symptom | Cause and action |
 |---|---|
-| Check fails at "Read the PDF" with `GrobidError` | GROBID could not read the file (scanned or damaged). If every paper fails, look at the `refcheck-grobid` logs: an out-of-memory restart needs a higher limit in `deploy/cloudrun/grobid.yaml` |
+| Check fails at "Read the PDF" with `GROBID returned HTTP ...` | GROBID could not read the file (scanned or damaged). If every paper fails, look at the `refcheck-grobid` logs. HTTP 503 followed by "Starting new instance" means the container died while reading, most likely out of memory: raise the limit in `deploy/cloudrun/grobid.yaml` and redo the sums in `config/service.toml` |
 | First check after a quiet spell is slow | Cold start of GROBID, about a minute. Expected |
 | Many `ambiguous` or `unresolved` references, `api_errors` in the report | Crossref is limiting requests or the OpenAlex daily budget is used up. The budget resets at midnight UTC |
 | Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |

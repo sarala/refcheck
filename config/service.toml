@@ -1,7 +1,8 @@
 # Service limits (SPEC section 11). Read by refcheck.service_config.
 # The free Cloud Run allowance is 180,000 vCPU-seconds a month. An attempt that runs into every
 # timeout uses 1,260 (worker 900 s at 1 vCPU, GROBID 180 s at 2 vCPU), so 140 of those still
-# fit. A normal check uses far less, and only transient errors get a second attempt.
+# fit. Memory: 1,980 GiB-seconds each (worker 1 GiB, GROBID 6 GiB) of 360,000 free. A normal
+# check uses far less, and only transient errors get a second attempt.
 
 [limits]
 # All checks, demo and API together.
