@@ -12,13 +12,13 @@ from refcheck.enrichment.factory import HttpEnricherFactory
 from refcheck.llm.factory import LLMClient, build_llm
 from refcheck.llm.match import LLMAdjudicator
 from refcheck.llm.settings import load_llm_config
-from refcheck.parsing.grobid import GrobidClient
+from refcheck.parsing.grobid import GrobidClient, google_id_token
 from refcheck.parsing.models import RawReference
 from refcheck.resolvers.factory import HttpResolverFactory
 from refcheck.resolvers.models import ResolutionStats, ResolvedReference
 from refcheck.resolvers.retraction_watch import RetractionIndex
 from refcheck.resolvers.settings import load_resolution_config
-from refcheck.storage import LocalStorage, Storage
+from refcheck.storage import Storage, make_storage
 
 
 class PdfParser(Protocol):
@@ -52,7 +52,11 @@ class PipelineContext:
 
 def build_context(settings: Settings) -> PipelineContext:
     parser = (
-        GrobidClient(settings.grobid_url, settings.grobid_timeout_seconds)
+        GrobidClient(
+            settings.grobid_url,
+            settings.grobid_timeout_seconds,
+            token=google_id_token if settings.grobid_auth else None,
+        )
         if settings.grobid_url
         else None
     )
@@ -78,7 +82,7 @@ def build_context(settings: Settings) -> PipelineContext:
         openalex_api_key=api_key,
     )
     return PipelineContext(
-        storage=LocalStorage(settings.storage_dir),
+        storage=make_storage(settings),
         parser=parser,
         resolver=resolver,
         enricher=enricher,

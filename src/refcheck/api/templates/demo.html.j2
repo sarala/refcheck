@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% block title %}RefCheck: check a paper's references{% endblock %}
+{% block body %}
+<h1>RefCheck</h1>
+<p>Upload a published paper. RefCheck looks up every reference and reports the ones an editor should look at: retracted papers, references that cannot be found, heavy self-citation and unusual citation patterns.</p>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form action="/demo/checks" method="post" enctype="multipart/form-data">
+  <p><label>PDF, up to {{ max_mb }} MB and {{ limits.max_pages }} pages
+    <input type="file" name="file" accept="application/pdf,.pdf" required></label></p>
+  <p><label><input type="checkbox" name="open_access" value="true" required>
+    This paper is published open access. It is not an unpublished or confidential manuscript.</label></p>
+  <p><button type="submit">Check references</button></p>
+</form>
+
+<p class="muted">A check takes a few minutes. After a quiet spell the services need up to a minute more to start. The demo accepts {{ limits.demo_per_ip_per_day }} papers a day per visitor and {{ limits.checks_per_day }} in total.</p>
+
+<h2>What happens to the file</h2>
+<p class="muted">References are looked up in Crossref and OpenAlex. Unclear references and the passages around flagged citations are sent to Google's Gemini API on its free tier, where Google may use them to improve its products, so please upload open access papers only. The PDF and the report are deleted after {{ retention_days }} days.</p>
+
+<p class="muted">Results are prompts for a person's judgement, not findings of misconduct. <a href="https://github.com/sarala/refcheck">Source code</a> · <a href="/docs">API documentation</a></p>
+{% endblock %}

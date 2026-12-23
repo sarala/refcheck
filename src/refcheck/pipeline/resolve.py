@@ -30,6 +30,7 @@ def resolve_references_stage(
         raise StageError("resolvers are not configured")
 
     refs = ParsedManuscript.model_validate(parse.output).references
+    session.commit()  # release the connection: this takes minutes and an idle database suspends
     resolved, stats = asyncio.run(_resolve(ctx.resolver, refs))
 
     session.execute(delete(Reference).where(Reference.check_id == check.id))

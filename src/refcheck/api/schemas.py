@@ -17,4 +17,5 @@ class CheckOut(BaseModel):
     external_id: str | None
     created_at: datetime
     completed_at: datetime | None
+    webhook_status: str | None = None
     stages: list[StageOut] = []

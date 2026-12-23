@@ -70,3 +70,26 @@ jobs:
           done
           exit 1
       - run: make test-integration
+
+  image:
+    name: app image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build -f deploy/Dockerfile -t refcheck .
+      - name: Start the API and the worker
+        run: |
+          docker run -d --name api -p 8080:8080 refcheck
+          docker run -d --name worker -p 8081:8080 refcheck \
+            uvicorn refcheck.worker.app:create_app --factory --host 0.0.0.0 --port 8080
+          for port in 8080 8081; do
+            curl -fsS --retry 20 --retry-delay 1 --retry-all-errors "http://localhost:$port/health"
+          done
+          curl -fsS http://localhost:8080/ | grep -q "Check references"
+      - name: Compressed size (Artifact Registry free allowance is 0.5 GB)
+        run: echo "$(docker save refcheck | gzip -1 | wc -c | numfmt --to=si)B"
+      - if: failure()
+        run: docker logs api; docker logs worker

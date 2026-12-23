@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% block head %}{% if not failed %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block title %}{{ "Check failed" if failed else "Checking" }} · RefCheck{% endblock %}
+{% block body %}
+{% if failed %}
+<h1>This paper could not be checked</h1>
+<p>The step marked as failed did not finish. This can happen with scanned papers or damaged PDFs.</p>
+{% else %}
+<h1>Checking the references</h1>
+<p>This page updates by itself and opens the report when it is ready. You can also bookmark it and come back.</p>
+{% if ahead %}<p class="muted">Waiting for {{ ahead }} earlier {{ "paper" if ahead == 1 else "papers" }}.</p>{% endif %}
+{% endif %}
+<ul class="steps">
+  {% for label, state in stages %}
+  <li class="{{ state }}"><span>{{ label }}</span><span>{{ {"completed": "done", "running": "running", "failed": "failed"}.get(state, "not run" if failed else "waiting") }}</span></li>
+  {% endfor %}
+</ul>
+<p><a href="/">Check another paper</a></p>
+{% endblock %}

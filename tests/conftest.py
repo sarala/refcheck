@@ -6,9 +6,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from refcheck.api.app import create_app
+from refcheck.api.auth import hash_key
 from refcheck.checks.settings import load_checks_config
 from refcheck.config import Settings, get_settings
-from refcheck.db.session import get_engine
+from refcheck.db.models import ApiClient
+from refcheck.db.session import get_engine, get_sessionmaker
 from refcheck.enrichment.models import Enrichment, ManuscriptProfile
 from refcheck.parsing.models import ParsedManuscript, RawReference
 from refcheck.pipeline.context import PipelineContext
@@ -16,6 +18,7 @@ from refcheck.resolvers.models import MatchStatus, Method, ResolutionStats, Reso
 from refcheck.resolvers.retraction_watch import RetractionIndex
 from refcheck.storage import LocalStorage
 
+API_KEY = "unit-test-client"
 MINIMAL_PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
 MINIMAL_TEI = (Path(__file__).parent / "fixtures" / "tei" / "minimal.tei.xml").read_bytes()
 
@@ -96,7 +99,7 @@ def fake_grobid(monkeypatch: pytest.MonkeyPatch) -> FakeGrobid:
             checks_config=load_checks_config("config"),
         )
 
-    monkeypatch.setattr("refcheck.worker.inline.build_context", build)
+    monkeypatch.setattr("refcheck.worker.tasks.build_context", build)
     return fake
 
 
@@ -111,11 +114,16 @@ def client(
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'test.db'}")
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "storage"))
     monkeypatch.setenv("DEV_INLINE", "1")
+    monkeypatch.setenv("SIGNING_SECRET", "unit-test-signing")
     monkeypatch.delenv("REDIS_URL", raising=False)
     monkeypatch.delenv("GROBID_URL", raising=False)
     _reset_caches()
     command.upgrade(Config("alembic.ini"), "head")
-    with TestClient(create_app()) as test_client:
+    with get_sessionmaker()() as session:
+        session.add(ApiClient(name="test", key_hash=hash_key(API_KEY)))
+        session.commit()
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    with TestClient(create_app(), headers=headers) as test_client:
         yield test_client
     get_engine().dispose()
     _reset_caches()

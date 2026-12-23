@@ -19,6 +19,12 @@ dependencies = [
     "rapidfuzz>=4.0.1,<5",
     "jinja2>=3.1,<4",
     "dspy>=3.5.1,<4",
+    "google-cloud-tasks>=2.26,<3",
+    "google-cloud-storage>=3.18,<4",
+    "google-auth>=2.63,<3",
+    "pypdf>=7.4,<8",
+    "opentelemetry-sdk>=1.46,<2",
+    "opentelemetry-exporter-gcp-trace>=1.15,<2",
 ]
 
 [dependency-groups]
@@ -53,10 +59,16 @@ strict = true
 python_version = "3.12"
 files = ["src"]
 plugins = ["pydantic.mypy"]
+untyped_calls_exclude = ["google", "opentelemetry"]
 
 [[tool.mypy.overrides]]
 module = ["alembic.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["google.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
 
 [[tool.mypy.overrides]]
 module = ["dspy.*"]
