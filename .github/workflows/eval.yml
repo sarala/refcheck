@@ -87,6 +87,12 @@ jobs:
         run: |
           uv run python -m refcheck.eval.run --set "$SET" --split "$SPLIT" --parser "$PARSER" \
             ${LIMIT:+--limit "$LIMIT"} ${LLM:+--llm "$LLM"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the cache of a failed run
+        if: failure()
+        uses: actions/cache/save@v6
+        with:
+          path: eval/cache
+          key: eval-cache-${{ inputs.set }}-${{ github.run_id }}-failed
       - uses: actions/upload-artifact@v7
         if: always()
         with:

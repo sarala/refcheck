@@ -114,6 +114,10 @@ def main() -> None:
         dspy.context(lm=llm.lm, adapter=dspy.XMLAdapter()),
     ):
         best = optimizer.compile(llm.citation_context.predict, trainset=train, valset=held_out)
+    if llm.engine.exhausted or reflection.engine.exhausted:
+        # Unanswered cases score zero, which would favour the wrong prompt. Answers so far are
+        # cached, so a later run continues from here.
+        raise SystemExit("rate limit or daily quota reached: no program written, run again later")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     best.save(str(args.out))
     calls = llm.drain_calls() + reflection.drain_calls()

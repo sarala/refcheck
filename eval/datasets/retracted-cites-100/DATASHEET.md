@@ -17,10 +17,15 @@
 - `relies`: no. They cite, use or build on it as if it were sound. Reporting mixed results from several works counts here.
 - `unclear`: the passage does not show it. Left out of the scores.
 
-The classifier's six labels map to this decision (`decision` in `src/refcheck/eval/llm_eval.py`), so the set does not test the difference between, say, `background` and `supports_claim`. Until the file exists the set cannot be scored.
+The classifier's six labels map to this decision (`decision` in `src/refcheck/eval/llm_eval.py`), so the set does not test the difference between, say, `background` and `supports_claim`. Hand labels of 2026-12-22:
+
+| | `critical` | `relies` | `unclear` |
+|---|---|---|---|
+| dev | 16 | 31 | 4 |
+| test | 14 | 40 | 5 |
 
 ## Limitations
 
-- One annotator, so there is no agreement figure; close calls carry a note.
+- One annotator, so there is no agreement figure; no close calls were noted.
 - Two sentences can be too little context to show what the authors know.
 - Biomedical papers dominate, as in PMC and Retraction Watch.
