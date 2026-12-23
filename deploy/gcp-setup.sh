@@ -37,8 +37,8 @@ gcloud services enable \
   cloudtrace.googleapis.com logging.googleapis.com \
   cloudbilling.googleapis.com billingbudgets.googleapis.com
 
-# First, so that an alert exists before anything can cost money. It counts usage after the
-# free tier but before trial credit, so it also warns during the free trial.
+# First, so that the alert and the cap exist before anything can cost money. The alert counts
+# usage after the free tier.
 step "Create a \$${BUDGET_USD} monthly budget with email alerts"
 budgets=$(gcloud billing budgets list --billing-account="$BILLING_ACCOUNT" \
   --format='value(displayName)')
@@ -51,19 +51,33 @@ if ! grep -qx refcheck <<< "$budgets"; then
 fi
 
 # Stops Cloud Run for the rest of the month at the cap. It counts list prices before the free
-# tier, whose allowance is worth about $6. gcloud has no command for spend caps yet.
+# tier, whose allowance is worth about $6. Without a confirmed cap the script stops here,
+# before anything is public. gcloud has no command for spend caps yet.
 step "Create a \$${SPEND_CAP_USD} monthly spend cap that switches Cloud Run off"
 api() {
   curl -sS --fail-with-body -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "x-goog-user-project: $PROJECT_ID" -H "Content-Type: application/json" "$@"
 }
-CAP_CREATED=yes
-if ! grep -qx refcheck-spend-cap <<< "$budgets"; then
+budgets_url="https://billingbudgets.googleapis.com/v1/billingAccounts/$BILLING_ACCOUNT/budgets"
+cap_active() {
+  api "$budgets_url?pageSize=100" | PROJECT="projects/$PROJECT_NUMBER" python3 -c '
+import json, os, sys
+caps = [b for b in json.load(sys.stdin).get("budgets", [])
+        if b.get("spendCap", {}).get("inputState") == "CONFIGURED"
+        and b["displayName"] == "refcheck-spend-cap"
+        and b["budgetFilter"].get("projects") == [os.environ["PROJECT"]]]
+sys.exit(not caps)'
+}
+stop_without_cap() {
+  printf '\nSTOPPED: there is no active spend cap, so nothing was put online.\n'
+  printf 'See "Spend cap" in docs/runbook.md, then run this script again.\n'
+  exit 1
+}
+if ! cap_active; then
   run_service=$(api "https://cloudbilling.googleapis.com/v1/services?pageSize=5000" |
     python3 -c 'import json, sys
 print(next(s["name"] for s in json.load(sys.stdin)["services"] if s["displayName"] == "Cloud Run"))')
-  api "https://billingbudgets.googleapis.com/v1/billingAccounts/$BILLING_ACCOUNT/budgets" \
-    -d @- <<JSON || CAP_CREATED=no
+  api "$budgets_url" -d @- <<JSON || stop_without_cap
 {
   "displayName": "refcheck-spend-cap",
   "budgetFilter": {
@@ -80,7 +94,9 @@ print(next(s["name"] for s in json.load(sys.stdin)["services"] if s["displayName
   "spendCap": {"inputState": "CONFIGURED"}
 }
 JSON
+  cap_active || stop_without_cap
 fi
+echo "The spend cap is active"
 
 # One identity per part, so that each can do only its own job.
 step "Create service accounts"
@@ -244,11 +260,6 @@ project_role deploy roles/run.developer
 retry gcloud artifacts repositories add-iam-policy-binding refcheck --location="$REGION" \
   --member="serviceAccount:$(sa refcheck-deploy)" --role=roles/artifactregistry.writer
 for name in api worker grobid jobs; do act_as "$name" deploy; done
-
-if [[ $CAP_CREATED == no ]]; then
-  printf '\nWARNING: the spend cap was not created (see the error above). Before deploying,\n'
-  printf 'create it by hand as described in docs/runbook.md, "Spend cap".\n'
-fi
 
 cat <<DONE
 

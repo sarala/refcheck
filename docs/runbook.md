@@ -31,7 +31,7 @@ Logs hold stages, statuses, timings and error types. They never hold manuscript 
 | Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |
 | `ready` answers 503, database `error` | Neon compute hours used up (resets monthly) or a wrong connection string. Check the Neon console |
 | `cache read failed` in the logs | Upstash is down or its monthly quota is used up. Checks continue without a cache, more slowly |
-| Nothing on the site answers | The spend cap was reached (see "Spend cap"), or the free trial ended |
+| Nothing on the site answers | The spend cap was reached (see "Spend cap") |
 | Check stays `queued` | Look at the `refcheck-checks` queue in Cloud Tasks and the worker logs. The daily job marks checks older than 3 hours as failed |
 | `Could not queue the check` | The API service account lacks `cloudtasks.enqueuer`, or the queue is paused. Run `gcp-setup.sh` again |
 
@@ -49,14 +49,10 @@ The spend cap does this for Cloud Run at $5 a month (next section). To stop soon
 
 ## Spend cap
 
-When Cloud Run reaches $5 at list price in a month, Google blocks it and the site stops answering. Google emails at 50, 80 and 100 percent. Nothing is deleted, and it reopens by itself at the start of the next month.
+When Cloud Run reaches $5 at list price in a month, Google pauses it and the site answers with 5xx errors. Enforcement is not instant, and usage until then is billed. Google emails at 50, 80 and 100 percent. Nothing is deleted, and it reopens by itself at the start of the next month.
 
 - **Lift it early:** Billing > Budgets & alerts > `refcheck-spend-cap` > Lift spend cap. Services can take up to an hour to return, and the cap then stays off until next month. First find the traffic in Cloud Run > `refcheck-api` > Metrics.
-- **Create it by hand,** if the setup script could not: Billing > Budgets & alerts > Create budget > Spend cap enforcement. Name `refcheck-spend-cap`, this project, service Cloud Run, amount $5.
-
-## Free trial
-
-The Google Cloud trial lasts about 90 days. Nothing is charged during it. When it ends, services stop unless the billing account is upgraded; the free tier then still applies, but usage above it is charged.
+- **Create it by hand.** The setup script stops if it cannot create the cap, for example because the account lacks billing administrator rights: Billing > Budgets & alerts > Create budget > Spend cap enforcement. Name `refcheck-spend-cap`, this project, service Cloud Run, amount $5.
 
 ## Rotating a secret
 

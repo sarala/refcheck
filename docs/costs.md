@@ -32,4 +32,4 @@ Google Cloud allowances are per billing account, so other projects on the same a
 - A Google Cloud spend cap switches Cloud Run off for the rest of the month at $5. It counts list prices before the free tier, whose allowance is worth about $6 (CPU $4.32, memory $0.90, requests $0.80), so it triggers around the point where charges would begin. Checks alone stay under it: the 140-check worst case is $4.80.
 - A $5 monthly budget on the whole project emails at 50, 90 and 100 percent. It only warns.
 
-**Remaining exposure:** a flood of page views uses up requests faster than CPU time, and the free requests are worth only $0.80, so such a month could cost up to about $4 before the cap triggers, plus whatever arrives during Google's enforcement delay. During the Google Cloud free trial nothing can be charged.
+**Remaining exposure:** a flood of page views uses up requests faster than CPU time, and the free requests are worth only $0.80, so such a month could cost up to about $4 before the cap triggers. Google bills usage that arrives before enforcement takes effect and publishes no delay for Cloud Run; with one instance, a flood costs roughly $1 an hour (estimate).
