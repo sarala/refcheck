@@ -1,9 +1,10 @@
-"""Links parsed references to Crossref and OpenAlex records (SPEC section 6, steps 1-4 and 6).
+"""Links parsed references to Crossref and OpenAlex records (SPEC section 6).
 
 Decision order for each reference:
 1. Exact identifiers (DOI, PMID, PMCID, arXiv). Accept only if the record's metadata agrees.
 2. Otherwise search Crossref and OpenAlex, merge and deduplicate the top candidates.
 3. Score every candidate and apply the accept, floor and margin thresholds from config.
+4. If the result is ambiguous and an adjudicator is configured, let it pick a candidate or none.
 Every candidate, its features and the decision path are kept for the report and eval.
 """
 
@@ -15,6 +16,7 @@ from typing import Protocol
 from refcheck.parsing.models import RawReference
 from refcheck.resolvers.http import ApiError, ApiUsage
 from refcheck.resolvers.models import (
+    Adjudication,
     Candidate,
     MatchStatus,
     Method,
@@ -44,6 +46,12 @@ class OpenAlexLike(Protocol):
 
     async def lookup(self, id_kind: str, value: str) -> Candidate | None: ...
     async def search(self, query: str, per_page: int) -> list[Candidate]: ...
+
+
+class Adjudicator(Protocol):
+    @property
+    def max_candidates(self) -> int: ...
+    async def pick(self, ref: RawReference, candidates: list[Candidate]) -> Adjudication: ...
 
 
 def merge(candidates: list[Candidate]) -> list[Candidate]:
@@ -94,7 +102,9 @@ class ReferenceLinker:
         openalex: OpenAlexLike,
         config: ResolutionConfig,
         usage: ApiUsage | None = None,
+        adjudicator: Adjudicator | None = None,
     ) -> None:
+        self._adjudicator = adjudicator
         self._usage = usage or ApiUsage()
         self._crossref = crossref
         self._openalex = openalex
@@ -261,6 +271,11 @@ class ReferenceLinker:
         else:
             status = MatchStatus.MATCHED
             path.append(f"decision: matched {best.candidate.key} (score {best.score})")
+        if status == MatchStatus.AMBIGUOUS:
+            picked = await self._adjudicate(ref, best, rivals, path)
+            if picked is not None:
+                status, best = MatchStatus.MATCHED, picked
+        if status == MatchStatus.MATCHED:
             await self._fill_openalex_id(best.candidate, path)
 
         matched = status == MatchStatus.MATCHED
@@ -274,6 +289,27 @@ class ReferenceLinker:
             candidates=scored,
             decision_path=path,
         )
+
+    async def _adjudicate(
+        self,
+        ref: RawReference,
+        best: ScoredCandidate,
+        rivals: list[ScoredCandidate],
+        path: list[str],
+    ) -> ScoredCandidate | None:
+        if self._adjudicator is None:
+            return None
+        options = [best, *rivals][: self._adjudicator.max_candidates]
+        verdict = await self._adjudicator.pick(ref, [s.candidate for s in options])
+        if not verdict.available:
+            path.append("adjudication: unavailable")
+            return None
+        if verdict.choice is None:
+            path.append("adjudication: none of the candidates")
+            return None
+        picked = options[verdict.choice]
+        path.append(f"adjudication: matched {picked.candidate.key} (score {picked.score})")
+        return picked
 
     async def _fill_openalex_id(self, cand: Candidate, path: list[str]) -> None:
         if cand.openalex_id or not cand.doi:

@@ -25,9 +25,10 @@ run:
 SET ?= refs-oa-200
 SPLIT ?= dev
 PARSER ?= jats
+LLM ?=
 
 eval:
-	uv run python -m refcheck.eval.run --set $(SET) --split $(SPLIT) --parser $(PARSER)
+	uv run python -m refcheck.eval.run --set $(SET) --split $(SPLIT) --parser $(PARSER) $(if $(LLM),--llm $(LLM))
 
 eval-compare:
 	uv run python -m refcheck.eval.compare $(BASE) $(HEAD)

@@ -109,6 +109,20 @@ class OpenAlexClient:
             secret_params=self._auth,
         )
 
+    async def abstract(self, openalex_id: str) -> str | None:
+        """Abstract text, rebuilt from OpenAlex's inverted index. Free."""
+        body = await self._api.get_json(
+            "work",
+            f"/works/{quote(openalex_id)}",
+            {"select": "id,abstract_inverted_index"},
+            cache_key=f"abstract:{openalex_id}",
+            limiter=self._limiter,
+            secret_params=self._auth,
+        )
+        index: dict[str, list[int]] = (body or {}).get("abstract_inverted_index") or {}
+        words = sorted((pos, word) for word, positions in index.items() for pos in positions)
+        return " ".join(word for _, word in words) or None
+
     async def retracted_works_by_authors(self, author_ids: list[str]) -> list[dict[str, Any]]:
         """Retracted works by any of `author_ids` (one list call, up to 100 authors)."""
         ids = sorted(set(author_ids))[:100]

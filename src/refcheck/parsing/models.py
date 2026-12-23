@@ -52,6 +52,11 @@ class CitationContext(BaseModel):
     reference_ids: list[str]
     sentence: str
     section: str | None = None
+    # The sentence before it in the same section, for context.
+    previous: str | None = None
+    # `sentence` with each citation wrapped as CITE_OPEN + ref ids + CITE_SEP + text + CITE_CLOSE
+    # (refcheck.parsing.contexts), so one citation among several can be pointed out.
+    marked: str | None = None
 
 
 class ParsedManuscript(BaseModel):

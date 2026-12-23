@@ -62,6 +62,14 @@ class ScoredCandidate(BaseModel):
     via: Method
 
 
+class Adjudication(BaseModel):
+    """Verdict of an adjudicator on an ambiguous reference."""
+
+    available: bool = True
+    choice: int | None = None  # position in the candidates it was given
+    rationale: str = ""
+
+
 class ResolvedReference(BaseModel):
     idx: int
     status: MatchStatus

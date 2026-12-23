@@ -7,6 +7,7 @@ from typing import Any
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     Date,
     DateTime,
     Float,
@@ -115,6 +116,24 @@ class Flag(Base):
     reference_idx: Mapped[int | None] = mapped_column(Integer)
     author_idx: Mapped[int | None] = mapped_column(Integer)
     evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+
+
+class LLMCallRecord(Base):
+    """One LLM request: tokens, cost at the paid price and latency. No prompt or output text."""
+
+    __tablename__ = "llm_calls"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    check_id: Mapped[str] = mapped_column(ForeignKey("checks.id"), index=True)
+    module: Mapped[str] = mapped_column(String(50))
+    module_version: Mapped[str] = mapped_column(String(50))
+    model: Mapped[str] = mapped_column(String(100))
+    input_tokens: Mapped[int] = mapped_column(Integer)
+    output_tokens: Mapped[int] = mapped_column(Integer)
+    cost_usd: Mapped[float] = mapped_column(Float)
+    latency_ms: Mapped[int] = mapped_column(Integer)
+    cache_hit: Mapped[bool] = mapped_column(Boolean)
+    error: Mapped[str | None] = mapped_column(String(100))
 
 
 class RetractionWatchRecord(Base):

@@ -5,6 +5,7 @@ from xml.etree.ElementTree import Element
 
 from defusedxml import ElementTree
 
+from refcheck.parsing.contexts import marked_text
 from refcheck.parsing.models import (
     Affiliation,
     CitationContext,
@@ -151,6 +152,12 @@ def _authors(source: Element | None) -> list[ManuscriptAuthor]:
     return out
 
 
+def _citation_ids(el: Element) -> list[str]:
+    if el.tag == f"{{{NS['tei']}}}ref" and el.get("type") == "bibr" and el.get("target"):
+        return [el.get("target", "").lstrip("#")]
+    return []
+
+
 def _contexts(body: Element | None) -> list[CitationContext]:
     if body is None:
         return []
@@ -159,6 +166,7 @@ def _contexts(body: Element | None) -> list[CitationContext]:
         section = _find_text(div, "tei:head")
         # With segmentSentences=1 GROBID wraps sentences in <s>; fall back to paragraphs.
         units = div.findall(".//tei:s", NS) or div.findall(".//tei:p", NS)
+        previous: str | None = None
         for unit in units:
             targets = [
                 ref.get("target", "").lstrip("#")
@@ -172,8 +180,11 @@ def _contexts(body: Element | None) -> list[CitationContext]:
                         reference_ids=list(dict.fromkeys(targets)),
                         sentence=sentence,
                         section=section,
+                        previous=previous,
+                        marked=marked_text(unit, _citation_ids),
                     )
                 )
+            previous = sentence
     return contexts
 
 

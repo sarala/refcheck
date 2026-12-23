@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: Benchmark set
+        description: Benchmark set, llm-smoke or optimize-citation-context
         default: refs-oa-200
       split:
         description: dev or test
@@ -17,6 +17,12 @@ on:
         default: grobid
       limit:
         description: First N papers (empty for all)
+        default: ""
+      llm:
+        description: Model from config/llm.toml (required for the LLM sets, turns on the match judge for refs-oa-200)
+        default: ""
+      reflection_llm:
+        description: Model that rewrites the prompt (optimize-citation-context only, empty for the default)
         default: ""
       baseline:
         description: Push the run to an eval-baseline branch
@@ -50,8 +56,25 @@ jobs:
           path: eval/cache
           key: eval-cache-${{ inputs.set }}-${{ github.run_id }}
           restore-keys: eval-cache-${{ inputs.set }}-
+      - name: Check the LLM key
+        if: inputs.set == 'llm-smoke'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: uv run python -m refcheck.llm.smoke
+      - name: Optimize the citation-context prompt
+        if: inputs.set == 'optimize-citation-context'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM: ${{ inputs.llm }}
+          REFLECTION_LLM: ${{ inputs.reflection_llm }}
+        shell: bash  # pipefail, so a failed run is not hidden by tee
+        run: |
+          mkdir -p eval/runs
+          uv run python -m refcheck.eval.optimize ${LLM:+--llm "$LLM"} \
+            ${REFLECTION_LLM:+--reflection-llm "$REFLECTION_LLM"} \
+            --out eval/runs/citation_context.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Wait for GROBID
-        if: inputs.parser == 'grobid'
+        if: inputs.set == 'refs-oa-200' && inputs.parser == 'grobid'
         run: |
           for i in $(seq 1 60); do
             curl -fs http://localhost:8070/api/isalive && exit 0
@@ -59,14 +82,24 @@ jobs:
           done
           exit 1
       - name: Run
+        if: inputs.set != 'llm-smoke' && inputs.set != 'optimize-citation-context'
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM: ${{ inputs.llm }}
           SET: ${{ inputs.set }}
           SPLIT: ${{ inputs.split }}
           PARSER: ${{ inputs.parser }}
           LIMIT: ${{ inputs.limit }}
+        shell: bash
         run: |
           uv run python -m refcheck.eval.run --set "$SET" --split "$SPLIT" --parser "$PARSER" \
-            ${LIMIT:+--limit "$LIMIT"} | tee -a "$GITHUB_STEP_SUMMARY"
+            ${LIMIT:+--limit "$LIMIT"} ${LLM:+--llm "$LLM"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the cache of a failed run
+        if: failure()
+        uses: actions/cache/save@v6
+        with:
+          path: eval/cache
+          key: eval-cache-${{ inputs.set }}-${{ github.run_id }}-failed
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -74,7 +107,7 @@ jobs:
           path: eval/runs/
           retention-days: 30
       - name: Push baseline branch
-        if: inputs.baseline && success()
+        if: inputs.baseline && inputs.set != 'llm-smoke' && inputs.set != 'optimize-citation-context' && success()
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: eval-baseline/${{ github.run_id }}

@@ -9,6 +9,9 @@ from refcheck.checks.settings import ChecksConfig, load_checks_config
 from refcheck.config import Settings
 from refcheck.enrichment.enricher import Enricher
 from refcheck.enrichment.factory import HttpEnricherFactory
+from refcheck.llm.factory import LLMClient, build_llm
+from refcheck.llm.match import LLMAdjudicator
+from refcheck.llm.settings import load_llm_config
 from refcheck.parsing.grobid import GrobidClient
 from refcheck.parsing.models import RawReference
 from refcheck.resolvers.factory import HttpResolverFactory
@@ -44,6 +47,7 @@ class PipelineContext:
     resolver: ResolverFactory | None = None
     enricher: EnricherFactory | None = None
     checks_config: ChecksConfig | None = None
+    llm: LLMClient | None = None
 
 
 def build_context(settings: Settings) -> PipelineContext:
@@ -57,8 +61,14 @@ def build_context(settings: Settings) -> PipelineContext:
     resolution = load_resolution_config(settings.config_dir)
     checks = load_checks_config(settings.config_dir)
     cache = make_cache(redis_url)
+    # None without a provider key: the report is then rule-based only.
+    llm = build_llm(load_llm_config(settings.config_dir), cache) if settings.llm_enabled else None
     resolver = HttpResolverFactory(
-        resolution, cache, crossref_mailto=settings.crossref_mailto, openalex_api_key=api_key
+        resolution,
+        cache,
+        crossref_mailto=settings.crossref_mailto,
+        openalex_api_key=api_key,
+        adjudicator=LLMAdjudicator(llm) if llm else None,
     )
     enricher = HttpEnricherFactory(
         resolution,
@@ -73,4 +83,5 @@ def build_context(settings: Settings) -> PipelineContext:
         resolver=resolver,
         enricher=enricher,
         checks_config=checks,
+        llm=llm,
     )

@@ -1,0 +1,68 @@
+# LLM settings (SPEC sections 5 C6 and 6 step 5). Read by refcheck.llm.settings.
+# Bump `version` when a model, module version or limit changes.
+version = "2026-12-22"
+# Key into [models] below. LLM_MODEL overrides it.
+default_model = "gemini-3.5-flash-lite"
+
+# Prices are the provider's paid rates in USD per million tokens (output includes thinking
+# tokens), so reported cost is meaningful although the free tier is used.
+# `rpm` stays under the free-tier limit; it is shared by all threads of a process.
+[models."gemini-3.5-flash-lite"]
+id = "gemini/gemini-3.5-flash-lite"
+api_key_env = "GEMINI_API_KEY"
+input_usd_per_mtok = 0.30
+output_usd_per_mtok = 2.50
+rpm = 10
+reasoning_effort = "low"
+
+[models."gemini-3.1-flash-lite"]
+id = "gemini/gemini-3.1-flash-lite"
+api_key_env = "GEMINI_API_KEY"
+input_usd_per_mtok = 0.25
+output_usd_per_mtok = 1.50
+rpm = 10
+reasoning_effort = "low"
+
+# Small daily free allowance: used as the optimizer's reflection model, not per manuscript.
+[models."gemini-3.8-flash"]
+id = "gemini/gemini-3.8-flash"
+api_key_env = "GEMINI_API_KEY"
+input_usd_per_mtok = 0.75
+output_usd_per_mtok = 3.75
+rpm = 4
+reasoning_effort = "low"
+
+[request]
+timeout_seconds = 60
+max_output_tokens = 2048
+retries = 3
+cache_ttl_seconds = 2592000  # 30 days
+# Consecutive rate-limit answers after which the model counts as exhausted for this process.
+max_consecutive_rate_limits = 4
+
+[limits]
+# Network calls per manuscript, over all modules. Past it, the rest is left unreviewed.
+max_calls_per_job = 60
+max_field_chars = 4000
+
+# `version` is part of the response cache key. `program` names an optimized DSPy program in
+# src/refcheck/llm/programs/ (empty for the hand-written prompt).
+[modules.citation_context]
+version = "1"
+program = ""
+
+[modules.reference_relevance]
+version = "1"
+program = ""
+
+[modules.reference_match]
+version = "1"
+program = ""
+
+[review]
+max_contexts_per_reference = 3
+max_relevance_per_flag = 15
+# A concentrated set is noted as unrelated when at least this share of it is judged unrelated.
+unrelated_share = 0.5
+# Candidates shown to the match judge.
+match_candidates = 3

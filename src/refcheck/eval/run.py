@@ -19,6 +19,7 @@ import json
 import logging
 import os
 import re
+import statistics
 import subprocess
 import time
 from collections.abc import Mapping
@@ -31,8 +32,14 @@ from refcheck.cache import Cache, SqliteCache
 from refcheck.eval.align import align
 from refcheck.eval.checks_eval import run as run_checks_eval
 from refcheck.eval.datasets import DATASETS_DIR, GoldPaper, Paper, Split, load_set
+from refcheck.eval.llm_eval import EVAL_MAX_CALLS, LLM_SETS
+from refcheck.eval.llm_eval import run as run_llm_eval
 from refcheck.eval.metrics import PaperResult, aggregate, calibration_table, score_paper
 from refcheck.eval.synthetic import SET_NAME as SYNTHETIC_SET
+from refcheck.llm.engine import LLMCall
+from refcheck.llm.factory import build_llm
+from refcheck.llm.match import LLMAdjudicator
+from refcheck.llm.settings import load_llm_config
 from refcheck.parsing.grobid import GrobidClient
 from refcheck.parsing.models import RawReference
 from refcheck.parsing.tei import parse_tei
@@ -134,6 +141,17 @@ def run_paper(
     )
 
 
+def _llm_metrics(calls: list[LLMCall], n_papers: int) -> dict[str, float | int | None]:
+    return {
+        "llm_calls": len(calls),
+        "llm_failed_calls": sum(c.error is not None for c in calls),
+        "llm_cost_usd_per_paper": round(sum(c.cost_usd for c in calls) / max(n_papers, 1), 6),
+        "llm_seconds_per_call_p50": round(
+            statistics.median([c.latency_ms for c in calls if not c.cache_hit] or [0]) / 1000, 2
+        ),
+    }
+
+
 def _config_hash(config: ResolutionConfig) -> str:
     return hashlib.sha256(config.model_dump_json().encode()).hexdigest()[:12]
 
@@ -180,6 +198,11 @@ def main() -> None:
         default=Path("eval/cache/retraction_watch.csv"),
         help="Retraction Watch CSV (downloaded if missing; synthetic-injection only)",
     )
+    parser.add_argument(
+        "--llm",
+        default=None,
+        help="model from config/llm.toml; for refs-oa-200 it turns on the match judge",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -201,15 +224,36 @@ def main() -> None:
         print((out / "summary.md").read_text())
         return
 
+    if args.set in LLM_SETS:
+        out = run_llm_eval(
+            args.set,
+            Split(args.split),
+            args.limit,
+            args.cache,
+            args.out,
+            args.datasets_dir,
+            _git_sha(),
+            args.llm,
+        )
+        print(out)
+        print((out / "summary.md").read_text())
+        return
+
     papers, gold = load_set(args.set, Split(args.split), args.datasets_dir)
     papers = papers[: args.limit] if args.limit else papers
     config = load_resolution_config()
     cache: Cache = SqliteCache(args.cache, frozen=True)
+    llm = None
+    if args.llm:
+        llm = build_llm(load_llm_config(), cache, args.llm, max_calls=EVAL_MAX_CALLS)
+        if llm is None:
+            raise SystemExit("--llm needs the provider key in the environment")
     factory = HttpResolverFactory(
         config,
         cache,
         crossref_mailto=os.environ.get("CROSSREF_MAILTO") or None,
         openalex_api_key=os.environ.get("OPENALEX_API_KEY") or None,
+        adjudicator=LLMAdjudicator(llm) if llm else None,
     )
     grobid = None
     if args.parser == "grobid":
@@ -217,7 +261,9 @@ def main() -> None:
 
     sha = _git_sha()
     started = datetime.now(UTC)
-    run_id = f"{started:%Y%m%dT%H%M%SZ}-{sha}-{args.set}-{args.split}-{args.parser}"
+    run_id = f"{started:%Y%m%dT%H%M%SZ}-{sha}-{args.set}-{args.split}-{args.parser}" + (
+        f"-{args.llm}" if args.llm else ""
+    )
     results: list[PaperResult] = []
     for n, paper in enumerate(papers, 1):
         try:
@@ -239,12 +285,15 @@ def main() -> None:
             )
         log.info("%s/%s %s", n, len(papers), paper.pmcid)
 
-    metrics = aggregate(results, config.openalex.search_cost_usd)
+    metrics = dict(aggregate(results, config.openalex.search_cost_usd))
+    if llm:
+        metrics |= _llm_metrics(llm.drain_calls(), len(papers))
     meta: dict[str, object] = {
         "run_id": run_id,
         "set": args.set,
         "split": args.split,
         "parser": args.parser,
+        "llm": args.llm,
         "git_sha": sha,
         "config_hash": _config_hash(config),
         "started_at": started.isoformat(),

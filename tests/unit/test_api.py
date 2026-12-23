@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 from tests.conftest import MINIMAL_PDF, FakeGrobid
 
-STAGES = ["parse", "resolve_references", "enrich", "checks", "report"]
+STAGES = ["parse", "resolve_references", "enrich", "checks", "llm_review", "report"]
 
 
 def test_healthz(client: TestClient) -> None:

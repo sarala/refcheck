@@ -8,7 +8,7 @@ import httpx
 from refcheck.cache import Cache
 from refcheck.resolvers.crossref import CrossrefClient
 from refcheck.resolvers.http import ApiUsage
-from refcheck.resolvers.linker import ReferenceLinker
+from refcheck.resolvers.linker import Adjudicator, ReferenceLinker
 from refcheck.resolvers.openalex import OpenAlexClient
 from refcheck.resolvers.settings import ResolutionConfig
 
@@ -22,11 +22,13 @@ class HttpResolverFactory:
         cache: Cache,
         crossref_mailto: str | None,
         openalex_api_key: str | None,
+        adjudicator: Adjudicator | None = None,
     ) -> None:
         self._config = config
         self._cache = cache
         self._mailto = crossref_mailto
         self._api_key = openalex_api_key
+        self._adjudicator = adjudicator
 
     @asynccontextmanager
     async def open(self) -> AsyncIterator[ReferenceLinker]:
@@ -46,4 +48,5 @@ class HttpResolverFactory:
                 OpenAlexClient(oa_http, self._cache, oa_cfg, self._api_key, usage),
                 self._config,
                 usage,
+                self._adjudicator,
             )

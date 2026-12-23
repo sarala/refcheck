@@ -5,7 +5,7 @@ import pytest
 from refcheck.parsing.models import PersonName, RawReference
 from refcheck.resolvers.http import ApiError
 from refcheck.resolvers.linker import ReferenceLinker, merge
-from refcheck.resolvers.models import Candidate, MatchStatus, Method, Source
+from refcheck.resolvers.models import Adjudication, Candidate, MatchStatus, Method, Source
 from refcheck.resolvers.openalex import OpenAlexBudgetExceeded
 from refcheck.resolvers.settings import ResolutionConfig, load_resolution_config
 
@@ -199,3 +199,45 @@ def test_doi_less_duplicate_is_not_a_rival(cfg: ResolutionConfig) -> None:
     r = asyncio.run(linker.resolve(_ref()))
     assert (r.status, r.doi) == (MatchStatus.MATCHED, RECORD.doi)
     assert r.candidates[0].features.title == 1.0
+
+
+class FakeAdjudicator:
+    max_candidates = 2
+
+    def __init__(self, verdict: Adjudication) -> None:
+        self.verdict = verdict
+        self.offered: list[list[str]] = []
+
+    async def pick(self, ref: RawReference, candidates: list[Candidate]) -> Adjudication:
+        self.offered.append([c.key for c in candidates])
+        return self.verdict
+
+
+@pytest.mark.parametrize(
+    ("verdict", "doi", "step"),
+    [
+        (Adjudication(choice=1), "10.1000/twin", "adjudication: matched doi:10.1000/twin"),
+        (Adjudication(choice=None), None, "adjudication: none of the candidates"),
+        (Adjudication(available=False), None, "adjudication: unavailable"),
+    ],
+)
+def test_adjudicator_settles_ambiguous_references(
+    cfg: ResolutionConfig, verdict: Adjudication, doi: str | None, step: str
+) -> None:
+    twin = RECORD.model_copy(update={"doi": "10.1000/twin"})
+    judge = FakeAdjudicator(verdict)
+    linker = ReferenceLinker(
+        FakeCrossref(found=[RECORD, twin]), FakeOpenAlex(), cfg, adjudicator=judge
+    )
+    r = asyncio.run(linker.resolve(_ref()))
+    assert judge.offered == [["doi:10.1038/35042753", "doi:10.1000/twin"]]
+    assert r.doi == doi
+    assert r.status == (MatchStatus.MATCHED if doi else MatchStatus.AMBIGUOUS)
+    assert any(p.startswith(step) for p in r.decision_path)
+
+
+def test_adjudicator_is_not_asked_about_clear_matches(cfg: ResolutionConfig) -> None:
+    judge = FakeAdjudicator(Adjudication(choice=None))
+    linker = ReferenceLinker(FakeCrossref(found=[RECORD]), FakeOpenAlex(), cfg, adjudicator=judge)
+    assert asyncio.run(linker.resolve(_ref())).status == MatchStatus.MATCHED
+    assert judge.offered == []

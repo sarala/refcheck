@@ -60,6 +60,7 @@ class CrossrefRecords(Protocol):
 class OpenAlexWorks(Protocol):
     async def work(self, id_kind: str, value: str) -> dict[str, Any] | None: ...
     async def search(self, query: str, per_page: int) -> list[Candidate]: ...
+    async def abstract(self, openalex_id: str) -> str | None: ...
     async def retracted_works_by_authors(self, author_ids: list[str]) -> list[dict[str, Any]]: ...
 
 
@@ -254,6 +255,19 @@ class Enricher:
                 openalex_cost_usd=round(cost, 4),
             ),
         )
+
+    async def abstracts(self, openalex_ids: list[str]) -> dict[str, str]:
+        """Abstracts by OpenAlex id. Works without one, or whose lookup fails, are left out."""
+
+        async def one(openalex_id: str) -> str | None:
+            try:
+                return await self._openalex.abstract(openalex_id)
+            except ApiError:
+                return None
+
+        ids = list(dict.fromkeys(openalex_ids))
+        texts = await asyncio.gather(*(one(i) for i in ids))
+        return {i: t for i, t in zip(ids, texts, strict=True) if t}
 
     async def _safe_work(self, id_kind: str, value: str) -> dict[str, Any] | None:
         try:

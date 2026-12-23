@@ -63,6 +63,7 @@ def test_check_parses_real_pdf_end_to_end(pg_client: TestClient, open_access_pdf
         "resolve_references",
         "enrich",
         "checks",
+        "llm_review",
         "report",
     ]
 

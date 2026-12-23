@@ -12,8 +12,10 @@ from xml.etree.ElementTree import Element
 
 from defusedxml import ElementTree
 
+from refcheck.parsing.contexts import marked_text, paragraph_contexts
 from refcheck.parsing.models import (
     Affiliation,
+    CitationContext,
     ManuscriptAuthor,
     ParsedManuscript,
     PersonName,
@@ -200,6 +202,31 @@ def _authors(meta: Element | None) -> list[ManuscriptAuthor]:
     return authors
 
 
+def _citation_ids(el: Element) -> list[str]:
+    if el.tag == "xref" and el.get("ref-type") == "bibr":
+        return (el.get("rid") or "").split()
+    return []
+
+
+def _contexts(root: Element) -> list[CitationContext]:
+    body = root.find("body")
+    if body is None:
+        return []
+    contexts: list[CitationContext] = []
+
+    def walk(node: Element, section: str | None) -> None:
+        for child in node:
+            if child.tag == "sec":
+                walk(child, _text(child.find("title")) or section)
+            elif child.tag == "p":
+                contexts.extend(paragraph_contexts(marked_text(child, _citation_ids), section))
+            elif child.tag not in ("ref-list", "table-wrap", "fig"):
+                walk(child, section)
+
+    walk(body, None)
+    return contexts
+
+
 def parse_jats(xml: bytes) -> ParsedManuscript:
     root = ElementTree.fromstring(xml)
     meta = root.find("front/article-meta")
@@ -218,4 +245,5 @@ def parse_jats(xml: bytes) -> ParsedManuscript:
         abstract=_text(meta.find("abstract")) if meta is not None else None,
         authors=_authors(meta),
         references=references,
+        citation_contexts=_contexts(root),
     )
