@@ -1,4 +1,4 @@
-# API and demo page: the only public service.
+# API and demo page: the only service that can be opened to the public (demo.yml).
 apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:

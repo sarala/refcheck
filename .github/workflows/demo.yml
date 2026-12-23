@@ -1,0 +1,42 @@
+name: demo
+
+# Switches the public site on or off. It is off after setup, and a deployment does not change it.
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: Public site
+        type: choice
+        options: ["off", "on"]
+        default: "off"
+
+permissions:
+  contents: read
+  id-token: write  # exchanged for short-lived Google credentials
+
+concurrency:
+  group: demo
+
+jobs:
+  switch:
+    name: turn ${{ inputs.state }}
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
+      STATE: ${{ inputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/refcheck
+          service_account: refcheck-deploy@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - name: Switch
+        shell: bash
+        run: |
+          gcloud config set project "$PROJECT_ID" --quiet
+          bash deploy/demo.sh "$STATE" | tee -a "$GITHUB_STEP_SUMMARY"

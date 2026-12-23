@@ -189,13 +189,12 @@ done
 grant_secret database-url jobs
 
 # Placeholders, so that permissions can be set here and the deploy account needs no right to
-# change them. The first deployment replaces the images.
+# change them. The first deployment replaces the images. All of them start closed to the
+# public; the "demo" workflow opens and closes the site.
 step "Create the Cloud Run services and jobs"
 for name in api worker grobid; do
   gcloud run services describe "refcheck-$name" --region="$REGION" >/dev/null 2>&1 && continue
-  public=--no-allow-unauthenticated
-  [[ $name == api ]] && public=--allow-unauthenticated
-  retry gcloud run deploy "refcheck-$name" --region="$REGION" --quiet $public \
+  retry gcloud run deploy "refcheck-$name" --region="$REGION" --quiet --no-allow-unauthenticated \
     --image=us-docker.pkg.dev/cloudrun/container/hello \
     --service-account="$(sa refcheck-$name)" --min-instances=0 --max-instances=1
 done
@@ -212,6 +211,7 @@ invoke() {  # kind, name, caller
 }
 invoke services worker invoker
 invoke services grobid worker
+invoke services api deploy  # lets a deployment test the site while it is closed
 invoke jobs admin invoker
 invoke jobs retractions invoker
 act_as() {  # account to use, account that uses it
@@ -260,6 +260,14 @@ project_role deploy roles/run.developer
 retry gcloud artifacts repositories add-iam-policy-binding refcheck --location="$REGION" \
   --member="serviceAccount:$(sa refcheck-deploy)" --role=roles/artifactregistry.writer
 for name in api worker grobid jobs; do act_as "$name" deploy; done
+# The on/off switch: the deploy account may change who can call the site, and nothing else.
+gcloud iam roles describe refcheckDemoSwitch --project="$PROJECT_ID" >/dev/null 2>&1 ||
+  gcloud iam roles create refcheckDemoSwitch --project="$PROJECT_ID" --quiet \
+    --title="RefCheck demo switch" \
+    --permissions=run.services.getIamPolicy,run.services.setIamPolicy >/dev/null
+retry gcloud run services add-iam-policy-binding refcheck-api --region="$REGION" \
+  --member="serviceAccount:$(sa refcheck-deploy)" \
+  --role="projects/$PROJECT_ID/roles/refcheckDemoSwitch"
 
 cat <<DONE
 
@@ -269,5 +277,6 @@ https://github.com/$GITHUB_REPO/settings/variables/actions
   GCP_PROJECT_ID      $PROJECT_ID
   GCP_PROJECT_NUMBER  $PROJECT_NUMBER
 
-Then run the "deploy" workflow. The demo will be at $API_URL
+Then run the "deploy" workflow. The site stays closed to the public until you run the "demo"
+workflow with "on". Its address is $API_URL
 DONE

@@ -8,7 +8,13 @@ Project region is `us-central1`. `API_URL` is `https://refcheck-api-<project num
 2. Add the two repository variables it prints.
 3. Run the `deploy` workflow with "Load the Retraction Watch data" and "Check a real paper" ticked.
 
-After that every merge to `main` deploys once CI passes.
+After that every merge to `main` deploys once CI passes. Deployments never open or close the site.
+
+## Turn the demo on or off
+
+Actions > `demo` > Run workflow > choose `on` or `off`. The run waits until visitors really get the new state and then shows the address. It is off after setup.
+
+While it is off, only the deploy account may call the service. Google refuses everyone else with HTTP 403 before the request reaches the container, and does not bill those requests. API clients are locked out too. Checks already in the queue still finish, and the daily purge and weekly data reload keep running.
 
 ## Where to look
 
@@ -31,6 +37,7 @@ Logs hold stages, statuses, timings and error types. They never hold manuscript 
 | Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |
 | `ready` answers 503, database `error` | Neon compute hours used up (resets monthly) or a wrong connection string. Check the Neon console |
 | `cache read failed` in the logs | Upstash is down or its monthly quota is used up. Checks continue without a cache, more slowly |
+| Every page answers 403 | The demo is off. Run the `demo` workflow |
 | Nothing on the site answers | The spend cap was reached (see "Spend cap") |
 | Check stays `queued` | Look at the `refcheck-checks` queue in Cloud Tasks and the worker logs. The daily job marks checks older than 3 hours as failed |
 | `Could not queue the check` | The API service account lacks `cloudtasks.enqueuer`, or the queue is paused. Run `gcp-setup.sh` again |
@@ -44,7 +51,7 @@ Cloud Run > `refcheck-api` > Revisions > select the previous revision > Manage t
 The spend cap does this for Cloud Run at $5 a month (next section). To stop sooner, by hand:
 
 - Pause uploads: `gcloud tasks queues pause refcheck-checks --location us-central1`, and set `checks_per_day = 0` in `config/service.toml`.
-- Close the site: `gcloud run services update refcheck-api --region us-central1 --ingress internal`. The next deployment opens it again.
+- Close the site: run the `demo` workflow with `off`.
 - Certain stop: Billing > Account management > disable billing for the project.
 
 ## Spend cap

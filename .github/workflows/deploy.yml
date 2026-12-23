@@ -60,15 +60,31 @@ jobs:
         env:
           CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
         run: bash deploy/deploy.sh
+      # The site is usually closed to the public, so the checks identify themselves.
+      - uses: google-github-actions/auth@v3
+        id: caller
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/refcheck
+          service_account: refcheck-deploy@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+          token_format: id_token
+          id_token_audience: ${{ env.API_URL }}
+          id_token_include_email: true
+          create_credentials_file: false
+          export_environment_variables: false
       - name: Ready check
+        env:
+          ID_TOKEN: ${{ steps.caller.outputs.id_token }}
         run: |
-          curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$API_URL/ready"
-          curl -fsS "$API_URL/" | grep -q "Check references"
-          echo "Demo: $API_URL" >> "$GITHUB_STEP_SUMMARY"
+          call() { curl -fsS --retry 10 --retry-delay 3 --retry-all-errors -H "X-Serverless-Authorization: Bearer $ID_TOKEN" "$API_URL$1"; }
+          call /ready
+          call / | grep -q "Check references"
+          echo "Deployed. The demo workflow opens or closes $API_URL" >> "$GITHUB_STEP_SUMMARY"
       - name: Load Retraction Watch data
         if: inputs.load_retractions
         run: gcloud run jobs execute refcheck-retractions --region "$REGION" --wait --quiet
       - name: Check a paper
         if: inputs.check_paper
+        env:
+          ID_TOKEN: ${{ steps.caller.outputs.id_token }}
         shell: bash
         run: bash deploy/smoke.sh "$API_URL" | tee -a "$GITHUB_STEP_SUMMARY"
