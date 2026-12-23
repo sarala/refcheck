@@ -130,9 +130,11 @@ def progress(check_id: str, session: SessionDep) -> Response:
         return RedirectResponse(f"/demo/checks/{check_id}/report", status.HTTP_303_SEE_OTHER)
     # Columns only: stage outputs are large and this page reloads every few seconds.
     rows = session.execute(
-        select(StageResult.stage, StageResult.status).where(StageResult.check_id == check_id)
-    )
-    done = {stage: state for stage, state in rows}
+        select(StageResult.stage, StageResult.status, StageResult.error).where(
+            StageResult.check_id == check_id
+        )
+    ).all()
+    done = {row.stage: row.status for row in rows}
     ahead = 0
     if check.status == CheckStatus.QUEUED:
         ahead = (
@@ -149,6 +151,7 @@ def progress(check_id: str, session: SessionDep) -> Response:
     response = _page(
         "progress.html.j2",
         failed=check.status == CheckStatus.FAILED,
+        error=next((row.error for row in rows if row.status == "failed"), None),
         ahead=ahead,
         stages=[(label, done.get(name, "waiting")) for name, label in STAGES],
     )

@@ -5,6 +5,7 @@
 {% if failed %}
 <h1>This paper could not be checked</h1>
 <p>The step marked as failed did not finish. This can happen with scanned papers or damaged PDFs.</p>
+{% if error %}<p class="muted">Error: <code id="error">{{ error }}</code></p>{% endif %}
 {% else %}
 <h1>Checking the references</h1>
 <p>This page updates by itself and opens the report when it is ready. You can also bookmark it and come back.</p>

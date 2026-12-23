@@ -78,8 +78,9 @@ def run_check(
                 output = stage(session, check, ctx)
         except Exception as exc:
             session.rollback()
-            # Only our own StageError messages are stored; others may echo manuscript content.
-            result.error = str(exc) if isinstance(exc, StageError) else type(exc).__name__
+            # Only our own messages are stored; others may echo manuscript content.
+            own = isinstance(exc, StageError | GrobidError)
+            result.error = str(exc) if own else type(exc).__name__
             result.status, result.finished_at = "failed", utcnow()
             _save_llm_calls(session, check_id, ctx)
             retry = is_transient(exc) and not final_attempt
@@ -87,7 +88,7 @@ def run_check(
             if not retry:
                 check.completed_at = utcnow()
             session.commit()
-            _log_stage(name, "retry" if retry else "failed", start, type(exc).__name__)
+            _log_stage(name, "retry" if retry else "failed", start, exc)
             return CheckStatus(check.status)
         result.status, result.output, result.finished_at = "completed", output, utcnow()
         _save_llm_calls(session, check_id, ctx)
@@ -100,7 +101,9 @@ def run_check(
     return CheckStatus.COMPLETED
 
 
-def _log_stage(stage: str, status: str, start: float, error: str | None = None) -> None:
+def _log_stage(stage: str, status: str, start: float, exc: Exception | None = None) -> None:
     latency_ms = round((time.monotonic() - start) * 1000)
-    extra = {"stage": stage, "status": status, "latency_ms": latency_ms, "error": error}
-    log.log(logging.INFO if error is None else logging.WARNING, "stage finished", extra=extra)
+    extra = {"stage": stage, "status": status, "latency_ms": latency_ms}
+    # The formatter reduces the exception to its type and code locations.
+    level = logging.INFO if exc is None else logging.WARNING
+    log.log(level, "stage finished", extra=extra, exc_info=exc)
