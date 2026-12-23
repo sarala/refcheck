@@ -1,23 +1,87 @@
 {% extends "base.html.j2" %}
 {% block title %}RefCheck: check a paper's references{% endblock %}
+{% block style %}
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); padding-top: clamp(1.5rem, 3vw, 2.75rem); }
+  .intro { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  form { margin-top: 1.75rem; }
+  .file { display: block; font-weight: 600; }
+  .file input { display: block; width: 100%; margin-top: .5rem; padding: .6rem; font: 1rem var(--sans); color: var(--ink); background: #fff; border-radius: 4px; }
+  .file input::file-selector-button { font: 600 1rem var(--sans); color: var(--link); background: #fff; border: 1px solid var(--link); border-radius: 4px; padding: .5rem .9rem; margin-right: .8rem; cursor: pointer; }
+  .consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; margin: 1.1rem 0 1.3rem; }
+  .consent input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; }
+  .band .button { background: #fff; color: var(--band); }
+  .band .button:hover { background: #dfe9f2; }
+  .timing { color: var(--on-band); font-size: .98rem; margin: 1.1rem 0 0; }
+  .error { background: #fff; color: var(--high); font-weight: 600; border-radius: 4px; padding: .75rem 1rem; margin: 1.5rem 0 0; }
+  .sample { margin: 0; align-self: end; background: #fff; color: var(--ink); border-radius: 4px 4px 0 0; padding: 1.4rem clamp(1rem, 2.5vw, 1.75rem) 0; }
+  .sample figcaption { font-size: .95rem; color: var(--muted); padding-bottom: .9rem; }
+  .sample figcaption strong { display: block; font: 600 1.2rem/1.3 var(--serif); color: var(--ink); }
+  .sample figcaption a { color: var(--link); }
+  .sample ol { list-style: none; margin: 0; padding: 0; }
+  .sample li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .5rem; border-top: 1px solid var(--rule); padding: .65rem 0; font: .98rem/1.4 var(--serif); }
+  .sample li > span:first-child { color: var(--muted); }
+  .sample li b { display: block; font: 600 .98rem/1.4 var(--sans); margin-top: .25rem; }
+  .sample .high, .sample .review { margin: 0 calc(-1 * clamp(1rem, 2.5vw, 1.75rem)); padding-left: clamp(1rem, 2.5vw, 1.75rem); padding-right: clamp(1rem, 2.5vw, 1.75rem); }
+  .sample .high { background: var(--high-tint); } .sample .high b { color: var(--high); }
+  .sample .review { background: var(--review-tint); } .sample .review b { color: var(--review); }
+  .sample s { text-decoration-color: var(--high); }
+  .checks { margin: 1.25rem 0 0; border-top: 1px solid var(--rule); }
+  .checks div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: .2rem 2rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+  .checks dt { font-weight: 600; font-size: 1.1rem; }
+  .checks dd { margin: 0; max-width: 44em; }
+  .section { padding-top: 3rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.25rem; }
+  .facts p { margin: .3rem 0 0; }
+  @media (max-width: 860px) {
+    .hero, .facts { grid-template-columns: minmax(0, 1fr); }
+    .hero { gap: 0; }
+  }
+  @media (max-width: 600px) { .checks div { grid-template-columns: minmax(0, 1fr); } }
+{% endblock %}
+{% block band %}
+<div class="wrap hero">
+  <div class="intro">
+    <h1>Check the references in a published paper</h1>
+    <p class="lede">RefCheck looks up every reference and reports the ones an editor should look at.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form action="/demo/checks" method="post" enctype="multipart/form-data">
+      <label class="file">PDF, up to {{ max_mb }} MB and {{ limits.max_pages }} pages
+        <input type="file" name="file" accept="application/pdf,.pdf" required></label>
+      <label class="consent"><input type="checkbox" name="open_access" value="true" required>
+        <span>This paper is published open access. It is not an unpublished or confidential manuscript.</span></label>
+      <button class="button" type="submit">Check references</button>
+    </form>
+    <p class="timing">A check takes a few minutes, plus up to a minute if the service has been idle.</p>
+  </div>
+  <figure class="sample">
+    <figcaption><strong>From a real report</strong>
+      References of <a href="https://doi.org/10.1371/journal.pone.0270872">a 2022 PLOS ONE paper</a> about citations of retracted articles</figcaption>
+    <ol>
+      <li><span>13</span><span>Schneider J, Ye D, Hill AM, Whitehorn AS. Continued post-retraction citation of a fraudulent clinical trial report. <i>Scientometrics</i>, 2020.</span></li>
+      <li class="high"><span>14</span><span><s>Wakefield A, Murch S, Anthony A, et al. Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. <i>The Lancet</i>, 1998.</s> <b>Retracted 6 February 2010</b></span></li>
+      <li><span>15</span><span>Wang K, Shen Z, Huang C, et al. Microsoft Academic Graph: When experts are not enough. <i>Quantitative Science Studies</i>, 2020.</span></li>
+      <li class="review"><span>16</span><span>Pentz E. CrossRef: a collaborative linking network. <i>Issues in Science and Technology Librarianship</i>, 2001. <b>The DOI given points to a different work</b></span></li>
+    </ol>
+  </figure>
+</div>
+{% endblock %}
 {% block body %}
-<h1>RefCheck</h1>
-<p>Upload a published paper. RefCheck looks up every reference and reports the ones an editor should look at: retracted papers, references that cannot be found, heavy self-citation and unusual citation patterns.</p>
-
-{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-
-<form action="/demo/checks" method="post" enctype="multipart/form-data">
-  <p><label>PDF, up to {{ max_mb }} MB and {{ limits.max_pages }} pages
-    <input type="file" name="file" accept="application/pdf,.pdf" required></label></p>
-  <p><label><input type="checkbox" name="open_access" value="true" required>
-    This paper is published open access. It is not an unpublished or confidential manuscript.</label></p>
-  <p><button type="submit">Check references</button></p>
-</form>
-
-<p class="muted">A check takes a few minutes. After a quiet spell the services need up to a minute more to start. The demo accepts {{ limits.demo_per_ip_per_day }} papers a day per visitor and {{ limits.checks_per_day }} in total.</p>
-
-<h2>What happens to the file</h2>
-<p class="muted">References are looked up in Crossref and OpenAlex. Unclear references and the passages around flagged citations are sent to Google's Gemini API on its free tier, where Google may use them to improve its products, so please upload open access papers only. The PDF and the report are deleted after {{ retention_days }} days.</p>
-
-<p class="muted">Results are prompts for a person's judgement, not findings of misconduct. <a href="https://github.com/sarala/refcheck">Source code</a> · <a href="/docs">API documentation</a></p>
+<section class="wrap section">
+  <h2>What it looks for</h2>
+  <dl class="checks">
+    <div><dt>Retracted papers</dt><dd>References that were retracted, corrected or given an expression of concern, with the date and a link to the notice.</dd></div>
+    <div><dt>References that cannot be found</dt><dd>References missing from Crossref and OpenAlex, and DOIs that do not exist or lead to a different work.</dd></div>
+    <div><dt>Heavy self-citation</dt><dd>An unusually large share of references written by the paper's own authors.</dd></div>
+    <div><dt>Unusual concentration</dt><dd>Many references to one journal, one author or one connected group of authors.</dd></div>
+    <div><dt>Authors with retractions</dt><dd>Earlier retractions by the paper's authors, with how sure the name match is.</dd></div>
+  </dl>
+</section>
+<section class="wrap section">
+  <h2>Before you upload</h2>
+  <div class="facts">
+    <div><h3>Open access papers only</h3><p>Unclear references and the passages around flagged citations are sent to Google's Gemini API on its free tier, where Google may use them to improve its products.</p></div>
+    <div><h3>Deleted after {{ retention_days }} days</h3><p>The PDF and the report are both deleted. Until then, the report can be opened by anyone who has its link.</p></div>
+    <div><h3>Daily limits</h3><p>The demo accepts {{ limits.demo_per_ip_per_day }} papers a day per visitor. All visitors and API clients share {{ limits.checks_per_day }} checks a day.</p></div>
+  </div>
+</section>
 {% endblock %}

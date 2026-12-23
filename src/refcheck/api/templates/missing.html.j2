@@ -1,7 +1,11 @@
 {% extends "base.html.j2" %}
 {% block title %}Not found · RefCheck{% endblock %}
+{% block band %}
+<div class="wrap page-head">
+  <h1>Report not found</h1>
+  <p class="lede">Reports are deleted after a few days, so this one may have expired.</p>
+</div>
+{% endblock %}
 {% block body %}
-<h1>Report not found</h1>
-<p>Reports are deleted after a few days, so this one may have expired.</p>
-<p><a href="/">Check a paper</a></p>
+<div class="wrap main"><a class="button" href="/">Check a paper</a></div>
 {% endblock %}

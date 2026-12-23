@@ -1,0 +1,37 @@
+  @font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: swap; src: url("/static/fonts/source-serif-4.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap; src: url("/static/fonts/source-sans-3.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    --band: #14304a; --on-band: #c9d6e2; --ink: #17212b; --muted: #55626f; --rule: #d9dfe5; --tint: #f4f6f8;
+    --link: #1f5f99; --link-dark: #174a78;
+    --high: #b3261e; --high-tint: #fcf1f0; --review: #8a5000; --review-tint: #fdf6ea; --info: #55626f;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 var(--sans); }
+  h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem); letter-spacing: -.01em; }
+  h2 { font-size: 1.55rem; }
+  h3 { font-size: 1.06rem; font-weight: 600; margin: 0; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--link); text-underline-offset: .15em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--link-dark); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #6aa5da; outline-offset: 2px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .band { background: var(--band); color: #fff; }
+  .band .lede { color: var(--on-band); font-size: 1.15rem; max-width: 36em; margin: .9rem 0 0; }
+  .band a { color: #fff; }
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5rem; padding-top: 14px; padding-bottom: 14px; }
+  .brand { font: 600 1.35rem/1.6 var(--serif); color: #fff; }
+  a.brand { text-decoration: none; }
+  .top nav { display: flex; gap: 1.4rem; }
+  .top nav a { text-decoration: none; padding: .4rem 0; }
+  .top nav a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); }
+  .button { display: inline-block; font: 600 1.06rem/1.3 var(--sans); color: #fff; background: var(--link); border: 0; border-radius: 4px; padding: .75rem 1.4rem; cursor: pointer; text-decoration: none; }
+  .button:hover { background: var(--link-dark); color: #fff; }
+  .site-foot { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; }
+  .site-foot p { max-width: 46em; }
+  .site-foot p:last-child { margin: 0; }

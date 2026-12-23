@@ -40,6 +40,17 @@ def test_upload_leads_to_the_report(client: TestClient) -> None:
     assert "script" not in page.headers["content-security-policy"]
 
 
+def test_fonts_are_served_from_the_site(client: TestClient) -> None:
+    page = client.get("/")
+    assert "font-src 'self'" in page.headers["content-security-policy"]
+    urls = re.findall(r'url\("([^"]+)"\)', page.text)
+    assert urls
+    for url in urls:
+        font = client.get(url)
+        assert font.status_code == 200
+        assert "max-age" in font.headers["cache-control"]
+
+
 def test_failed_check_says_so_and_stops_reloading(client: TestClient, fake_grobid) -> None:  # type: ignore[no-untyped-def]
     fake_grobid.tei = b"<not-xml"
     page = client.get(_upload(client).headers["location"])

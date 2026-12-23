@@ -1,0 +1,8 @@
+<div class="wrap top">
+  {% if home_url %}
+  <a class="brand" href="{{ home_url }}">RefCheck</a>
+  <nav aria-label="Site"><a href="{{ home_url }}">Check a paper</a><a href="/docs">API</a><a href="https://github.com/sarala/refcheck">Source code</a></nav>
+  {% else %}
+  <span class="brand">RefCheck</span>
+  {% endif %}
+</div>
