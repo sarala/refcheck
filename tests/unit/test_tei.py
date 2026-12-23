@@ -112,3 +112,56 @@ def test_percent_encoded_dois_in_real_grobid_output() -> None:
     dois = {r.doi for r in parsed.references if r.doi}
     assert "10.1016/s0140-6736(97)11096-0" in dois
     assert not any("%" in d for d in dois)
+
+
+def _numbered(citation: str, links: dict[int, int]) -> bytes:
+    """Six references, citations [number] linked to b<index>, then `citation` without a link."""
+    linked = "".join(
+        f'<s>Text <ref type="bibr" target="#b{index}">[{number}]</ref>.</s>'
+        for number, index in links.items()
+    )
+    refs = "".join(f'<biblStruct xml:id="b{i}"/>' for i in range(6))
+    return (
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div>'
+        f'<p>{linked}<s>Case by <ref type="bibr">{citation}</ref>.</s></p></div></body>'
+        f"<back><listBibl>{refs}</listBibl></back></text></TEI>"
+    ).encode()
+
+
+@pytest.mark.parametrize(
+    ("citation", "links", "expected"),
+    [
+        ("Smith et al., 1998 [2]", {1: 0, 3: 2}, ["b1"]),
+        ("[2, 3]", {1: 0, 3: 2}, ["b1", "b2"]),
+        ("[4]", {1: 0, 3: 3, 5: 5}, ["b4"]),  # GROBID split a reference before [3]
+    ],
+)
+def test_unlinked_numbered_citation_is_linked(
+    citation: str, links: dict[int, int], expected: list[str]
+) -> None:
+    last = parse_tei(_numbered(citation, links)).citation_contexts[-1]
+    assert last.reference_ids == expected
+    assert last.sentence == f"Case by {citation}."
+
+
+@pytest.mark.parametrize(
+    ("citation", "links"),
+    [
+        ("[2009,", {1: 0, 3: 2}),
+        ("[1998]", {1: 0, 3: 2}),
+        ("(2)", {1: 0, 3: 2}),
+        ("Smith et al.", {1: 0, 3: 2}),
+        ("[4]", {1: 0, 3: 2}),  # no linked number after it
+        ("[2]", {1: 0, 3: 3}),  # a reference was split somewhere in between
+    ],
+)
+def test_uncertain_unlinked_citation_is_ignored(citation: str, links: dict[int, int]) -> None:
+    assert len(parse_tei(_numbered(citation, links)).citation_contexts) == len(links)
+
+
+def test_unlinked_citation_in_real_grobid_output() -> None:
+    """GROBID extracts "Wakefield et al., published in 1998 [14]" without a link."""
+    parsed = parse_tei((FIXTURES / "pone.0270872.tei.xml").read_bytes())
+    contexts = [c for c in parsed.citation_contexts if "b13" in c.reference_ids]
+    assert len(contexts) == 1
+    assert "Wakefield et al., published in 1998 [14]" in contexts[0].sentence

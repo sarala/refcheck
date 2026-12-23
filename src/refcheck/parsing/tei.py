@@ -1,6 +1,7 @@
 """Parse GROBID TEI XML into a ParsedManuscript."""
 
 import re
+from itertools import pairwise
 from urllib.parse import unquote
 from xml.etree.ElementTree import Element
 
@@ -21,6 +22,8 @@ XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 _WS = re.compile(r"\s+")
 _YEAR = re.compile(r"(1[5-9]\d\d|20\d\d)")
 _DOI = re.compile(r"10\.\d{4,9}/\S+")
+_NUMBER = re.compile(r"\[(\d{1,3})\]")
+_NUMBERS = re.compile(r"\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]")
 
 
 def _text(el: Element | None) -> str | None:
@@ -156,15 +159,53 @@ def _authors(source: Element | None) -> list[ManuscriptAuthor]:
     return out
 
 
-def _citation_ids(el: Element) -> list[str]:
-    if el.tag == f"{{{NS['tei']}}}ref" and el.get("type") == "bibr" and el.get("target"):
-        return [el.get("target", "").lstrip("#")]
-    return []
+def _is_citation(el: Element) -> bool:
+    return el.tag == f"{{{NS['tei']}}}ref" and el.get("type") == "bibr"
 
 
-def _contexts(body: Element | None) -> list[CitationContext]:
+def _numbering(body: Element, references: list[RawReference]) -> dict[int, str]:
+    """Reference ids by citation number, learned from the "[n]" citations GROBID linked.
+
+    A number it never linked is filled in when the nearest linked numbers on both sides are
+    equally far from their list positions. Positions alone are not enough: GROBID can split or
+    merge references, which shifts everything after them.
+    """
+    ids = [r.xml_id for r in references]
+    linked: dict[int, set[int]] = {}
+    for el in body.iter():
+        target = el.get("target", "").lstrip("#")
+        if _is_citation(el) and target in ids and (match := _NUMBER.fullmatch(_text(el) or "")):
+            linked.setdefault(int(match.group(1)), set()).add(ids.index(target))
+    known = {n: positions.pop() for n, positions in linked.items() if len(positions) == 1}
+
+    numbering = {n: ids[position] for n, position in known.items()}
+    for low, high in pairwise(sorted(known)):
+        if known[high] - known[low] == high - low:
+            numbering.update({n: ids[known[low] + n - low] for n in range(low + 1, high)})
+    return {n: xml_id for n, xml_id in numbering.items() if xml_id}
+
+
+def _citation_ids(el: Element, numbering: dict[int, str]) -> list[str]:
+    """Ids of the references cited by `el`. GROBID leaves some citations unlinked, such as
+    "Wakefield et al., published in 1998 [14]"; those are linked by their number."""
+    if not _is_citation(el):
+        return []
+    if target := el.get("target"):
+        return [target.lstrip("#")]
+    numbers = [
+        int(n) for group in _NUMBERS.findall(_text(el) or "") for n in re.findall(r"\d+", group)
+    ]
+    return [numbering[n] for n in numbers if n in numbering]
+
+
+def _contexts(body: Element | None, references: list[RawReference]) -> list[CitationContext]:
     if body is None:
         return []
+    numbering = _numbering(body, references)
+
+    def citation_ids(el: Element) -> list[str]:
+        return _citation_ids(el, numbering)
+
     contexts = []
     for div in body.findall("tei:div", NS):
         section = _find_text(div, "tei:head")
@@ -172,11 +213,7 @@ def _contexts(body: Element | None) -> list[CitationContext]:
         units = div.findall(".//tei:s", NS) or div.findall(".//tei:p", NS)
         previous: str | None = None
         for unit in units:
-            targets = [
-                ref.get("target", "").lstrip("#")
-                for ref in unit.findall(".//tei:ref[@type='bibr']", NS)
-                if ref.get("target")
-            ]
+            targets = [i for el in unit.iter() for i in citation_ids(el)]
             sentence = _text(unit)
             if targets and sentence:
                 contexts.append(
@@ -185,7 +222,7 @@ def _contexts(body: Element | None) -> list[CitationContext]:
                         sentence=sentence,
                         section=section,
                         previous=previous,
-                        marked=marked_text(unit, _citation_ids),
+                        marked=marked_text(unit, citation_ids),
                     )
                 )
             previous = sentence
@@ -214,6 +251,6 @@ def parse_tei(xml: bytes) -> ParsedManuscript:
         abstract=_find_text(root, "tei:teiHeader/tei:profileDesc/tei:abstract"),
         authors=_authors(source),
         references=references,
-        citation_contexts=_contexts(root.find("tei:text/tei:body", NS)),
+        citation_contexts=_contexts(root.find("tei:text/tei:body", NS), references),
         grobid_version=app.get("version") if app is not None else None,
     )
