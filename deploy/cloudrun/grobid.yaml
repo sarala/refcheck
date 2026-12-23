@@ -24,7 +24,7 @@ spec:
           resources:
             limits:
               cpu: "2"
-              memory: 4Gi
+              memory: 6Gi  # peaks at 3.9 GiB: 3.1 for the models, the rest while reading a paper
           startupProbe:  # the models load before the first request is let through
             httpGet:
               path: /api/isalive

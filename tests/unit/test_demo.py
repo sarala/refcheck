@@ -45,6 +45,9 @@ def test_failed_check_says_so_and_stops_reloading(client: TestClient, fake_grobi
     page = client.get(_upload(client).headers["location"])
     assert "could not be checked" in page.text
     assert "http-equiv" not in page.text
+    # deploy/smoke.sh reads these two.
+    assert '<li class="failed"><span>Read the PDF</span>' in page.text
+    assert '<code id="error">ParseError</code>' in page.text
 
 
 def test_consent_and_pdf_are_required(client: TestClient) -> None:

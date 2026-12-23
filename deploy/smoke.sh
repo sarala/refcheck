@@ -22,7 +22,12 @@ for _ in $(seq 1 120); do
     echo "Report ready after $((SECONDS - start)) s, retracted reference flagged: $final"
     exit 0
   fi
-  if grep -q "could not be checked" "$page"; then echo "The check failed"; exit 1; fi
+  if grep -q "could not be checked" "$page"; then
+    step=$(sed -n 's|.*<li class="failed"><span>\([^<]*\)</span>.*|\1|p' "$page")
+    error=$(sed -n 's|.*<code id="error">\([^<]*\)</code>.*|\1|p' "$page")
+    echo "The check failed after $((SECONDS - start)) s at \"$step\": ${error:-no error recorded}"
+    exit 1
+  fi
   sleep 10
 done
 echo "No report after 20 minutes"
