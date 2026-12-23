@@ -26,3 +26,8 @@ def test_report_counts_and_html_escaping() -> None:
     page = render_html(report)
     assert "<script>" not in page
     assert "&lt;script&gt;" in page
+    # Flags and references link to each other; site navigation only appears on the demo.
+    assert 'id="flag-1"' in page and 'href="#flag-1"' in page
+    assert 'id="ref-3"' in page and 'href="#ref-3"' in page
+    assert "<nav" not in page
+    assert "<nav" in render_html(report, home_url="/")

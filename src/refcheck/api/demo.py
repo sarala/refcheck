@@ -13,7 +13,7 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Request, UploadFile, status
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -23,6 +23,7 @@ from refcheck.config import Settings
 from refcheck.db.models import Check, CheckSource, CheckStatus, StageResult
 from refcheck.report.html import render_html
 from refcheck.service_config import load_service_config
+from refcheck.web import make_environment
 
 router = APIRouter(include_in_schema=False)
 
@@ -40,16 +41,11 @@ _FALLBACK_SECRET = secrets.token_hex()
 
 @lru_cache
 def _env() -> Environment:
-    return Environment(
-        loader=FileSystemLoader(Path(__file__).parent / "templates"),
-        autoescape=select_autoescape(default=True, default_for_string=True),
-        trim_blocks=True,
-        lstrip_blocks=True,
-    )
+    return make_environment(Path(__file__).parent / "templates")
 
 
 def _page(template: str, code: int = 200, **values: Any) -> HTMLResponse:
-    html = _env().get_template(template).render(**values)
+    html = _env().get_template(template).render(home_url="/", **values)
     return HTMLResponse(html, code, headers={"X-Robots-Tag": "noindex"} if code != 200 else None)
 
 
@@ -167,5 +163,5 @@ def report(check_id: str, session: SessionDep) -> Response:
         return _missing()
     if check.status != CheckStatus.COMPLETED:
         return RedirectResponse(f"/demo/checks/{check_id}", status.HTTP_303_SEE_OTHER)
-    html = render_html(load_report(session, check_id))
+    html = render_html(load_report(session, check_id), home_url="/")
     return HTMLResponse(html, headers={"X-Robots-Tag": "noindex"})

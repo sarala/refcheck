@@ -1,20 +1,43 @@
 {% extends "base.html.j2" %}
 {% block head %}{% if not failed %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
 {% block title %}{{ "Check failed" if failed else "Checking" }} · RefCheck{% endblock %}
-{% block body %}
+{% block style %}
+  .steps { list-style: none; margin: 0 0 2rem; padding: 0; max-width: 44rem; border-top: 1px solid var(--rule); }
+  .steps li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .9rem; align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--rule); font-size: 1.1rem; }
+  .steps li::before { content: ""; box-sizing: border-box; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid #aab5c0; font: 700 .9rem/1.25rem var(--sans); text-align: center; color: #fff; }
+  .steps .completed::before { content: "✓"; background: var(--link); border-color: var(--link); }
+  .steps .running::before { border: 6px solid var(--link); }
+  .steps .failed::before { content: "!"; background: var(--high); border-color: var(--high); }
+  .steps .running { font-weight: 600; }
+  .steps .waiting { color: var(--muted); }
+  .steps span:last-child { font-size: 1rem; color: var(--muted); }
+  .steps .running span:last-child { color: var(--link); }
+  .steps .failed span:last-child { color: var(--high); font-weight: 600; }
+{% endblock %}
+{% block band %}
+<div class="wrap page-head">
 {% if failed %}
-<h1>This paper could not be checked</h1>
-<p>The step marked as failed did not finish. This can happen with scanned papers or damaged PDFs.</p>
-{% if error %}<p class="muted">Error: <code id="error">{{ error }}</code></p>{% endif %}
+  <h1>This paper could not be checked</h1>
+  <p class="lede">The step marked as failed did not finish. This can happen with scanned papers or damaged PDFs.</p>
 {% else %}
-<h1>Checking the references</h1>
-<p>This page updates by itself and opens the report when it is ready. You can also bookmark it and come back.</p>
-{% if ahead %}<p class="muted">Waiting for {{ ahead }} earlier {{ "paper" if ahead == 1 else "papers" }}.</p>{% endif %}
+  <h1>Checking the references</h1>
+  <p class="lede">This page updates by itself and opens the report when it is ready. You can also bookmark it and come back.</p>
 {% endif %}
-<ul class="steps">
+</div>
+{% endblock %}
+{% block body %}
+<div class="wrap main">
+{% if ahead %}<p>Waiting for {{ ahead }} earlier {{ "paper" if ahead == 1 else "papers" }}.</p>{% endif %}
+<ol class="steps">
   {% for label, state in stages %}
-  <li class="{{ state }}"><span>{{ label }}</span><span>{{ {"completed": "done", "running": "running", "failed": "failed"}.get(state, "not run" if failed else "waiting") }}</span></li>
+  <li class="{{ state }}"><span>{{ label }}</span><span>{{ {"completed": "Done", "running": "Running", "failed": "Failed"}.get(state, "Not run" if failed else "Waiting") }}</span></li>
   {% endfor %}
-</ul>
+</ol>
+{% if failed %}
+{% if error %}<p class="muted">Error: <code id="error">{{ error }}</code></p>{% endif %}
+<a class="button" href="/">Check another paper</a>
+{% else %}
 <p><a href="/">Check another paper</a></p>
+{% endif %}
+</div>
 {% endblock %}
