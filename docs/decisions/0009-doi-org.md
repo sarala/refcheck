@@ -20,6 +20,8 @@ A DOI in neither index is looked up in the doi.org REST API (`/api/handles/<doi>
 - Answers are cached for one day, so a newly registered DOI is not reported as missing for long.
 - doi.org is not asked when Crossref or OpenAlex fails; the DOI stays unverified, as before.
 
+The record found for a cited identifier is now always kept among the stored candidates. It could be cut from the list when a search returned many better ones, and C2 then reported a DOI of a different work as "not registered".
+
 ## Consequences
 
 - A fake reference that borrows a real DOI missing from both indexes gets `info`, not `high`. Reading the title from the registration agency would close this gap.

@@ -4,7 +4,7 @@ import pytest
 
 from refcheck.parsing.models import PersonName, RawReference
 from refcheck.resolvers.http import ApiError
-from refcheck.resolvers.linker import ReferenceLinker, merge
+from refcheck.resolvers.linker import MAX_STORED_CANDIDATES, ReferenceLinker, merge
 from refcheck.resolvers.models import Adjudication, Candidate, MatchStatus, Method, Source
 from refcheck.resolvers.openalex import OpenAlexBudgetExceeded
 from refcheck.resolvers.settings import ResolutionConfig, load_resolution_config
@@ -100,6 +100,17 @@ def cfg() -> ResolutionConfig:
 
 def _oa(cand: Candidate, wid: str = "W1") -> Candidate:
     return cand.model_copy(update={"sources": [Source.OPENALEX], "openalex_id": wid})
+
+
+def test_record_of_a_wrong_doi_survives_the_candidate_limit(cfg: ResolutionConfig) -> None:
+    config = cfg.model_copy(deep=True)
+    config.candidates.per_source = 20
+    found = [RECORD.model_copy(update={"doi": f"10.1000/{i}"}) for i in range(15)]
+    crossref = FakeCrossref(by_doi={"10.1000/other": OTHER}, found=found)
+    linker = ReferenceLinker(crossref, FakeOpenAlex(), FakeDoiOrg(), config)
+    r = asyncio.run(linker.resolve(_ref(doi="10.1000/other")))
+    assert len(r.candidates) == MAX_STORED_CANDIDATES + 1
+    assert [c.candidate.doi for c in r.candidates if c.via == Method.DOI] == ["10.1000/other"]
 
 
 def test_verified_doi_fills_openalex_id(cfg: ResolutionConfig) -> None:

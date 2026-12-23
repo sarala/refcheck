@@ -178,7 +178,9 @@ class ReferenceLinker:
         known = {s.candidate.key for s in scored}
         scored += [self._score(ref, c, Method.SEARCH) for c in found if c.key not in known]
         scored.sort(key=lambda s: s.score, reverse=True)
-        scored = scored[:MAX_STORED_CANDIDATES]
+        # The record behind a cited identifier is always kept: C2 needs it to report a mismatch.
+        top, rest = scored[:MAX_STORED_CANDIDATES], scored[MAX_STORED_CANDIDATES:]
+        scored = top + [s for s in rest if s.via != Method.SEARCH]
         resolved = await self._decide(ref, scored, path)
         return resolved.model_copy(update={"doi_registered": registered})
 
