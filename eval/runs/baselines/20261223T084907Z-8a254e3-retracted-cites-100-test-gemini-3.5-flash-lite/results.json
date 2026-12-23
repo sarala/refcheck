@@ -1,0 +1,448 @@
+{
+ "run_id": "20261223T084907Z-8a254e3-retracted-cites-100-test-gemini-3.5-flash-lite",
+ "set": "retracted-cites-100",
+ "split": "test",
+ "parser": "n/a",
+ "llm": "gemini-3.5-flash-lite",
+ "llm_config_version": "2026-12-23",
+ "module_version": "2",
+ "program": "citation_context.json",
+ "git_sha": "8a254e3",
+ "started_at": "2026-12-23T08:49:07.750418+00:00",
+ "finished_at": "2026-12-23T08:56:02.874851+00:00",
+ "metrics": {
+  "cases": 59,
+  "cases_unavailable_failed": 0,
+  "invalid_output_failed": 0,
+  "cases_gold_unclear": 5,
+  "accuracy": 0.9259,
+  "macro_f1": 0.8929,
+  "critical_precision": 1.0,
+  "critical_recall": 0.7143,
+  "relies_precision": 0.9091,
+  "relies_recall": 1.0,
+  "input_tokens_per_case": 1094.7,
+  "output_tokens_per_case": 125.3,
+  "cost_usd_per_1000_cases": 0.6417,
+  "seconds_per_call_p50": 2.6,
+  "seconds_per_call_p95": 6.41,
+  "llm_calls": 68,
+  "llm_cache_hits": 0,
+  "llm_failed_calls": 9
+ },
+ "cases": [
+  {
+   "case_id": "PMC7748576-4-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage states that the cited papers appear to have been based on completely fraudulent data, which implies retraction or scientific misconduct."
+  },
+  {
+   "case_id": "PMC3480361-31-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly discusses the cited work as a retracted article and notes its citation counts post-retraction."
+  },
+  {
+   "case_id": "PMC12171204-52-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to support the claim that each layer of the DBN extracts higher-level features from raw sensor data."
+  },
+  {
+   "case_id": "PMC7345770-32-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage references the cited work as general support for the statement that downregulated genes can be useful biomarkers, serving as background literature."
+  },
+  {
+   "case_id": "PMC11523132-64-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly refers to the cited study as a \"(now withdrawn) study\"."
+  },
+  {
+   "case_id": "PMC9784154-24-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to support the claim that miR-16 inhibits the secretion of ECM components such as collagen type I and collagen type III."
+  },
+  {
+   "case_id": "PMC10003373-34-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work alongside others to state a general finding from previous studies (\"Previous validation studies have shown...\"), which fits background literature context."
+  },
+  {
+   "case_id": "PMC13134821-15-1",
+   "gold": "critical",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage references the cited works as the specific articles found and used in their search strategy, which is categorized under methods or data."
+  },
+  {
+   "case_id": "PMC3701498-34-2",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is grouped with several other references to provide examples of previously characterized prion determining regions of yeast proteins, serving as general background literature."
+  },
+  {
+   "case_id": "PMC6196913-28-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is referenced alongside another study to establish the established biological fact that CD4 T cells express TLR4, serving as general background literature."
+  },
+  {
+   "case_id": "PMC10626512-46-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to support the claim that Dasatinib-loaded gold nanoparticles are a reliable method due to their claimed properties."
+  },
+  {
+   "case_id": "PMC9787743-86-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to provide a specific finding as evidence that resveratrol acts as a cardioprotective molecule."
+  },
+  {
+   "case_id": "PMC7933240-22-2",
+   "gold": "relies",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage references the cited work to describe the method used for determining biomass accumulation."
+  },
+  {
+   "case_id": "PMC9319902-11-3",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is grouped with several other references to illustrate the general use of temporary intraoral skeletal anchorage devices for torque control in the introduction section, making it background."
+  },
+  {
+   "case_id": "PMC3430624-56-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly refers to the cited work as part of \"retracted reports\"."
+  },
+  {
+   "case_id": "PMC10143197-16-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage references the cited work as an example of prior studies utilizing fungi to manage RPW, which serves as general background and context in the introduction."
+  },
+  {
+   "case_id": "PMC11820683-79-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to support the claim that curcumin's modulation of miRNA expression contributes to its anti-cancer properties."
+  },
+  {
+   "case_id": "PMC8976281-30-3",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is grouped with other studies to point to prior literature regarding disease ecology and spatial arrangements, serving as general context."
+  },
+  {
+   "case_id": "PMC7498671-20-1",
+   "gold": "relies",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage cites the work to identify HEL-specific T cells using a specific monoclonal antibody, which represents the use of a tool or method."
+  },
+  {
+   "case_id": "PMC10235124-92-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The citation is used to provide general context that viral RdRps have been leveraged by eukaryotes in multiple pathways."
+  },
+  {
+   "case_id": "PMC3608646-37-1",
+   "gold": "critical",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the findings of Erin et al. to support the authors' point about IL-5 and IL-13 being elevated in severe eosinophilic asthma."
+  },
+  {
+   "case_id": "PMC7261900-21-1",
+   "gold": "critical",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage references the cited work as representing previously suggested links that contrast with the current study's findings, serving as background literature."
+  },
+  {
+   "case_id": "PMC10419106-142-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the specific finding of the cited trial reporting significant symptom improvement to support the discussion around vitamin D3 and ASD."
+  },
+  {
+   "case_id": "PMC9135354-34-9",
+   "gold": "unclear",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the specific finding from the cited work as evidence to support the claim that gender swappers exhibit stereotyped behavioral patterns."
+  },
+  {
+   "case_id": "PMC10899422-30-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the cited study was \"later retracted\"."
+  },
+  {
+   "case_id": "PMC12192998-4-1",
+   "gold": "relies",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage references the cited work to indicate the use of Twitter as a data source, which fits the methods_or_data label."
+  },
+  {
+   "case_id": "PMC4995676-5-3",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly refers to the cited paper as one of \"the papers retracted,\" identifying its retracted status."
+  },
+  {
+   "case_id": "PMC4641509-5-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage mentions that concerns about the papers were raised and that \"both papers were retracted in July 2014\", which indicates a discussion of retraction."
+  },
+  {
+   "case_id": "PMC10297008-20-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is grouped with others to point to prior literature establishing the most common etiology of kyphotic deformity, serving as general background context."
+  },
+  {
+   "case_id": "PMC11620464-37-7",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The cited work is grouped with multiple trials to provide data supporting the specific quantitative outcomes and findings of the meta-analysis."
+  },
+  {
+   "case_id": "PMC5787304-13-2",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide a specific finding from prior studies that aligns with the authors' results (\"we found the same result in our population\")."
+  },
+  {
+   "case_id": "PMC11259288-62-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage uses the cited work as general context and support for the relationship between a healthy working environment and high-quality care."
+  },
+  {
+   "case_id": "PMC10136834-110-2",
+   "gold": "unclear",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to provide a specific finding about HULC knockdown inhibiting cell invasion as a fact supporting the discussion."
+  },
+  {
+   "case_id": "PMC11257288-81-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the study was removed from consideration because of a journal retraction notice."
+  },
+  {
+   "case_id": "PMC6912184-209-2",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide a specific finding from experiments showing that hUC-MSCs exert apoptotic and anti-proliferative effects via specific signaling pathways."
+  },
+  {
+   "case_id": "PMC8072087-24-9",
+   "gold": "critical",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage mentions the cited work simply to reference tweets discussing the paper and its retraction timeline without using its findings or methodology."
+  },
+  {
+   "case_id": "PMC4459453-29-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the cited article was retracted from the published journals."
+  },
+  {
+   "case_id": "PMC13449544-52-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to support the claim that exercise counteracts progeroid aging through systemic mitochondrial rejuvenation."
+  },
+  {
+   "case_id": "PMC11026339-91-2",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The citation is used to provide general context about the properties of gold nanoparticles as part of an overview of noble metals."
+  },
+  {
+   "case_id": "PMC8269090-146-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide a specific biological mechanism and finding regarding HMGB1 released by breast cancer cells."
+  },
+  {
+   "case_id": "PMC7927948-1-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly discusses the high-profile retraction of the cited study."
+  },
+  {
+   "case_id": "PMC12861294-110-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide an example of a diverse non-food substrate used for the production of l-lysine, supporting the claim that the substrate range has been expanded."
+  },
+  {
+   "case_id": "PMC12210417-3-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is used to provide a term for poor scar healing as general background information in the introduction."
+  },
+  {
+   "case_id": "PMC11641554-107-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to state a specific biological mechanism and finding as a fact, namely that APOC3 causes reduced eNOS activation and NO release."
+  },
+  {
+   "case_id": "PMC12819301-28-1",
+   "gold": "relies",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage cites the work to describe a method used (\"gelatin zymography was performed to assess MMP-9 gelatinase activity\")."
+  },
+  {
+   "case_id": "PMC9967364-104-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The citation is grouped with others to point to prior literature discussing concerns and immune responses regarding COVID-19 vaccines in children."
+  },
+  {
+   "case_id": "PMC7697137-30-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to support the specific claim that GnRH signaling involves a pathway of Ras activation downstream of dynamin and c-Src."
+  },
+  {
+   "case_id": "PMC12316185-93-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide a specific finding regarding the correlation between hemodynamic factors and the rate of restenosis, which supports the author's arguments."
+  },
+  {
+   "case_id": "PMC4177048-23-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide general background information regarding the role of p75NTR in neuronal apoptosis during nervous system development."
+  },
+  {
+   "case_id": "PMC9017037-56-3",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the findings from the cited work to support the claim that the invasion and migration of OS cells are significantly reduced by KIAA1429 knockdown."
+  },
+  {
+   "case_id": "PMC10955361-138-2",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide a specific finding that HOTAIR is increased in osteosarcoma and associated with clinical outcomes, supporting the authors' broader discussion of lncRNAs as biomarkers."
+  },
+  {
+   "case_id": "PMC4741944-19-4",
+   "gold": "relies",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage references the cited work as the source of a specific method (Sandwich immunoassay) used to detect urine BLCA-4."
+  },
+  {
+   "case_id": "PMC4488065-20-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The cited work is used to support the claim that a shared cultural identity between interviewer and interviewee can be advantageous."
+  },
+  {
+   "case_id": "PMC6925928-134-1",
+   "gold": "unclear",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to provide a specific finding as evidence that sRAGE can stabilize plaque and inhibit inflammatory factors."
+  },
+  {
+   "case_id": "PMC3726785-84-1",
+   "gold": "unclear",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide evidence for the statement that single mRNAs can be targets of multiple miRNAs."
+  },
+  {
+   "case_id": "PMC8622108-142-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the specific finding from the cited work that glioma cell-derived exosomes promoted the proliferation, invasion, and migration of MSCs as evidence to support the author's argument."
+  },
+  {
+   "case_id": "PMC6514765-36-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to support the claim that negative effects of UVR increase the likelihood of initiation of skin cancer."
+  },
+  {
+   "case_id": "PMC7935579-64-4",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The cited work is referenced as general context regarding how plant volatile constituents act as repellents on olfactory receptors."
+  },
+  {
+   "case_id": "PMC12564866-12-2",
+   "gold": "unclear",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work as an example of studies reporting specific findings within a summary of mixed literature, which serves as general background context."
+  }
+ ]
+}
