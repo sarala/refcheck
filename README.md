@@ -14,7 +14,7 @@ The public API and the worker are separate Cloud Run services built from one ima
 
 **M0 skeleton:** FastAPI app, Alembic migrations, health checks, and `POST /v1/checks` that stores a PDF and runs a no-op job inline. CI runs lint, types, unit tests, and an end-to-end test on Postgres and Redis.
 
-**M1 reference resolution:** each parsed reference is linked to Crossref and OpenAlex through verified identifiers or scored candidate search, and stored with a status (`matched`, `ambiguous`, `unresolved`), a confidence and an explanation. See [ADR 3](docs/decisions/0003-reference-resolution.md).
+**M1 reference resolution:** each parsed reference is linked to Crossref and OpenAlex through verified identifiers or scored candidate search (a DOI in neither is looked up at doi.org), and stored with a status (`matched`, `ambiguous`, `unresolved`), a confidence and an explanation. See [ADR 3](docs/decisions/0003-reference-resolution.md) and [ADR 9](docs/decisions/0009-doi-org.md).
 
 **M2 evaluation:** `refs-oa-200`, 200 open access papers with the publisher's reference list as gold, and `make eval` / `make eval-compare` for precision, recall, calibration, latency and cost before and after a change. See [ADR 4](docs/decisions/0004-eval-harness.md) and [eval/](eval/).
 

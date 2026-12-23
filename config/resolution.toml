@@ -59,3 +59,12 @@ concurrency = 4
 # Search calls cost $0.001 each against the free $1/day key budget. Lookups are free.
 max_searches_per_job = 150
 search_cost_usd = 0.001
+
+# Asked only about cited DOIs that neither Crossref nor OpenAlex has.
+[doi_org]
+base_url = "https://doi.org"
+timeout_seconds = 10
+max_retries = 2
+cache_ttl_seconds = 86400  # 1 day, so a newly registered DOI is not reported as missing for long
+rps = 5
+concurrency = 2

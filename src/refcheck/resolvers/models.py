@@ -76,6 +76,8 @@ class ResolvedReference(BaseModel):
     method: Method
     doi: str | None = None
     openalex_id: str | None = None
+    # doi.org's answer for a DOI that Crossref and OpenAlex lack. None: no answer or not asked.
+    doi_registered: bool | None = None
     confidence: float
     candidates: list[ScoredCandidate] = Field(default_factory=list)
     decision_path: list[str] = Field(default_factory=list)

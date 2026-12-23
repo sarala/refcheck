@@ -142,16 +142,47 @@ def test_c2_web_page_is_info(cfg: ChecksConfig) -> None:
     assert flag.severity == Severity.INFO
 
 
-def test_c2_unregistered_doi_and_no_match_is_high(cfg: ChecksConfig) -> None:
-    res = ResolvedReference(
+def _unindexed(registered: bool | None, matched: bool) -> ResolvedReference:
+    """A reference whose DOI is in neither index, with doi.org's answer."""
+    return ResolvedReference(
         idx=0,
-        status=MatchStatus.UNRESOLVED,
+        status=MatchStatus.MATCHED if matched else MatchStatus.UNRESOLVED,
         method=Method.SEARCH,
-        confidence=0.2,
-        decision_path=["doi: identifier not found", "decision: unresolved"],
+        doi="10.1/right" if matched else None,
+        doi_registered=registered,
+        confidence=0.9 if matched else 0.2,
+        decision_path=["doi: identifier not found"],
     )
-    [flag] = _c2({"doi": "10.1234/fake.2020.1"}, res, cfg)
-    assert (flag.code, flag.severity) == ("fabricated_doi", Severity.HIGH)
+
+
+@pytest.mark.parametrize(
+    ("registered", "matched", "code", "severity", "words"),
+    [
+        (False, False, "fabricated_doi", Severity.HIGH, "not registered at doi.org, and no match"),
+        (False, True, "doi_not_registered", Severity.REVIEW, "not registered at doi.org."),
+        (True, False, "unindexed_doi", Severity.INFO, "which exists, but"),
+        (True, True, "unindexed_doi", Severity.INFO, "which exists, but"),
+        (None, False, "unverified_doi", Severity.INFO, "could not be checked"),
+        (None, True, "unverified_doi", Severity.INFO, "could not be checked"),
+    ],
+)
+def test_c2_doi_in_neither_index_follows_doi_org(
+    cfg: ChecksConfig,
+    registered: bool | None,
+    matched: bool,
+    code: str,
+    severity: Severity,
+    words: str,
+) -> None:
+    [flag] = _c2({"doi": "10.1234/fake.2020.1"}, _unindexed(registered, matched), cfg)
+    assert (flag.code, flag.severity) == (code, severity)
+    assert words in flag.summary
+
+
+def test_c2_matched_reference_with_failed_index_lookup_has_no_flag(cfg: ChecksConfig) -> None:
+    res = _unindexed(None, matched=True)
+    res.decision_path = ["doi: lookup failed"]
+    assert _c2({"doi": "10.1234/x"}, res, cfg) == []
 
 
 def test_c2_doi_of_another_work(cfg: ChecksConfig) -> None:

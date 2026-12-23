@@ -120,6 +120,7 @@ Each stage is a pure-ish function with typed input and output (Pydantic models),
 |---|---|---|
 | GROBID | PDF to TEI XML: header, references, citation contexts | Hosted on Cloud Run (and as a service container in CI). Cache TEI output in Postgres keyed by the PDF's SHA-256. Use `processFulltextDocument` with `consolidateHeader=0`, `consolidateCitations=0` so resolution stays in our code and is measurable. |
 | Crossref REST API | DOI lookup, bibliographic search (`query.bibliographic`), retraction and correction notices in `update-to` | Retraction Watch records are in the Crossref API with `source: retraction-watch`. Use the polite pool: set a `mailto` from config, never hardcode it. |
+| doi.org REST API | Whether a cited DOI that Crossref and OpenAlex lack is registered with any agency | Free, no key. Existence only, no metadata. |
 | Retraction Watch dataset | Bulk retraction lookup by DOI, and author retraction history by name | CSV in `gitlab.com/crossref/retraction-watch-data`, updated each working day. Load into Postgres with a daily job. |
 | OpenAlex API | Work search and lookup, `is_retracted`, authorships, author profiles, topics, venues | API key required for real use, free key has a daily budget (about $1/day as of late 2026). Cache aggressively; budget per job. |
 | ORCID public API (optional) | Confirm author identity when ORCID is in the manuscript | |

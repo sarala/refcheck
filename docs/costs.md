@@ -9,6 +9,7 @@ Target: zero ongoing cost. Every service stays inside a free tier.
 | Europe PMC REST API | M2 | Free, no key | Benchmark set build only (search and JATS full text) |
 | GitHub Actions cache | M2 | 10 GB per repository | Eval API and GROBID cache |
 | OpenAlex API | M1 | Free key with $1/day budget. Lookups free, list (filter) $0.0001, search $0.001 per call | About one search per reference ($0.05 for a 50-reference paper), capped at 150 per job, cached 30 days. M3 adds one free lookup per matched reference and one list call per job |
+| doi.org REST API | after M5 | Free, no key | One lookup per cited DOI that neither Crossref nor OpenAlex has, cached 1 day |
 | Retraction Watch data | M3 | Free CSV from Crossref (gitlab.com/crossref/retraction-watch-data) | About 70 MB in Postgres once loaded (Neon free plan), and in the eval cache |
 | Gemini API (Google AI Studio) | M4 | Free tier: limits per model and per day, shown in AI Studio. Google may use the data, so open access papers only | At most 60 calls per manuscript, answers cached 30 days. Rates in `config/llm.toml` stay under the free tier; at the limit the report falls back to rules only |
 | Cloud Run | M5 | 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests a month | At most 176,400 vCPU-seconds if all 140 monthly checks ran into every timeout once (1,260 each), and 277,200 GiB-seconds (1,980 each). Page views of the API come on top |

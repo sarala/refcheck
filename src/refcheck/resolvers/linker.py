@@ -2,6 +2,7 @@
 
 Decision order for each reference:
 1. Exact identifiers (DOI, PMID, PMCID, arXiv). Accept only if the record's metadata agrees.
+   A DOI in neither index is looked up at doi.org, which knows every registered DOI.
 2. Otherwise search Crossref and OpenAlex, merge and deduplicate the top candidates.
 3. Score every candidate and apply the accept, floor and margin thresholds from config.
 4. If the result is ambiguous and an adjudicator is configured, let it pick a candidate or none.
@@ -46,6 +47,10 @@ class OpenAlexLike(Protocol):
 
     async def lookup(self, id_kind: str, value: str) -> Candidate | None: ...
     async def search(self, query: str, per_page: int) -> list[Candidate]: ...
+
+
+class DoiRegistry(Protocol):
+    async def is_registered(self, doi: str) -> bool: ...
 
 
 class Adjudicator(Protocol):
@@ -100,6 +105,7 @@ class ReferenceLinker:
         self,
         crossref: CrossrefLike,
         openalex: OpenAlexLike,
+        doi_registry: DoiRegistry,
         config: ResolutionConfig,
         usage: ApiUsage | None = None,
         adjudicator: Adjudicator | None = None,
@@ -108,6 +114,7 @@ class ReferenceLinker:
         self._usage = usage or ApiUsage()
         self._crossref = crossref
         self._openalex = openalex
+        self._doi_registry = doi_registry
         self._cfg = config
         self._budget_exhausted = False
 
@@ -134,6 +141,7 @@ class ReferenceLinker:
 
     async def resolve(self, ref: RawReference) -> ResolvedReference:
         path: list[str] = []
+        registered: bool | None = None
         scored: list[ScoredCandidate] = []
 
         for method, lookup in self._identifier_lookups(ref):
@@ -144,6 +152,8 @@ class ReferenceLinker:
                 continue
             if cand is None:
                 path.append(f"{method}: identifier not found")
+                if method == Method.DOI:
+                    registered = await self._ask_doi_org(clean_doi(ref.doi) or "", path)
                 continue
             sc = self._score(ref, cand, method)
             scored.append(sc)
@@ -156,6 +166,7 @@ class ReferenceLinker:
                     method=method,
                     doi=sc.candidate.doi,
                     openalex_id=sc.candidate.openalex_id,
+                    doi_registered=registered,
                     # A confirmed identifier halves the remaining doubt of the metadata score.
                     confidence=round(1 - (1 - sc.score) / 2, 4),
                     candidates=scored,
@@ -168,7 +179,8 @@ class ReferenceLinker:
         scored += [self._score(ref, c, Method.SEARCH) for c in found if c.key not in known]
         scored.sort(key=lambda s: s.score, reverse=True)
         scored = scored[:MAX_STORED_CANDIDATES]
-        return await self._decide(ref, scored, path)
+        resolved = await self._decide(ref, scored, path)
+        return resolved.model_copy(update={"doi_registered": registered})
 
     def _identifier_lookups(self, ref: RawReference) -> list[tuple[Method, _Lookup]]:
         lookups: list[tuple[Method, _Lookup]] = []
@@ -190,6 +202,15 @@ class ReferenceLinker:
         # Crossref first; OpenAlex also covers DataCite DOIs (datasets, arXiv, Zenodo).
         cand = await self._crossref.lookup_doi(doi)
         return cand if cand is not None else await self._openalex.lookup("doi", doi)
+
+    async def _ask_doi_org(self, doi: str, path: list[str]) -> bool | None:
+        try:
+            registered = await self._doi_registry.is_registered(doi)
+        except ApiError:
+            path.append("doi.org: lookup failed")
+            return None
+        path.append(f"doi.org: {'registered' if registered else 'not registered'}")
+        return registered
 
     def _score(self, ref: RawReference, cand: Candidate, via: Method) -> ScoredCandidate:
         features = compute_features(ref, cand, self._cfg.scoring)

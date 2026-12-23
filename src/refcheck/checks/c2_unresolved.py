@@ -58,19 +58,26 @@ def _doi_flag(ref: RawReference, res: ResolvedReference, cited: str, encoded: bo
     cited_ev = Evidence(label=f"Cited DOI: {cited}", url=doi_url(cited))
 
     if via_doi is None:
-        if encoded or "doi: lookup failed" in res.decision_path:
+        if res.doi_registered and not encoded:
+            # Registered with an agency the indexes do not cover fully (DataCite, mEDRA, ...).
+            code, severity, confidence = "unindexed_doi", Severity.INFO, 0.4
+            summary = (
+                f"Reference {n} gives DOI {cited}, which exists, but it is not in Crossref or "
+                "OpenAlex, so RefCheck could not check that it is the right work."
+            )
+        elif encoded or res.doi_registered is None:
             # Percent-escapes from PDF extraction, or an API error: the DOI was not checked.
-            if matched:
+            if matched and (encoded or "doi: lookup failed" in res.decision_path):
                 return None
             code, severity, confidence = "unverified_doi", Severity.INFO, 0.4
             summary = f"Reference {n} gives DOI {cited}, which could not be checked."
         elif matched:
             code, severity, confidence = "doi_not_registered", Severity.REVIEW, res.confidence
-            summary = f"Reference {n} gives DOI {cited}, which is not registered."
+            summary = f"Reference {n} gives DOI {cited}, which is not registered at doi.org."
         else:
             code, severity, confidence = "fabricated_doi", Severity.HIGH, 0.9
             summary = (
-                f"Reference {n} gives DOI {cited}, which is not registered, "
+                f"Reference {n} gives DOI {cited}, which is not registered at doi.org, "
                 "and no matching work was found."
             )
     else:
