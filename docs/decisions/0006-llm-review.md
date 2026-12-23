@@ -14,6 +14,8 @@ Date: 2026-12-22. Status: accepted.
 - **Relevance supports C4 only.** `ReferenceRelevanceJudge` rates the references behind a concentration flag (up to 15) and adds the counts to it. It does not change severity.
 - **Match judge in resolution.** `ReferenceMatchJudge` sees the top three candidates of an `ambiguous` reference and picks one or none. It is not asked about clear matches or `unresolved` references. Its choice keeps the candidate's own score as confidence.
 
+- **The hand-written citation-context prompt stays the default.** GEPA (3.5 Flash-Lite, reflection by 3.1 Flash-Lite, 302 calls, $0.17 at the paid price) raised dev accuracy for 3.5 Flash-Lite from 0.894 to 0.979, but test accuracy fell from 0.963 to 0.926 for both models: critical recall went from 12 to 10 of 14, with precision unchanged at 1.0. Cost per call rose by 81% (3.5) and 18% (3.1). The test difference is two passages, so it does not show that the optimized prompt is worse, but nothing supports paying more for it. The program is kept in `llm/programs/citation_context.json` to reproduce the runs; `program` in `config/llm.toml` switches it on. Tuning again needs more labelled `critical` passages and a fresh test set.
+
 ## Evaluation
 
 - Match judge: `refs-oa-200` with and without `--llm`.

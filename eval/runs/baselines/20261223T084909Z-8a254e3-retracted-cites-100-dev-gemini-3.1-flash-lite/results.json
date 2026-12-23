@@ -1,0 +1,392 @@
+{
+ "run_id": "20261223T084909Z-8a254e3-retracted-cites-100-dev-gemini-3.1-flash-lite",
+ "set": "retracted-cites-100",
+ "split": "dev",
+ "parser": "n/a",
+ "llm": "gemini-3.1-flash-lite",
+ "llm_config_version": "2026-12-23",
+ "module_version": "2",
+ "program": "citation_context.json",
+ "git_sha": "8a254e3",
+ "started_at": "2026-12-23T08:49:09.506321+00:00",
+ "finished_at": "2026-12-23T08:54:56.137589+00:00",
+ "metrics": {
+  "cases": 51,
+  "cases_unavailable_failed": 0,
+  "invalid_output_failed": 0,
+  "cases_gold_unclear": 4,
+  "accuracy": 0.9574,
+  "macro_f1": 0.951,
+  "critical_precision": 0.9333,
+  "critical_recall": 0.9333,
+  "relies_precision": 0.9688,
+  "relies_recall": 0.9688,
+  "input_tokens_per_case": 1082.6,
+  "output_tokens_per_case": 174.3,
+  "cost_usd_per_1000_cases": 0.5321,
+  "seconds_per_call_p50": 3.19,
+  "seconds_per_call_p95": 6.64,
+  "llm_calls": 52,
+  "llm_cache_hits": 0,
+  "llm_failed_calls": 1
+ },
+ "cases": [
+  {
+   "case_id": "PMC6212447-15-2",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide specific evidence (an increase in STAR expression and progesterone production) that supports the author's claim regarding the effects of ERK1/2 inhibition in certain cell types."
+  },
+  {
+   "case_id": "PMC8915854-7-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly refers to the \"recent retraction\" of the cited paper, directly linking it to the context of bad science and data integrity issues."
+  },
+  {
+   "case_id": "PMC12603921-153-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The citation is used to provide factual support for the claim that nutrients and moisture content in food waste contribute to dioxin formation during incineration."
+  },
+  {
+   "case_id": "PMC7325083-22-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide evidence for the claim that LHWs have contributed to the reduction of infant mortality rates in Pakistan, thereby supporting the author's argument."
+  },
+  {
+   "case_id": "PMC9750935-37-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work as an illustrative example of the role of lncRNAs in ovarian cancer development to support the broader claim about lncRNAs at all stages of OC development."
+  },
+  {
+   "case_id": "PMC9728909-34-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as a retracted paper and uses it as an example of a retracted paper, thereby discussing its status as a retraction."
+  },
+  {
+   "case_id": "PMC9510366-50-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage references the cited work as evidence of a specific mechanism (\"activation of an aberrant immune response\") to explain a potential vaccine side effect, which functions as supporting evidence for the author's argument."
+  },
+  {
+   "case_id": "PMC8781765-56-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage identifies specific signaling pathways (protein tyrosine kinase, ERK, and NF-\u03baB) engaged by OmpA, directly referencing the findings of the cited work to support this claim."
+  },
+  {
+   "case_id": "PMC12251170-59-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as having been retracted, as it states the studies were \"later retracted.\""
+  },
+  {
+   "case_id": "PMC13462310-56-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as a retracted study while mentioning the findings, thus discussing the status of the article."
+  },
+  {
+   "case_id": "PMC5086014-14-3",
+   "gold": "relies",
+   "predicted": "contrasts_or_critiques",
+   "status": "ok",
+   "rationale": "The passage explicitly contrasts the author's findings with the findings of the cited work, noting a difference in the observed relationship between variables."
+  },
+  {
+   "case_id": "PMC6464327-24-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the cited article was retracted in 2016, which directly falls under the definition of discussing a retraction."
+  },
+  {
+   "case_id": "PMC6429409-20-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage references the cited work to provide a specific finding regarding IRS2-deficient mice and their metabolic profile to help contextualize the current study's observations about IRS2 regulation."
+  },
+  {
+   "case_id": "PMC10572976-54-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work as evidence for the specific biological effect (promoting anti-inflammatory factors and inhibiting polarization) described in the sentence."
+  },
+  {
+   "case_id": "PMC8633797-42-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the cited work was retracted, making the discussion of the retraction the primary purpose of the citation."
+  },
+  {
+   "case_id": "PMC8338205-53-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as a \"retracted article\" and focuses on it in that context."
+  },
+  {
+   "case_id": "PMC9867477-68-3",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the publication disclosing the first ENDTACs \"had to be retracted,\" which directly aligns with the definition for 'discusses_retraction'."
+  },
+  {
+   "case_id": "PMC11188482-14-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage references the cited work as an example of an incident of scientific misconduct, which places the work in the context of a retraction or discredited study."
+  },
+  {
+   "case_id": "PMC12325201-38-2",
+   "gold": "unclear",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work as evidence to support a specific biological finding (the effect of co-overexpression of Bach2 and IRF4 on IL-9 production and Th9 cell percentage), characterizing it as a support for the author's claim."
+  },
+  {
+   "case_id": "PMC6121200-49-1",
+   "gold": "critical",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work to describe established findings in mammalian studies as context for the author's own results, characterizing the literature rather than arguing against the cited paper's validity."
+  },
+  {
+   "case_id": "PMC10892981-36-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work as a reference for a specific mechanism of action (nanoparticles engaging with bacterial components) to support the author's claim about the antibacterial nature of metallic nanoparticles."
+  },
+  {
+   "case_id": "PMC5932157-5-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The citation is used to support the factual claim regarding the production of progesterone by granulosa cells and the role of 3\u03b2-HSD."
+  },
+  {
+   "case_id": "PMC5708267-15-2",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage lists several references, including the cited work, to support the specific claim about the relationship between bottle-feeding practices and the development of caries."
+  },
+  {
+   "case_id": "PMC8787238-7-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage references the cited work to support the authors' choice of using desflurane as a general anesthetic due to its property of rapid emergence."
+  },
+  {
+   "case_id": "PMC8358062-39-1",
+   "gold": "unclear",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The author is summarizing existing literature to highlight the inconsistent roles of miR-141-3p across different studies, presenting the cited work as a piece of prior evidence rather than proving a specific claim with it or discussing its retraction."
+  },
+  {
+   "case_id": "PMC12358362-31-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work to provide evidence for the claim that resveratrol enhances matrix biosynthesis via the PI3K/AKT pathway."
+  },
+  {
+   "case_id": "PMC7431775-96-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage cites the work as evidence for the efficacy of BoNT/A in treating neuropathic pain in patients with spinal cord injury, presenting its findings as factual support for the author's argument without acknowledging the retraction status."
+  },
+  {
+   "case_id": "PMC12425778-71-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage treats the cited work as a valid source of scientific findings, stating that the study demonstrates how FNDC1 suppression inhibits signaling and metastasis, without any mention of its retracted status."
+  },
+  {
+   "case_id": "PMC4057750-175-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage lists the cited work as part of a group of studies showing conflicting roles for NKT cells in hepatic fibrogenesis, which serves to summarize the existing literature rather than using the work for its specific results or methodology."
+  },
+  {
+   "case_id": "PMC5439170-12-2",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as one of the \"papers that had played crucial roles in this story\" that were subsequently \"retracted.\""
+  },
+  {
+   "case_id": "PMC8892039-1-13",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work as one of several studies that reported on a specific behavior change technique, using it as an example within a summary of existing literature rather than using its specific results to prove an argument or relying on its methodology."
+  },
+  {
+   "case_id": "PMC4661923-149-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work as part of a general statement establishing that gap junctions are \"well known to be important for information processing in the brain,\" which serves to provide context and background for the author's argument rather than relying on a specific finding or method from the paper."
+  },
+  {
+   "case_id": "PMC9760583-6-3",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage is summarizing conflicting findings in the literature to provide context, which constitutes background information rather than an explicit critique or an attempt to prove a fact using this specific result."
+  },
+  {
+   "case_id": "PMC5456103-46-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as having been \"subsequently retracted,\" which is the defining criterion for this label."
+  },
+  {
+   "case_id": "PMC13337273-2-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited study as a case involving retraction and ethical breaches, which aligns directly with the 'discusses_retraction' category."
+  },
+  {
+   "case_id": "PMC11762151-108-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage lists the cited work as an example of preclinical studies highlighting the angiogenic potential of exosomes, using the citation to provide evidence for the broader claim about the therapeutic potential of stem cell-derived exosomes."
+  },
+  {
+   "case_id": "PMC9693256-233-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to provide evidence (the association between autophagy and miR-21/22 downregulation) in support of the author's claim, and there is no indication within the passage text that the authors are aware of or discussing the retraction status of the work."
+  },
+  {
+   "case_id": "PMC8509187-65-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly states that the cited article was retracted, which is the primary intent of referencing it in this context."
+  },
+  {
+   "case_id": "PMC8751119-37-1",
+   "gold": "unclear",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage lists the cited work as part of a summary of existing, conflicting literature regarding the role of EpCAM in gastric cancer, which functions as general background rather than a specific claim or critique."
+  },
+  {
+   "case_id": "PMC13500483-20-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage uses the cited work to provide evidence for the author's claim that safety climate and individual perceptions are more critical than experience in shaping adherence to standard precautions."
+  },
+  {
+   "case_id": "PMC11207133-30-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage references the cited work to provide a specific example of how Tangeretin (Tan) inhibits tumor cell growth and migration in hepatocellular carcinoma cells, directly using the cited paper's findings to support the author's claim about the compound's tumor-inhibitory potential."
+  },
+  {
+   "case_id": "PMC4061071-85-1",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The passage lists the cited work as evidence supporting the claim that BRCA1 is associated with functions like the repair of oxidative DNA damage."
+  },
+  {
+   "case_id": "PMC3721372-17-1",
+   "gold": "unclear",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage lists the cited work as part of a general summary of what \"some investigators have suggested\" regarding the role of sympathetic tone and catecholamine levels, serving to establish the context of the field rather than using the paper to support a specific claim made by the current authors."
+  },
+  {
+   "case_id": "PMC8734268-18-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage cites the work as part of a list of sources supporting the general biological claim that AP-1 regulates apoptosis by binding to specific gene sites, which constitutes using the literature to provide background context rather than relying on the specific results or methodology of the cited paper."
+  },
+  {
+   "case_id": "PMC7308939-23-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage references the cited work as part of a list of examples of \"genetic algorithms generally set for antenna designs,\" which characterizes the citation as establishing general context or background literature."
+  },
+  {
+   "case_id": "PMC9607337-39-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage uses the cited work as a reference for previous research that explored a specific biological mechanism (diet-mediated PTPN1B regulation in diet-induced obesity models), serving as general context or literature precedent for the topic being discussed."
+  },
+  {
+   "case_id": "PMC10461890-30-2",
+   "gold": "relies",
+   "predicted": "methods_or_data",
+   "status": "ok",
+   "rationale": "The passage describes the study design and specific parameters (sample size, intervention details) used by Li et al., which are being used as data points in the author's review."
+  },
+  {
+   "case_id": "PMC10929814-16-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The passage summarizes findings from the cited work to establish the biological role of miR-557, providing background on the current understanding of the molecule's function in osteosarcoma."
+  },
+  {
+   "case_id": "PMC4133382-3-1",
+   "gold": "relies",
+   "predicted": "background",
+   "status": "ok",
+   "rationale": "The citation is used as part of a general acknowledgement of prior literature (\"conventional experimental methods did provide useful insight\") to set the stage for the author's work, which is a classic background function."
+  },
+  {
+   "case_id": "PMC9295990-14-1",
+   "gold": "critical",
+   "predicted": "discusses_retraction",
+   "status": "ok",
+   "rationale": "The passage explicitly identifies the cited work as a \"specific retraction case\" that is being analyzed as part of the authors' methodology."
+  },
+  {
+   "case_id": "PMC7713317-57-2",
+   "gold": "relies",
+   "predicted": "supports_claim",
+   "status": "ok",
+   "rationale": "The citation is used as a piece of evidence to support the factual claim that B. burgdorferi (s.s.) is rarely recorded in ticks removed from birds in Europe."
+  }
+ ]
+}

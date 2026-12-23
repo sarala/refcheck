@@ -1,6 +1,6 @@
 # LLM settings (SPEC sections 5 C6 and 6 step 5). Read by refcheck.llm.settings.
 # Bump `version` when a model, module version or limit changes.
-version = "2026-12-23"
+version = "2026-12-22"
 # Key into [models] below. LLM_MODEL overrides it.
 default_model = "gemini-3.5-flash-lite"
 
@@ -48,8 +48,8 @@ max_field_chars = 4000
 # `version` is part of the response cache key. `program` names an optimized DSPy program in
 # src/refcheck/llm/programs/ (empty for the hand-written prompt).
 [modules.citation_context]
-version = "2"
-program = "citation_context.json"
+version = "1"
+program = ""
 
 [modules.reference_relevance]
 version = "1"
