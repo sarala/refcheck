@@ -1,0 +1,30 @@
+# Template for the three jobs: refcheck-migrate, refcheck-admin (daily purge) and
+# refcheck-retractions (weekly reload). JOB, JOB_COMMAND, JOB_ARGS and JOB_MEMORY differ.
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: ${JOB}
+  labels:
+    cloud.googleapis.com/location: ${REGION}
+spec:
+  template:
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          serviceAccountName: refcheck-jobs@${PROJECT_ID}.iam.gserviceaccount.com
+          maxRetries: 1
+          timeoutSeconds: 1800
+          containers:
+            - image: ${IMAGE}
+              command: [${JOB_COMMAND}]
+              args: [${JOB_ARGS}]
+              resources:
+                limits:
+                  cpu: "1"
+                  memory: ${JOB_MEMORY}
+              env:
+                - {name: JSON_LOGS, value: "1"}
+                - {name: STORAGE_BUCKET, value: "${BUCKET}"}
+                - name: DATABASE_URL
+                  valueFrom: {secretKeyRef: {name: refcheck-database-url, key: latest}}

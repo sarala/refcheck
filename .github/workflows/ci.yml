@@ -24,6 +24,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked
       - run: make check
+      - run: uvx --from shellcheck-py shellcheck -x -P deploy deploy/*.sh
 
   integration:
     name: integration tests (Postgres + Redis)

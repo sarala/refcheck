@@ -1,0 +1,58 @@
+# Worker: target of the Cloud Tasks queues. Private.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: refcheck-worker
+  labels:
+    cloud.googleapis.com/location: ${REGION}
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      serviceAccountName: refcheck-worker@${PROJECT_ID}.iam.gserviceaccount.com
+      # The checks queue sends one check at a time; the second slot is for webhooks.
+      containerConcurrency: 2
+      timeoutSeconds: 900
+      containers:
+        - image: ${IMAGE}
+          command: [uvicorn]
+          args: ["refcheck.worker.app:create_app", --factory, --host, 0.0.0.0, --port, "8080"]
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /health
+            periodSeconds: 3
+            timeoutSeconds: 3
+            failureThreshold: 40
+          env:
+            - {name: DEV_INLINE, value: "0"}
+            - {name: JSON_LOGS, value: "1"}
+            - {name: TRACE_ENABLED, value: "1"}
+            - {name: GOOGLE_CLOUD_PROJECT, value: "${PROJECT_ID}"}
+            - {name: GOOGLE_CLOUD_REGION, value: "${REGION}"}
+            - {name: STORAGE_BUCKET, value: "${BUCKET}"}
+            - {name: WORKER_URL, value: "${WORKER_URL}"}
+            - {name: TASKS_SERVICE_ACCOUNT, value: "refcheck-invoker@${PROJECT_ID}.iam.gserviceaccount.com"}
+            - {name: PUBLIC_BASE_URL, value: "${API_URL}"}
+            - {name: GROBID_URL, value: "${GROBID_URL}"}
+            - {name: GROBID_AUTH, value: "1"}
+            - {name: CROSSREF_MAILTO, value: "${CROSSREF_MAILTO}"}
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: refcheck-database-url, key: latest}}
+            - name: REDIS_URL
+              valueFrom: {secretKeyRef: {name: refcheck-redis-url, key: latest}}
+            - name: SIGNING_SECRET
+              valueFrom: {secretKeyRef: {name: refcheck-signing-secret, key: latest}}
+            - name: GEMINI_API_KEY
+              valueFrom: {secretKeyRef: {name: refcheck-gemini-api-key, key: latest}}
+            - name: OPENALEX_API_KEY
+              valueFrom: {secretKeyRef: {name: refcheck-openalex-api-key, key: latest}}

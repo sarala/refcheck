@@ -1,0 +1,33 @@
+# GROBID, pulled straight from Docker Hub. Private: only the worker may call it.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: refcheck-grobid
+  labels:
+    cloud.googleapis.com/location: ${REGION}
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      serviceAccountName: refcheck-grobid@${PROJECT_ID}.iam.gserviceaccount.com
+      containerConcurrency: 2
+      timeoutSeconds: 180
+      containers:
+        - image: docker.io/grobid/grobid:0.9.1-crf
+          ports:
+            - containerPort: 8070
+          resources:
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          startupProbe:  # the models load before the first request is let through
+            httpGet:
+              path: /api/isalive
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 40
