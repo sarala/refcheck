@@ -36,9 +36,39 @@ class CheckStatus(StrEnum):
     FAILED = "failed"
 
 
+class CheckSource(StrEnum):
+    API = "api"
+    DEMO = "demo"
+
+
+class ApiClient(Base):
+    """An API key holder. Only the SHA-256 of the key is stored."""
+
+    __tablename__ = "api_clients"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    name: Mapped[str] = mapped_column(String(100), unique=True)
+    key_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    # False: rule-based checks only, nothing from this client is sent to an LLM provider.
+    llm_allowed: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DailyUsage(Base):
+    """Checks accepted per UTC day. Kept when checks are purged, so monthly caps hold."""
+
+    __tablename__ = "daily_usage"
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    checks: Mapped[int] = mapped_column(Integer, default=0)
+
+
 class Check(Base):
     __tablename__ = "checks"
-    __table_args__ = (UniqueConstraint("idempotency_key", name="uq_checks_idempotency_key"),)
+    __table_args__ = (
+        UniqueConstraint("client_id", "idempotency_key", name="uq_checks_client_idempotency_key"),
+    )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     external_id: Mapped[str | None] = mapped_column(String(200))
@@ -47,6 +77,12 @@ class Check(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     config_version: Mapped[str] = mapped_column(String(50), default="m0")
+    source: Mapped[str] = mapped_column(String(10), default=CheckSource.API)
+    client_id: Mapped[str | None] = mapped_column(ForeignKey("api_clients.id"), index=True)
+    # Demo only: keyed hash of the uploader's address, for the per-address limit.
+    ip_hash: Mapped[str | None] = mapped_column(String(64), index=True)
+    callback_url: Mapped[str | None] = mapped_column(Text)
+    webhook_status: Mapped[str | None] = mapped_column(String(20))
 
 
 class Manuscript(Base):

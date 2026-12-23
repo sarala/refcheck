@@ -22,6 +22,7 @@ from pydantic import BaseModel
 
 from refcheck.cache import Cache
 from refcheck.llm.settings import ModelConfig, RequestConfig
+from refcheck.observability import span
 
 log = logging.getLogger(__name__)
 
@@ -125,7 +126,8 @@ class MeteredEngine:
         self._throttle.wait()
         start = time.monotonic()
         try:
-            response = self._inner.complete(request)
+            with span(f"llm.{module}", model=self._name):
+                response = self._inner.complete(request)
         except lm15.LM15Error as exc:
             with self._lock:
                 limited = isinstance(exc, lm15.RateLimitError)

@@ -116,6 +116,7 @@ def llm_review_stage(session: Session, check: Check, ctx: PipelineContext) -> di
         resolved=resolved,
         enrichment=Enrichment.model_validate(_output(session, check, "enrich")),
     )
+    session.commit()  # release the connection during the LLM calls
     review = asyncio.run(_review(session, ctx, manuscript, inp, result))
     _save_flags(session, check, review.flags)
     return review.model_dump(mode="json")

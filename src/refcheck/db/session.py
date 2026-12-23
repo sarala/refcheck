@@ -10,8 +10,13 @@ from refcheck.config import get_settings
 
 
 def make_engine(url: str) -> Engine:
+    # Neon and most hosts hand out postgresql:// URLs; SQLAlchemy needs the driver named.
+    for scheme in ("postgres://", "postgresql://"):
+        if url.startswith(scheme):
+            url = "postgresql+psycopg://" + url.removeprefix(scheme)
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
-    return create_engine(url, pool_pre_ping=True, connect_args=connect_args)
+    # hide_parameters: errors must not carry manuscript text into logs.
+    return create_engine(url, pool_pre_ping=True, hide_parameters=True, connect_args=connect_args)
 
 
 @lru_cache

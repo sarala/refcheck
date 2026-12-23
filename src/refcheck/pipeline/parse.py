@@ -5,6 +5,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from refcheck.db.models import Check, GrobidCache, Manuscript
+from refcheck.observability import span
 from refcheck.parsing.tei import parse_tei
 from refcheck.pipeline.context import PipelineContext
 
@@ -22,7 +23,9 @@ def parse_stage(session: Session, check: Check, ctx: PipelineContext) -> dict[st
     if cached is None:
         if ctx.parser is None:
             raise StageError("GROBID is not configured")
-        tei = ctx.parser.process_fulltext(ctx.storage.load(manuscript.storage_uri))
+        session.commit()  # release the connection: a cold GROBID takes a minute or more
+        with span("grobid.fulltext"):
+            tei = ctx.parser.process_fulltext(ctx.storage.load(manuscript.storage_uri))
         cached = GrobidCache(
             sha256=manuscript.sha256, tei_xml=tei, grobid_version=ctx.parser.version()
         )

@@ -14,6 +14,7 @@ from typing import Any
 import httpx
 
 from refcheck.cache import Cache
+from refcheck.observability import span
 
 log = logging.getLogger(__name__)
 
@@ -105,7 +106,9 @@ class CachedApi:
             start = time.monotonic()
             try:
                 async with limiter:
-                    response = await self._http.get(path, params=all_params)
+                    with span(f"{self.name}.{kind}", attempt=attempt) as current:
+                        response = await self._http.get(path, params=all_params)
+                        current.set_attribute("http.status_code", response.status_code)
             except httpx.TransportError as exc:
                 status, retry_after = type(exc).__name__, None
             else:

@@ -1,0 +1,26 @@
+# Service limits (SPEC section 11). Read by refcheck.service_config.
+# The free Cloud Run allowance is 180,000 vCPU-seconds a month. An attempt that runs into every
+# timeout uses 1,260 (worker 900 s at 1 vCPU, GROBID 180 s at 2 vCPU), so 140 of those still
+# fit. A normal check uses far less, and only transient errors get a second attempt.
+
+[limits]
+# All checks, demo and API together.
+checks_per_day = 10
+checks_per_month = 140
+# Public demo only.
+demo_per_ip_per_day = 3
+max_pages = 60
+
+[retention]
+# Manuscripts and everything derived from them are deleted after this.
+days = 7
+# A check still queued or running after this was lost (worker crash) and is marked failed.
+stale_after_minutes = 180
+
+[tasks]
+# Must match --max-attempts of the queues in deploy/gcp-setup.sh.
+check_attempts = 2
+webhook_attempts = 5
+
+[webhook]
+timeout_seconds = 10

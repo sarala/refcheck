@@ -211,23 +211,30 @@ def _download(url: str) -> str:
         return "".join(response.iter_text())
 
 
-def main() -> None:
+def refresh(csv_path: Path | None = None, url: str = CSV_URL) -> int:
+    """Download the current dataset (or read `csv_path`) and replace the tables."""
     from refcheck.db.session import get_sessionmaker
 
+    if csv_path:
+        with csv_path.open(encoding="utf-8", errors="replace", newline="") as f:
+            records = list(parse_csv(f))
+    else:
+        records = list(parse_csv(io.StringIO(_download(url))))
+    if not records:
+        raise ValueError("the Retraction Watch CSV has no records")
+    with get_sessionmaker()() as session:
+        count = load_into_db(session, records)
+    log.info("loaded %s Retraction Watch records", count)
+    return count
+
+
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="local CSV instead of downloading")
     parser.add_argument("--url", default=CSV_URL)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-
-    if args.csv:
-        with args.csv.open(encoding="utf-8", errors="replace", newline="") as f:
-            records = list(parse_csv(f))
-    else:
-        records = list(parse_csv(io.StringIO(_download(args.url))))
-    with get_sessionmaker()() as session:
-        count = load_into_db(session, records)
-    log.info("loaded %s Retraction Watch records", count)
+    refresh(args.csv, args.url)
 
 
 if __name__ == "__main__":

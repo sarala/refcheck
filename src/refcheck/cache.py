@@ -1,5 +1,6 @@
 """Cache behind an interface, with an in-memory fallback so Redis is never required."""
 
+import logging
 import sqlite3
 import threading
 import time
@@ -7,6 +8,8 @@ from pathlib import Path
 from typing import Protocol
 
 import redis
+
+log = logging.getLogger(__name__)
 
 
 class Cache(Protocol):
@@ -30,15 +33,25 @@ class MemoryCache:
 
 
 class RedisCache:
+    """Redis errors count as misses, so an outage or a used-up quota slows checks but does not
+    fail them."""
+
     def __init__(self, url: str) -> None:
         self._client = redis.Redis.from_url(url, decode_responses=True, socket_timeout=3)
 
     def get(self, key: str) -> str | None:
-        value = self._client.get(key)
+        try:
+            value = self._client.get(key)
+        except redis.RedisError as exc:
+            log.warning("cache read failed", extra={"error": type(exc).__name__})
+            return None
         return value if isinstance(value, str) else None
 
     def set(self, key: str, value: str, ttl_seconds: int) -> None:
-        self._client.set(key, value, ex=ttl_seconds)
+        try:
+            self._client.set(key, value, ex=ttl_seconds)
+        except redis.RedisError as exc:
+            log.warning("cache write failed", extra={"error": type(exc).__name__})
 
     def ping(self) -> bool:
         return bool(self._client.ping())

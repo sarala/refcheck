@@ -1,4 +1,3 @@
-import hashlib
 from typing import Annotated, Any, Literal
 
 from fastapi import (
@@ -17,31 +16,43 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+from refcheck.api.auth import require_client
+from refcheck.api.intake import accept, read_pdf
 from refcheck.api.schemas import CheckOut, StageOut
 from refcheck.cache import make_cache
 from refcheck.config import Settings, get_settings
-from refcheck.db.models import Check, CheckStatus, Manuscript, Reference, StageResult
+from refcheck.db.models import (
+    ApiClient,
+    Check,
+    CheckSource,
+    CheckStatus,
+    Reference,
+    StageResult,
+)
 from refcheck.db.session import get_session
 from refcheck.parsing.grobid import GrobidClient
 from refcheck.report.build import Report
 from refcheck.report.html import render_html
-from refcheck.storage import LocalStorage
-from refcheck.worker.inline import run_inline
+from refcheck.retention import delete_check
+from refcheck.storage import make_storage
+from refcheck.webhooks import validate_callback_url, webhook_secret
 
 router = APIRouter()
 SessionDep = Annotated[Session, Depends(get_session)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
+ClientDep = Annotated[ApiClient, Depends(require_client)]
 
-PDF_MAGIC = b"%PDF-"
 
-
-@router.get("/healthz")
+# Cloud Run's front end keeps some paths ending in "z" for itself, hence the second names.
+@router.get("/health")
+@router.get("/healthz", include_in_schema=False)
 def healthz() -> dict[str, str]:
     """Liveness: the process is up."""
     return {"status": "ok"}
 
 
-@router.get("/readyz")
+@router.get("/ready")
+@router.get("/readyz", include_in_schema=False)
 def readyz(session: SessionDep, settings: SettingsDep, response: Response) -> dict[str, str]:
     """Readiness: the database, and Redis and GROBID if configured, answer."""
     result = {"database": "ok", "cache": "memory"}
@@ -73,6 +84,7 @@ def _to_out(session: Session, check: Check) -> CheckOut:
         external_id=check.external_id,
         created_at=check.created_at,
         completed_at=check.completed_at,
+        webhook_status=check.webhook_status,
         stages=[
             StageOut(
                 stage=s.stage,
@@ -87,77 +99,113 @@ def _to_out(session: Session, check: Check) -> CheckOut:
 
 
 @router.post("/v1/checks", status_code=status.HTTP_202_ACCEPTED, response_model=CheckOut)
-async def create_check(
+def create_check(
     file: UploadFile,
     background: BackgroundTasks,
     session: SessionDep,
     settings: SettingsDep,
+    client: ClientDep,
     response: Response,
     external_id: Annotated[str | None, Form(max_length=200)] = None,
+    callback_url: Annotated[str | None, Form(max_length=2000)] = None,
     idempotency_key: Annotated[str | None, Header(max_length=200)] = None,
 ) -> CheckOut:
     if idempotency_key:
-        existing = session.scalar(select(Check).where(Check.idempotency_key == idempotency_key))
+        existing = session.scalar(
+            select(Check).where(
+                Check.client_id == client.id, Check.idempotency_key == idempotency_key
+            )
+        )
         if existing is not None:
             response.status_code = status.HTTP_200_OK
             return _to_out(session, existing)
+    if callback_url is not None:
+        if settings.signing_secret is None:
+            raise HTTPException(
+                status.HTTP_422_UNPROCESSABLE_CONTENT, "Webhooks are not configured"
+            )
+        try:
+            validate_callback_url(callback_url)
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
 
-    data = await file.read(settings.max_upload_bytes + 1)
-    if len(data) > settings.max_upload_bytes:
-        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, "File too large")
-    if not data.startswith(PDF_MAGIC):
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "File is not a PDF")
-
-    check = Check(external_id=external_id, idempotency_key=idempotency_key)
-    session.add(check)
-    session.flush()
-    digest = hashlib.sha256(data).hexdigest()
-    uri = LocalStorage(settings.storage_dir).save(f"{check.id}.pdf", data)
-    session.add(Manuscript(check_id=check.id, storage_uri=uri, sha256=digest))
-    session.commit()
-
-    if settings.dev_inline:
-        background.add_task(run_inline, check.id)
+    check = accept(
+        session,
+        settings,
+        background,
+        read_pdf(file, settings),
+        CheckSource.API,
+        client_id=client.id,
+        external_id=external_id,
+        idempotency_key=idempotency_key,
+        callback_url=callback_url,
+    )
     return _to_out(session, check)
+
+
+@router.get("/v1/webhook-secret")
+def get_webhook_secret(settings: SettingsDep, client: ClientDep) -> dict[str, str]:
+    """The secret that signs this client's webhooks (HMAC-SHA256 of `<t>.<body>`)."""
+    if settings.signing_secret is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Webhooks are not configured")
+    return {"secret": webhook_secret(settings.signing_secret.get_secret_value(), client.id)}
+
+
+def _owned(session: Session, check_id: str, client: ApiClient) -> Check:
+    check = session.get(Check, check_id)
+    if check is None or check.client_id != client.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Check not found")
+    return check
 
 
 @router.get("/v1/checks/{check_id}", response_model=CheckOut)
-def get_check(check_id: str, session: SessionDep) -> CheckOut:
-    check = session.get(Check, check_id)
-    if check is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Check not found")
-    return _to_out(session, check)
+def get_check(check_id: str, session: SessionDep, client: ClientDep) -> CheckOut:
+    return _to_out(session, _owned(session, check_id, client))
 
 
-def _completed(session: Session, check_id: str) -> Check:
-    check = session.get(Check, check_id)
-    if check is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Check not found")
+@router.delete("/v1/checks/{check_id}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_check(
+    check_id: str, session: SessionDep, settings: SettingsDep, client: ClientDep
+) -> None:
+    """Delete the manuscript and all derived data."""
+    check = _owned(session, check_id, client)
+    if check.status == CheckStatus.RUNNING:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Check is running")
+    delete_check(session, make_storage(settings), check_id)
+
+
+def _completed(session: Session, check_id: str, client: ApiClient) -> Check:
+    check = _owned(session, check_id, client)
     if check.status != CheckStatus.COMPLETED:
         raise HTTPException(status.HTTP_409_CONFLICT, f"Check is {check.status}")
     return check
+
+
+def load_report(session: Session, check_id: str) -> Report:
+    stage = session.get(StageResult, (check_id, "report"))
+    if stage is None or stage.output is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Report not found")
+    return Report.model_validate(stage.output)
 
 
 @router.get("/v1/checks/{check_id}/report", response_model=None)
 def get_report(
     check_id: str,
     session: SessionDep,
+    client: ClientDep,
     format: Annotated[Literal["json", "html"], Query()] = "json",
 ) -> Report | HTMLResponse:
-    _completed(session, check_id)
-    stage = session.get(StageResult, (check_id, "report"))
-    if stage is None or stage.output is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Report not found")
-    report = Report.model_validate(stage.output)
+    _completed(session, check_id, client)
+    report = load_report(session, check_id)
     if format == "html":
         return HTMLResponse(render_html(report))
     return report
 
 
 @router.get("/v1/checks/{check_id}/references")
-def get_references(check_id: str, session: SessionDep) -> list[dict[str, Any]]:
+def get_references(check_id: str, session: SessionDep, client: ClientDep) -> list[dict[str, Any]]:
     """Resolved references with candidates and decision paths, for debugging and the UI."""
-    _completed(session, check_id)
+    _completed(session, check_id, client)
     rows = session.scalars(
         select(Reference).where(Reference.check_id == check_id).order_by(Reference.idx)
     ).all()

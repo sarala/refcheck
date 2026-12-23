@@ -13,16 +13,17 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from refcheck.api.app import create_app
+from refcheck.api.auth import hash_key
 from refcheck.cache import RedisCache
 from refcheck.config import get_settings
-from refcheck.db.models import Reference
+from refcheck.db.models import ApiClient, Reference
 from refcheck.db.session import get_sessionmaker
 from refcheck.parsing.grobid import GrobidClient
 from refcheck.parsing.models import RawReference
 from refcheck.parsing.tei import parse_tei
 from refcheck.pipeline.context import build_context
 from refcheck.resolvers.models import ResolvedReference
-from tests.conftest import MINIMAL_PDF
+from tests.conftest import API_KEY, MINIMAL_PDF
 
 pytestmark = pytest.mark.integration
 
@@ -30,7 +31,11 @@ pytestmark = pytest.mark.integration
 @pytest.fixture
 def pg_client() -> TestClient:
     assert os.environ["DATABASE_URL"].startswith("postgresql")
-    return TestClient(create_app())
+    with get_sessionmaker()() as session:
+        if session.scalar(select(ApiClient).where(ApiClient.name == "ci")) is None:
+            session.add(ApiClient(name="ci", key_hash=hash_key(API_KEY)))
+            session.commit()
+    return TestClient(create_app(), headers={"Authorization": f"Bearer {API_KEY}"})
 
 
 FIXTURE_DOI = "10.1371/journal.pone.0217918"
