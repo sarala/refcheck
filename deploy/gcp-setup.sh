@@ -100,7 +100,7 @@ echo "The spend cap is active"
 
 # One identity per part, so that each can do only its own job.
 step "Create service accounts"
-for name in api worker grobid jobs invoker deploy; do
+for name in api worker grobid jobs invoker deploy switch; do
   gcloud iam service-accounts describe "$(sa refcheck-$name)" >/dev/null 2>&1 ||
     gcloud iam service-accounts create "refcheck-$name" --display-name="RefCheck $name"
 done
@@ -144,6 +144,9 @@ queue refcheck-checks --max-concurrent-dispatches=1 --max-dispatches-per-second=
   --max-attempts=2 --min-backoff=30s --max-backoff=60s
 queue refcheck-webhooks --max-concurrent-dispatches=1 --max-dispatches-per-second=1 \
   --max-attempts=5 --min-backoff=30s --max-backoff=3600s
+# Holds the closing time of the demo. Many attempts, because a missed one leaves the site open.
+queue refcheck-demo-off --max-concurrent-dispatches=1 --max-dispatches-per-second=1 \
+  --max-attempts=100 --min-backoff=30s --max-backoff=600s
 
 step "Store the secrets"
 has_secret() {
@@ -260,14 +263,22 @@ project_role deploy roles/run.developer
 retry gcloud artifacts repositories add-iam-policy-binding refcheck --location="$REGION" \
   --member="serviceAccount:$(sa refcheck-deploy)" --role=roles/artifactregistry.writer
 for name in api worker grobid jobs; do act_as "$name" deploy; done
-# The on/off switch: the deploy account may change who can call the site, and nothing else.
+# The on/off switch: these accounts may change who can call the site. The deploy account opens
+# and closes it, the switch account closes it at the set time.
 gcloud iam roles describe refcheckDemoSwitch --project="$PROJECT_ID" >/dev/null 2>&1 ||
   gcloud iam roles create refcheckDemoSwitch --project="$PROJECT_ID" --quiet \
     --title="RefCheck demo switch" \
     --permissions=run.services.getIamPolicy,run.services.setIamPolicy >/dev/null
-retry gcloud run services add-iam-policy-binding refcheck-api --region="$REGION" \
-  --member="serviceAccount:$(sa refcheck-deploy)" \
-  --role="projects/$PROJECT_ID/roles/refcheckDemoSwitch"
+for name in deploy switch; do
+  retry gcloud run services add-iam-policy-binding refcheck-api --region="$REGION" \
+    --member="serviceAccount:$(sa refcheck-$name)" \
+    --role="projects/$PROJECT_ID/roles/refcheckDemoSwitch"
+done
+act_as switch deploy
+for role in enqueuer taskDeleter viewer; do
+  retry gcloud tasks queues add-iam-policy-binding refcheck-demo-off --location="$REGION" \
+    --member="serviceAccount:$(sa refcheck-deploy)" --role="roles/cloudtasks.$role"
+done
 
 cat <<DONE
 

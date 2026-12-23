@@ -12,7 +12,7 @@ After that every merge to `main` deploys once CI passes. Deployments never open 
 
 ## Turn the demo on or off
 
-Actions > `demo` > Run workflow > choose `on` or `off`. The run waits until visitors really get the new state and then shows the address. It is off after setup.
+Actions > `demo` > Run workflow > choose `on` or `off`. When you turn it on, it closes by itself after the chosen number of hours (4 unless changed). Running it again with `on` sets a new closing time. The run waits until visitors really get the new state and then shows the address. It is off after setup.
 
 While it is off, only the deploy account may call the service. Google refuses everyone else with HTTP 403 before the request reaches the container, and does not bill those requests. API clients are locked out too. Checks already in the queue still finish, and the daily purge and weekly data reload keep running.
 
@@ -37,6 +37,7 @@ Logs hold stages, statuses, timings and error types. They never hold manuscript 
 | Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |
 | `ready` answers 503, database `error` | Neon compute hours used up (resets monthly) or a wrong connection string. Check the Neon console |
 | `cache read failed` in the logs | Upstash is down or its monthly quota is used up. Checks continue without a cache, more slowly |
+| The demo did not close at the set time | Look at the `refcheck-demo-off` queue in Cloud Tasks, and run the `demo` workflow with `off` |
 | Every page answers 403 | The demo is off. Run the `demo` workflow |
 | Nothing on the site answers | The spend cap was reached (see "Spend cap") |
 | Check stays `queued` | Look at the `refcheck-checks` queue in Cloud Tasks and the worker logs. The daily job marks checks older than 3 hours as failed |

@@ -1,6 +1,7 @@
 name: demo
 
-# Switches the public site on or off. It is off after setup, and a deployment does not change it.
+# Switches the public site on or off. It is off after setup, closes by itself after the chosen
+# number of hours, and a deployment does not change it.
 on:
   workflow_dispatch:
     inputs:
@@ -9,6 +10,11 @@ on:
         type: choice
         options: ["off", "on"]
         default: "off"
+      hours:
+        description: Hours until it closes by itself
+        type: choice
+        options: ["1", "4", "12", "24"]
+        default: "4"
 
 permissions:
   contents: read
@@ -27,6 +33,7 @@ jobs:
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
       STATE: ${{ inputs.state }}
+      HOURS: ${{ inputs.hours }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,4 +46,4 @@ jobs:
         shell: bash
         run: |
           gcloud config set project "$PROJECT_ID" --quiet
-          bash deploy/demo.sh "$STATE" | tee -a "$GITHUB_STEP_SUMMARY"
+          bash deploy/demo.sh "$STATE" "$HOURS" | tee -a "$GITHUB_STEP_SUMMARY"
