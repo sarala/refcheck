@@ -1,4 +1,4 @@
-"""Resolver clients and linker against recorded Crossref and OpenAlex responses.
+"""Resolver clients and linker against recorded Crossref, OpenAlex and doi.org responses.
 
 Re-record (needs network) with:
 VCR_RECORD_MODE=all uv run pytest tests/unit/resolvers/test_live_apis.py
@@ -77,7 +77,8 @@ def test_raw_text_only_reference(resolved: dict[int, ResolvedReference]) -> None
 def test_unregistered_doi_and_title_typo(resolved: dict[int, ResolvedReference]) -> None:
     r = resolved[refs.BAD_DOI_TYPO.idx]
     assert (r.status, r.doi) == (MatchStatus.MATCHED, "10.1148/radiol.11101500")
-    assert "doi: identifier not found" in r.decision_path
+    assert r.decision_path[:2] == ["doi: identifier not found", "doi.org: not registered"]
+    assert r.doi_registered is False
 
 
 def test_every_candidate_is_explained(resolved: dict[int, ResolvedReference]) -> None:

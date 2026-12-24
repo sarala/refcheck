@@ -92,7 +92,9 @@ class CachedApi:
         cache_key: str,
         limiter: RateLimiter,
         secret_params: dict[str, str] | None = None,
+        json_404: bool = False,
     ) -> dict[str, Any] | None:
+        """With `json_404`, a 404 returns its JSON body, and one without JSON is an error."""
         key = f"refcheck:{self.name}:{cache_key}"
         cached = await asyncio.to_thread(self._cache.get, key)
         self._usage.record(self.name, kind, cache_hit=cached is not None)
@@ -115,8 +117,10 @@ class CachedApi:
                 status = str(response.status_code)
                 retry_after = response.headers.get("retry-after")
                 if response.status_code in (200, 404):
-                    body = response.json() if response.status_code == 200 else None
                     self._log(kind, status, start)
+                    body = None
+                    if response.status_code == 200 or json_404:
+                        body = self._json(response, kind, status)
                     await asyncio.to_thread(self._cache.set, key, json.dumps(body), self._ttl)
                     return body
                 if response.status_code not in RETRY_STATUSES:
@@ -128,6 +132,16 @@ class CachedApi:
                 await asyncio.sleep(_backoff(attempt, retry_after))
         self._usage.record_error(self.name, kind, status)
         raise ApiError(f"{self.name} {kind} failed after {self._max_retries + 1} attempts")
+
+    def _json(self, response: httpx.Response, kind: str, status: str) -> dict[str, Any]:
+        try:
+            body = response.json()
+        except ValueError:
+            body = None
+        if not isinstance(body, dict):
+            self._usage.record_error(self.name, kind, f"{status}_not_json")
+            raise ApiError(f"{self.name} {kind} returned {status} without a JSON object")
+        return body
 
     def _log(self, kind: str, status: str, start: float) -> None:
         log.info(

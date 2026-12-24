@@ -57,11 +57,21 @@ class OpenAlexConfig(BaseModel):
     search_cost_usd: float = Field(ge=0)
 
 
+class DoiOrgConfig(BaseModel):
+    base_url: str
+    timeout_seconds: float
+    max_retries: int
+    cache_ttl_seconds: int
+    rps: float = Field(gt=0)
+    concurrency: int = Field(gt=0)
+
+
 class ResolutionConfig(BaseModel):
     scoring: ScoringConfig
     candidates: CandidatesConfig
     crossref: CrossrefConfig
     openalex: OpenAlexConfig
+    doi_org: DoiOrgConfig
 
 
 @lru_cache

@@ -220,8 +220,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a2769e087b50c4-IAD
       connection:
       - keep-alive
       content-length:
@@ -230,10 +228,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:48 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306408"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306408"
       server:
@@ -531,8 +525,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a2769f982750c4-IAD
       connection:
       - keep-alive
       content-length:
@@ -541,10 +533,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:48 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306408"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=b5YLbTYstaMAzYBiyetvqigaWFLXuFJaegHeyNQEYds%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306408"
       server:
@@ -775,8 +763,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a2769e9eb4d630-IAD
       connection:
       - keep-alive
       content-length:
@@ -785,10 +771,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:49 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=LYM6hFxpKxzqp%2FeooOrZS1%2FMPcmZ0cGBMId8j643Sj4%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306408"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=LYM6hFxpKxzqp%2FeooOrZS1%2FMPcmZ0cGBMId8j643Sj4%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306408"
       server:
@@ -851,8 +833,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a276a12f6dd630-IAD
       connection:
       - keep-alive
       content-length:
@@ -861,10 +841,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:49 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=5jlpW6Sn9EQDr20ZVWZu%2FIiF274nxggA0V7AO1NJRLg%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306409"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=5jlpW6Sn9EQDr20ZVWZu%2FIiF274nxggA0V7AO1NJRLg%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306409"
       server:
@@ -1019,8 +995,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a2769f9e1c1fe5-IAD
       connection:
       - keep-alive
       content-length:
@@ -1029,10 +1003,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:49 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
       server:
@@ -1238,8 +1208,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a276a05bf450c4-IAD
       connection:
       - keep-alive
       content-length:
@@ -1248,10 +1216,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:49 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
       server:
@@ -1633,8 +1597,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a276a039dc8185-IAD
       connection:
       - keep-alive
       content-length:
@@ -1643,10 +1605,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:49 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
       server:
@@ -1719,8 +1677,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a276a1ea45d630-IAD
       connection:
       - keep-alive
       content-length:
@@ -1729,10 +1685,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:49 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1797306409"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=SD0wjlPmjWenKri%2F81%2BhT86rHlYMEJKOvQyrK16p0zA%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797306409"
       server:
@@ -1910,8 +1862,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a276abacb350c4-IAD
       connection:
       - keep-alive
       content-length:
@@ -1920,10 +1870,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:50 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=tiT6cdFHeNbmhnqw68LPHfe%2BTbDXb%2B%2FiI5FUsuO1dtM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306410"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=tiT6cdFHeNbmhnqw68LPHfe%2BTbDXb%2B%2FiI5FUsuO1dtM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306410"
       server:
@@ -2206,8 +2152,6 @@ interactions:
         Content-Disposition, X-OpenAlex-UI-Token
       cf-cache-status:
       - DYNAMIC
-      cf-ray:
-      - a6a276b67c0c50c4-IAD
       connection:
       - keep-alive
       content-length:
@@ -2216,10 +2160,6 @@ interactions:
       - application/json
       date:
       - Tue, 15 Dec 2026 03:46:52 GMT
-      nel:
-      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
-      report-to:
-      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=k3Rf05sa%2FZgOzMRCtkGeK9p1SoZN9%2BfbLJ1PgAxJJMI%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1797306412"}],"max_age":3600}'
       reporting-endpoints:
       - heroku-nel="https://nel.heroku.com/reports?s=k3Rf05sa%2FZgOzMRCtkGeK9p1SoZN9%2BfbLJ1PgAxJJMI%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1797306412"
       server:
@@ -2249,4 +2189,47 @@ interactions:
     status:
       code: 200
       message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - doi.org
+    method: GET
+    uri: https://doi.org/api/handles/10.9999/not.a.real.doi
+  response:
+    body:
+      string: '{"responseCode": 100, "message": "HandleException (SERVICE_NOT_FOUND)
+        Unable to find service for prefix 0.NA/10.9999; prefix resolution response:
+        Error(100): HANDLE NOT FOUND", "handle": "10.9999/not.a.real.doi"}'
+    headers:
+      alt-svc:
+      - h3=":443"; ma=86400
+      cf-cache-status:
+      - DYNAMIC
+      connection:
+      - keep-alive
+      content-length:
+      - '212'
+      content-type:
+      - application/json;charset=UTF-8
+      date:
+      - Wed, 23 Dec 2026 19:11:50 GMT
+      server:
+      - cloudflare
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      vary:
+      - Origin
+      - accept-encoding
+    status:
+      code: 404
+      message: Not Found
 version: 1

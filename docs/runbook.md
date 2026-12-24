@@ -22,7 +22,7 @@ While it is off, only the deploy account may call the service. Google refuses ev
 |---|---|
 | Is it up? | `API_URL/ready` (database), then the `deploy` workflow |
 | What happened to one check? | Logs Explorer, `jsonPayload.check_id="<id>"` |
-| Which step is slow? | Trace Explorer, spans `stage.*`, `crossref.*`, `openalex.*`, `llm.*` |
+| Which step is slow? | Trace Explorer, spans `stage.*`, `crossref.*`, `openalex.*`, `doi_org.*`, `llm.*` |
 | How many checks this month? | Neon SQL editor, `select * from daily_usage order by day desc` |
 
 Logs hold stages, statuses, timings and error types. They never hold manuscript text, so to study a failure run the same open access PDF in the `eval` workflow or in a test.
@@ -34,6 +34,7 @@ Logs hold stages, statuses, timings and error types. They never hold manuscript 
 | Check fails at "Read the PDF" with `GROBID returned HTTP ...` | GROBID could not read the file (scanned or damaged). If every paper fails, look at the `refcheck-grobid` logs. HTTP 503 followed by "Starting new instance" means the container died while reading, most likely out of memory: raise the limit in `deploy/cloudrun/grobid.yaml` and redo the sums in `config/service.toml` |
 | First check after a quiet spell is slow | Cold start of GROBID, about a minute. Expected |
 | Many `ambiguous` or `unresolved` references, `api_errors` in the report | Crossref is limiting requests or the OpenAlex daily budget is used up. The budget resets at midnight UTC |
+| Many `unverified_doi` flags, `doi_org` errors in the report | doi.org is down or refusing requests. References are not accused of having an unregistered DOI in the meantime. Run the check again later |
 | Report says "No LLM review" or shows failed LLM calls | Gemini key missing or its free daily quota used up. Reports stay rule-based until the quota resets |
 | `ready` answers 503, database `error` | Neon compute hours used up (resets monthly) or a wrong connection string. Check the Neon console |
 | `cache read failed` in the logs | Upstash is down or its monthly quota is used up. Checks continue without a cache, more slowly |

@@ -9,7 +9,14 @@ import vcr
 from refcheck.resolvers.settings import ResolutionConfig, load_resolution_config
 
 CASSETTES = Path(__file__).parents[2] / "cassettes"
-_DROP_RESPONSE_HEADERS = {"set-cookie", "x-api-pool", "x-rate-limit-limit"}
+_DROP_RESPONSE_HEADERS = {
+    "set-cookie",
+    "x-api-pool",
+    "x-rate-limit-limit",
+    "cf-ray",
+    "nel",
+    "report-to",
+}
 
 
 # Fields the resolvers never read. Dropped to keep cassettes small and free of contact details.
@@ -74,5 +81,5 @@ def fast_config() -> ResolutionConfig:
     if os.environ.get("VCR_RECORD_MODE"):
         return config
     config.crossref.public.query_rps = config.crossref.public.lookup_rps = 1000
-    config.openalex.rps = 1000
+    config.openalex.rps = config.doi_org.rps = 1000
     return config
