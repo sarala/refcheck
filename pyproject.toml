@@ -34,7 +34,7 @@ dev = [
     "httpx2>=2.18,<3",
     "mypy>=2.5.0,<3",
     "ruff>=0.17.8,<0.18",
-    "types-defusedxml>=0.7.0.20260504",
+    "types-defusedxml>=0.7.0.20261226",
     "vcrpy>=9.4,<10",
 ]
 
